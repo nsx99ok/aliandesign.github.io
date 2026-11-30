@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQL Calculator — Free Sampling Calculator (ISO 2859-1 / ANSI Z1.4)</title>
+<meta name="description" content="Free AQL calculator. Enter your order quantity, pick an inspection level and AQL, and get the exact sample size, accept and reject numbers from ISO 2859-1 Table 2-A. Includes the full AQL table and the three mistakes that cost importers the most money.">
+<style>
+  :root{
+    --ink:#111827; --body:#374151; --mute:#6b7280; --line:#e5e7eb;
+    --bg:#ffffff; --soft:#f9fafb; --brand:#0f4c81; --brand2:#1668b3;
+    --ok:#0f766e; --warn:#b45309; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);background:var(--bg);-webkit-font-smoothing:antialiased}
+  h1,h2,h3{color:var(--ink);line-height:1.25;margin:0 0 .5em}
+  h1{font-size:2rem;letter-spacing:-.02em}
+  h2{font-size:1.35rem;margin-top:2.4em}
+  h3{font-size:1.05rem;margin-top:1.6em}
+  a{color:var(--brand2)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);padding:14px 0}
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .logo span{color:var(--brand)}
+  nav a{margin-left:18px;font-size:.9rem;color:var(--mute);text-decoration:none}
+  .hero{padding:38px 0 8px}
+  .kicker{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:10px}
+  .lede{font-size:1.06rem;color:var(--body);max-width:640px}
+
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:24px 0 8px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+  input,select{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:1rem;color:var(--ink);background:#fff}
+  input:focus,select:focus{outline:2px solid rgba(22,104,179,.35);border-color:var(--brand2)}
+  .hint{font-size:.76rem;color:var(--mute);margin-top:5px}
+
+  .result{margin-top:18px;border-radius:12px;background:var(--soft);border:1px solid var(--line);padding:18px;display:none}
+  .result.on{display:block}
+  .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center}
+  @media(max-width:640px){.rgrid{grid-template-columns:repeat(2,1fr)}}
+  .cell .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}
+  .cell .v{font-size:1.55rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .cell .v small{font-size:.8rem;font-weight:500;color:var(--mute)}
+  .verdict{margin-top:16px;padding:12px 14px;border-radius:9px;font-size:.93rem;line-height:1.55}
+  .verdict.good{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+  .verdict.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+  .verdict.note{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+  .arrow-note{font-size:.8rem;color:var(--warn);margin-top:10px}
+
+  table{width:100%;border-collapse:collapse;font-size:.86rem;margin:16px 0;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{background:var(--soft);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:700}
+  tbody tr:hover{background:#f8fafc}
+  .num{text-align:center}
+  details{margin:14px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--ink);padding:10px 0}
+  .callout{border-left:3px solid var(--brand);background:var(--soft);padding:14px 16px;border-radius:0 8px 8px 0;margin:18px 0;font-size:.94rem}
+  .cta{border:1px solid var(--line);border-radius:14px;padding:24px;margin:36px 0;background:linear-gradient(180deg,#fbfdff,#f4f8fc)}
+  .cta h3{margin-top:0}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .btn{display:inline-block;padding:11px 20px;border-radius:9px;font-weight:600;font-size:.94rem;text-decoration:none}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.ghost{border:1px solid #cbd5e1;color:var(--ink);background:#fff}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;font-size:.84rem;color:var(--mute)}
+  .mist{display:grid;grid-template-columns:22px 1fr;gap:12px;margin:16px 0;font-size:.95rem}
+  .mist b{color:var(--ink)}
+  .mist .n{font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">China <span>QC</span> Guide</div>
+    <nav>
+      <a href="#calculator">Calculator</a>
+      <a href="#table">AQL Table</a>
+      <a href="#mistakes">Mistakes</a>
+      <a href="#service">Inspection</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="kicker">Free tool · ISO 2859-1 / ANSI Z1.4</div>
+    <h1>AQL Calculator</h1>
+    <p class="lede">Enter your order quantity, choose an inspection level and an AQL, and get the exact sample size, accept number and reject number — straight from Table 2-A, single sampling, normal inspection. No signup.</p>
+  </section>
+
+  <section class="tool" id="calculator">
+    <div class="grid">
+      <div>
+        <label for="lot">Order quantity (units)</label>
+        <input id="lot" type="number" min="2" step="1" value="5000" inputmode="numeric">
+        <div class="hint">The lot size — how many pieces are in the shipment.</div>
+      </div>
+      <div>
+        <label for="level">Inspection level</label>
+        <select id="level">
+          <option value="I">General I — reduced sampling</option>
+          <option value="II" selected>General II — standard</option>
+          <option value="III">General III — tighter</option>
+        </select>
+        <div class="hint">Level II is the default almost everyone uses.</div>
+      </div>
+      <div>
+        <label for="aql">AQL</label>
+        <select id="aql">
+          <option value="0.65">0.65 — critical / very tight</option>
+          <option value="1.0">1.0 — tight</option>
+          <option value="1.5">1.5 — common</option>
+          <option value="2.5" selected>2.5 — most common</option>
+          <option value="4.0">4.0 — loose</option>
+          <option value="6.5">6.5 — very loose</option>
+        </select>
+        <div class="hint">Most consumer goods use 2.5 for major defects.</div>
+      </div>
+    </div>
+
+    <div class="result" id="result">
+      <div class="rgrid">
+        <div class="cell"><div class="k">Code letter</div><div class="v" id="r-code">—</div></div>
+        <div class="cell"><div class="k">Sample size</div><div class="v" id="r-sample">—</div></div>
+        <div class="cell"><div class="k">Accept ≤</div><div class="v" id="r-ac">—</div></div>
+        <div class="cell"><div class="k">Reject ≥</div><div class="v" id="r-re">—</div></div>
+      </div>
+      <div class="verdict" id="r-verdict"></div>
+      <div class="arrow-note" id="r-arrow"></div>
+    </div>
+  </section>
+
+  <h2>How to read this result</h2>
+  <p>Open the carton that many pieces, inspect the sample, and count <b>defective units</b> against the defect class you bought at that AQL.</p>
+  <ul>
+    <li>Defects found are <b>at or below the accept number</b> → the lot passes. Ship it.</li>
+    <li>Defects found <b>reach the reject number</b> → the lot fails. The supplier has to sort, rework, or replace before it ships.</li>
+    <li>There is no in-between. One unit over the accept number flips the whole lot.</li>
+  </ul>
+
+  <div class="callout">
+    <b>Know what the arrow means.</b> Small orders get a code letter whose row has no plan at your AQL. The <b>↓</b> sends you down to the first row that does have a plan, and <b>you use that row's sample size</b>, not your original one. A 20-unit order at AQL 2.5 doesn't inspect 5 pieces — it inspects 5 only because the arrow lands on C. Get this wrong and you'll sample the wrong quantity every time.
+  </div>
+
+  <h2 id="table">The AQL table (ISO 2859-1, Table 2-A)</h2>
+  <p>Single sampling, normal inspection. <b>↓</b> = use the first plan below. <b>↑</b> = use the first plan above. The sample size always comes from the row the arrow lands on.</p>
+
+  <details open>
+    <summary>Step 1 — lot size to code letter</summary>
+    <table>
+      <thead><tr><th>Lot size (units)</th><th class="num">General I</th><th class="num">General II</th><th class="num">General III</th></tr></thead>
+      <tbody id="tbl-letters"></tbody>
+    </table>
+  </details>
+
+  <details open>
+    <summary>Step 2 — code letter to sample size and accept / reject</summary>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th><th class="num">Sample</th>
+          <th class="num">0.65</th><th class="num">1.0</th><th class="num">1.5</th>
+          <th class="num">2.5</th><th class="num">4.0</th><th class="num">6.5</th>
+        </tr>
+      </thead>
+      <tbody id="tbl-plans"></tbody>
+    </table>
+  </details>
+
+  <h2 id="mistakes">Three mistakes that cost importers the most money</h2>
+
+  <div class="mist"><div class="n">01</div><div>
+    <b>Treating AQL 2.5 as "2.5% defects allowed."</b> It isn't a defect rate on your order — it's a sampling plan. On a 5,000-unit lot the plan is a 200-piece sample: accept at 10 defectives, reject at 11. Read that again. <b>10 out of 200 is 5%.</b> An AQL of 2.5 lets a lot pass while one unit in twenty is bad. If your customer's tolerance is tighter than that, 2.5 is simply the wrong number for you — you need a tighter AQL, and you should expect more lots to fail.
+  </div></div>
+
+  <div class="mist"><div class="n">02</div><div>
+    <b>Inspecting after the balance is paid.</b> An inspection is only leverage if money is still owed. Once you've paid in full, a failed inspection gives you a report and an argument — not a fix. Hold the balance until the lot passes.
+  </div></div>
+
+  <div class="mist"><div class="n">03</div><div>
+    <b>Counted one defect type at one AQL.</b> Real protocols set three: critical (usually <b>zero accepted</b> — ISO 2859-1 has no AQL of 0, so buyers write it into the spec by hand), major (2.5), minor (4.0). One critical defect fails the lot regardless of how few majors you found. If your protocol has a single number, it isn't a protocol.
+  </div></div>
+
+  <h2>What an inspection can't tell you</h2>
+  <p>A sample plan is a statistical bet, not a guarantee. It reliably catches problems that are evenly spread through the lot — wrong color, wrong label, bad stitching, missing parts. It is weak against problems that cluster: one bad carton out of forty, one machine that drifted for an hour, one operator who went home. For those you need to look at <b>how the goods were made</b>, not just what came out — that's a factory audit, not a pre-shipment inspection, and it's a different job with a different checklist.</p>
+
+  <section class="cta" id="service">
+    <h3>Need someone to actually run it?</h3>
+    <p>This calculator tells you what to inspect. Somebody still has to stand in the factory and count. We're in China, we inspect in Mandarin, and you get a written report in English the same day.</p>
+    <ul>
+      <li><b>Remote video inspection — $99.</b> Your supplier walks the goods on camera for an hour while we check against your spec and AQL plan. No travel, no waiting for an inspector to be in the province.</li>
+      <li><b>On-site pre-shipment inspection — $199.</b> An inspector at the factory, full AQL count, photos of every defect, English report with a pass or fail call.</li>
+    </ul>
+    <div class="btns">
+      <a class="btn primary" href="#quote">Get a quote</a>
+      <a class="btn ghost" href="#checklist">Download the checklist</a>
+    </div>
+    <p class="hint" style="margin-top:12px">Typical reply time: under 12 hours, China business hours.</p>
+  </section>
+
+  <h2>One more thing worth knowing</h2>
+  <p>Most inspection disputes aren't about the count — they're about the <b>spec</b>. If your PO says "high quality" and nothing else, an inspector has nothing to measure against, and a supplier has nothing to be held to. Before you book any inspection, write down: what counts as a critical defect, what counts as major, what the sample photos should show, and which AQL applies to which. Ten minutes of writing saves a container.</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    AQL values from ISO 2859-1 / ANSI/ASQ Z1.4, Table 1 and Table 2-A (single sampling, normal inspection). This tool is a reference aid; your buyer's written protocol governs. © China QC Guide
+  </div>
+</footer>
+
+<script>
+// ---- ISO 2859-1 tables -------------------------------------------------
+const LETTERS = ["A","B","C","D","E","F","G","H","J","K","L","M","N","P","Q","R"];
+const SAMPLE  = {A:2,B:3,C:5,D:8,E:13,F:20,G:32,H:50,J:80,K:125,L:200,M:315,N:500,P:800,Q:1250,R:2000};
+
+// lot size -> code letter, per level
+const LOT_ROWS = [
+  [2,8], [9,15], [16,25], [26,50], [51,90], [91,150], [151,280],
+  [281,500], [501,1200], [1201,3200], [3201,10000], [10001,35000],
+  [35001,150000], [150001,500000], [500001, Infinity]
+];
+const MAP = {
+  I:   ["A","A","B","C","C","D","E","F","G","H","J","K","L","M","N"],
+  II:  ["A","B","C","D","E","F","G","H","J","K","L","M","N","P","Q"],
+  III: ["B","C","D","E","F","G","H","J","K","L","M","N","P","Q","R"]
+};
+
+// Table 2-A. "D" = down arrow, "U" = up arrow, else "ac/re"
+const AQL_COLS = ["0.65","1.0","1.5","2.5","4.0","6.5"];
+const PLANS = {
+  A: ["D","D","D","D","D","0/1"],
+  B: ["D","D","D","D","0/1","U"],
+  C: ["D","D","D","0/1","D","1/2"],
+  D: ["D","D","0/1","U","D","1/2"],
+  E: ["D","0/1","U","D","1/2","2/3"],
+  F: ["0/1","U","D","1/2","2/3","3/4"],
+  G: ["U","D","1/2","2/3","3/4","5/6"],
+  H: ["D","1/2","2/3","3/4","5/6","7/8"],
+  J: ["1/2","2/3","3/4","5/6","7/8","10/11"],
+  K: ["2/3","3/4","5/6","7/8","10/11","14/15"],
+  L: ["3/4","5/6","7/8","10/11","14/15","21/22"],
+  M: ["5/6","7/8","10/11","14/15","21/22","U"],
+  N: ["7/8","10/11","14/15","21/22","U","U"],
+  P: ["10/11","14/15","21/22","U","U","U"],
+  Q: ["14/15","21/22","U","U","U","U"],
+  R: ["21/22","U","U","U","U","U"]
+};
+
+function letterFor(lot, level){
+  for (let i=0;i<LOT_ROWS.length;i++){
+    const [lo,hi] = LOT_ROWS[i];
+    if (lot >= lo && lot <= hi) return MAP[level][i];
+  }
+  return null;
+}
+
+function planFor(letter, aqlIdx){
+  let li = LETTERS.indexOf(letter);
+  let cell = PLANS[letter][aqlIdx];
+  let hops = 0;
+  // follow arrows to the first real plan
+  while ((cell === "D" || cell === "U") && hops < 20){
+    li += (cell === "D") ? 1 : -1;
+    if (li < 0 || li >= LETTERS.length) return null;
+    cell = PLANS[LETTERS[li]][aqlIdx];
+    hops++;
+  }
+  if (!cell.includes("/")) return null;
+  const [ac, re] = cell.split("/").map(Number);
+  return { code: LETTERS[li], sample: SAMPLE[LETTERS[li]], ac, re,
+           moved: hops > 0, from: letter };
+}
+
+// ---- wire up ------------------------------------------------------------
+const $ = id => document.getElementById(id);
+
+function calc(){
+  const lot = parseInt($("lot").value, 10);
+  const level = $("level").value;
+  const aqlIdx = AQL_COLS.indexOf($("aql").value);
+  const box = $("result");
+  if (!lot || lot < 2){ box.classList.remove("on"); return; }
+
+  const letter = letterFor(lot, level);
+  if (!letter){ box.classList.remove("on"); return; }
+  const plan = planFor(letter, aqlIdx);
+  if (!plan){ box.classList.remove("on"); return; }
+
+  box.classList.add("on");
+  $("r-code").textContent = plan.code;
+  $("r-sample").innerHTML = plan.sample + ' <small>units</small>';
+  $("r-ac").textContent = plan.ac;
+  $("r-re").textContent = plan.re;
+
+  const pct = (plan.sample * plan.ac / lot * 100);
+  $("r-verdict").className = "verdict good";
+  $("r-verdict").innerHTML =
+    `Inspect <b>${plan.sample} units</b> out of <b>${lot.toLocaleString()}</b>. `+
+    `The lot passes with <b>${plan.ac}</b> defective unit${plan.ac===1?"":"s"} or fewer, and fails at <b>${plan.re}</b>.`;
+
+  if (plan.moved){
+    $("r-arrow").innerHTML =
+      `Your lot is code letter <b>${plan.from}</b>, but that row has no plan at AQL ${AQL_COLS[aqlIdx]}. `+
+      `The arrow moved to <b>${plan.code}</b> — so the sample size is ${plan.sample}, not ${SAMPLE[plan.from]}. `+
+      `This is the step most people get wrong.`;
+  } else {
+    $("r-arrow").textContent = "";
+  }
+}
+["lot","level","aql"].forEach(id => {
+  $(id).addEventListener("input", calc);
+  $(id).addEventListener("change", calc);
+});
+
+// ---- render tables ------------------------------------------------------
+function renderTables(){
+  const lt = $("tbl-letters");
+  LOT_ROWS.forEach((r,i) => {
+    const label = r[1] === Infinity ? "500,001 and over"
+                : (r[0] === 2 ? "2 to 8" : `${r[0].toLocaleString()} to ${r[1].toLocaleString()}`);
+    lt.insertAdjacentHTML("beforeend",
+      `<tr><td>${label}</td><td class="num">${MAP.I[i]} (${SAMPLE[MAP.I[i]]})</td>`+
+      `<td class="num">${MAP.II[i]} (${SAMPLE[MAP.II[i]]})</td>`+
+      `<td class="num">${MAP.III[i]} (${SAMPLE[MAP.III[i]]})</td></tr>`);
+  });
+
+  const pt = $("tbl-plans");
+  LETTERS.forEach(L => {
+    const cells = PLANS[L].map(c => {
+      const txt = c === "D" ? "↓" : c === "U" ? "↑" : c.replace("/"," / ");
+      return `<td class="num">${txt}</td>`;
+    }).join("");
+    pt.insertAdjacentHTML("beforeend",
+      `<tr><td><b>${L}</b></td><td class="num">${SAMPLE[L]}</td>${cells}</tr>`);
+  });
+}
+renderTables();
+calc();
+
+// ---- self-check (silent in console) ------------------------------------
+console.assert(planFor("L",3).ac === 10, "L @ AQL 2.5 must be 10/11");
+console.assert(planFor("F",1).code === "E", "F @ AQL 1.0 must fall back to E");
+console.assert(planFor("A",3).code === "C", "A @ AQL 2.5 must fall to C");
+console.assert(letterFor(3000,"II") === "L", "3000 units at level II is L");
+</script>
+</body>
+</html>
