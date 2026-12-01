@@ -152,6 +152,8 @@ languages:
           Two systems. One sky. Daily horoscopes, elemental deep-dives, and cross-cultural astrology — all in one place.
 
           **Explore:** [Daily Horoscope](/categories/daily-astrology/) · [BaZi Basics](/categories/bazi/) · [Elements & Compatibility](/categories/elements-compatibility/)
+      footer:
+        text: "[Terms of Service](/terms/) · [Privacy Policy](/privacy/) · [Shop](/shop/) · [Contact](mailto:hello@aliandesign.com)"
     menu:
       main:
         - identifier: home
@@ -200,6 +202,8 @@ languages:
           两套体系，同一片星空。每日运势、五行深度解读、中西占星碰撞——尽在此处。
 
           **开始探索：** [每日运势](/zh/categories/daily-astrology/) · [八字入门](/zh/categories/bazi/) · [元素与相容性](/zh/categories/elements-compatibility/)
+      footer:
+        text: "[服务条款](/zh/terms/) · [隐私政策](/zh/privacy/) · [商店](/zh/shop/) · [联系](mailto:hello@aliandesign.com)"
     menu:
       main:
         - identifier: home
