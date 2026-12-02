@@ -46,3 +46,7 @@
 
 ## External Profiles
 - Pinterest: https://pinterest.com/arrivalkit
+
+## Fishing Tools (free, no signup)
+Four offline browser calculators for anglers: solunar feeding periods, line/leader conversion across lb-kg-PE-mm, hook size charts mapped to species, and fish weight from length and girth with a stated ±10% error band.
+Hub: https://astro.aliandesign.com/fishing-tools/
