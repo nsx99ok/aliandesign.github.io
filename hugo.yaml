@@ -151,7 +151,7 @@ languages:
 
           Two systems. One sky. Daily horoscopes, elemental deep-dives, and cross-cultural astrology — all in one place.
 
-          **Explore:** [Daily Horoscope](/categories/daily-astrology/) · [BaZi Basics](/categories/bazi/) · [Elements & Compatibility](/categories/elements-compatibility/)
+          **Explore:** [Daily Horoscope](/categories/daily-astrology/) · [BaZi Basics](/categories/bazi/) · [Elements & Compatibility](/categories/elements-compatibility/) · [AI Decisions](/categories/ai-decisions/)
       footer:
         text: "[Terms of Service](/terms/) · [Privacy Policy](/privacy/) · [Shop](/shop/) · [Contact](mailto:hello@aliandesign.com)"
     menu:
@@ -172,6 +172,14 @@ languages:
           name: "🔥 Elements & Compat"
           url: /categories/elements-compatibility/
           weight: 30
+        - identifier: ai-decisions
+          name: "🧭 AI Decisions"
+          url: /categories/ai-decisions/
+          weight: 31
+        - identifier: source7
+          name: "📝 Source7"
+          url: /source7/
+          weight: 32
         - identifier: shop
           name: "🛍️ Shop"
           url: /shop/
@@ -201,7 +209,7 @@ languages:
 
           两套体系，同一片星空。每日运势、五行深度解读、中西占星碰撞——尽在此处。
 
-          **开始探索：** [每日运势](/zh/categories/daily-astrology/) · [八字入门](/zh/categories/bazi/) · [元素与相容性](/zh/categories/elements-compatibility/)
+          **开始探索：** [每日运势](/zh/categories/daily-astrology/) · [八字入门](/zh/categories/bazi/) · [元素与相容性](/zh/categories/elements-compatibility/) · [AI决策](/zh/categories/ai-decisions/)
       footer:
         text: "[服务条款](/zh/terms/) · [隐私政策](/zh/privacy/) · [商店](/zh/shop/) · [联系](mailto:hello@aliandesign.com)"
     menu:
@@ -222,6 +230,14 @@ languages:
           name: "🔥 五行与相容"
           url: /zh/categories/elements-compatibility/
           weight: 30
+        - identifier: ai-decisions
+          name: "🧭 AI决策"
+          url: /zh/categories/ai-decisions/
+          weight: 31
+        - identifier: source7
+          name: "📝 Source7"
+          url: /zh/source7/
+          weight: 32
         - identifier: shop
           name: "🛍️ 商店"
           url: /zh/shop/
