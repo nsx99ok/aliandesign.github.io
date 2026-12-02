@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fish Weight Calculator — Estimate Weight From Length and Girth</title>
+<meta name="description" content="Estimate a fish's weight from its length and girth using species-specific formulas. Includes the standard length-girth method, a species coefficient table, and honest error ranges.">
+<link rel="canonical" href="https://astro.aliandesign.com/fishing-tools/tools/fish-weight-calculator.html">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fish Weight Calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in browser)",
+  "description": "Estimates fish weight from length and girth measurements using species-specific coefficients, and states the error range honestly.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Length plus girth weight estimate",
+    "Species-specific coefficients",
+    "Metric and imperial input",
+    "States the real error range instead of false precision"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How accurate is a length and girth weight estimate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Expect roughly plus or minus 10 percent against a certified scale, and treat the result as a range rather than a number. The formula assumes a typical body shape for the species, so a fish that is unusually spawned out, unusually fat, or was measured loosely will land outside that band. For records or regulated size limits, use a certified scale, not an estimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I measure girth correctly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wrap the tape around the fattest part of the body, usually just in front of the dorsal fin, with the fish lying flat and the tape snug but not compressing the flesh. Measuring at the wrong point along the body is the largest single source of error, larger than the formula choice. Keep the tape perpendicular to the body axis rather than angled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is total length versus fork length versus standard length?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Total length runs from the tip of the snout to the tip of the tail with the tail lobes squeezed together. Fork length stops at the fork of the tail. Standard length stops where the body meets the tail fin. Most weight formulas are built on total length, so using fork length by mistake makes the fish read lighter than it is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I release a fish I have measured and weighed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you plan to release, keep the fish in the water or hold it horizontally with wet hands and support the belly. Do not hold a heavy fish vertically by the jaw, since that can damage internal organs. Measuring takes a few seconds; have the tape and scale ready before you lift the fish so it is out of the water for as short a time as possible."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark">◐</span> Fishing Tools</a>
+    <nav class="site-nav">
+      <a href="best-fishing-time.html">Solunar calculator</a>
+      <a href="line-converter.html">Line converter</a>
+      <a href="hook-size-chart.html">Hook chart</a>
+      <a href="fish-weight-calculator.html">Weight calculator</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Fish weight calculator</h1>
+    <p class="lede">Length plus girth, with a coefficient for the species you are holding. Gives you an estimate and tells you the error band instead of pretending the number is exact.</p>
+    <div class="trust">
+      <span>No signup</span>
+      <span>Runs offline</span>
+      <span>No ads</span>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="calc-grid cols-4">
+      <div class="field">
+        <label for="species">Species</label>
+        <select id="species">
+          <option value="bass" selected>Largemouth bass</option>
+          <option value="smallmouth">Smallmouth bass</option>
+          <option value="trout">Trout</option>
+          <option value="salmon">Salmon</option>
+          <option value="pike">Northern pike</option>
+          <option value="walleye">Walleye</option>
+          <option value="catfish">Catfish</option>
+          <option value="carp">Carp</option>
+          <option value="bluegill">Bluegill / panfish</option>
+          <option value="striper">Striped bass</option>
+          <option value="redfish">Redfish</option>
+          <option value="generic">Other / unknown</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="unit">Units</label>
+        <select id="unit">
+          <option value="in" selected>Inches / pounds</option>
+          <option value="cm">Centimetres / kilograms</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="len">Length <span class="hint" id="lenUnit">(in, total length)</span></label>
+        <input type="number" id="len" value="18" min="1" step="0.25">
+      </div>
+      <div class="field">
+        <label for="girth">Girth <span class="hint" id="girthUnit">(in, fattest point)</span></label>
+        <input type="number" id="girth" value="12" min="0.5" step="0.25">
+      </div>
+    </div>
+    <p class="hint" id="hint">Measure length nose to tail tip, girth around the fattest part just ahead of the dorsal fin.</p>
+  </div>
+
+  <h2>Estimate</h2>
+  <div class="card">
+    <div class="kv" id="out"></div>
+  </div>
+
+  <h2>How the number is built</h2>
+  <div class="prose">
+    <p>The standard field formula is <strong>weight = length &times; girth&sup2; &divide; C</strong>, where C is a species coefficient. Girth is squared because a fish grows in cross-section as well as length, so a fish 10 percent longer is well over 10 percent heavier.</p>
+    <p>The coefficient is where the guesswork lives. A bass is thick through the shoulders, an pike is a tube, a trout is slim. Using one generic coefficient across species is the reason two online calculators give the same fish two different weights. This page uses a separate coefficient per species and still tells you the answer is an estimate.</p>
+    <p>In metric, the same relationship holds with the coefficient scaled to centimetres and kilograms. The table below shows what each species is calibrated against.</p>
+  </div>
+
+  <div class="card">
+    <div class="kv" id="tbl"></div>
+  </div>
+
+  <h2>Where the error comes from</h2>
+  <div class="prose">
+    <p>Three things move the result, in order of how much damage they do:</p>
+    <p><strong>1. Measuring girth in the wrong place.</strong> Two inches off along the body can swing the answer by more than the choice of coefficient. Find the fattest point, keep the tape square to the body, and do not pull it tight enough to compress the fish.</p>
+    <p><strong>2. Using the wrong length definition.</strong> Total, fork, and standard length differ by several inches on a big fish. Most coefficients assume total length, meaning snout to tail tip with the lobes pinched together.</p>
+    <p><strong>3. The fish not being typical.</strong> A spawned-out female in spring weighs noticeably less than the formula predicts for her length. A pre-spawn female weighs more. The formula describes an average body, and real fish are not averages.</p>
+    <p>For a fishing story the estimate is fine. For a record or a regulated size limit, use a certified scale and follow the rules exactly: several jurisdictions will not accept a length-girth conversion at all.</p>
+  </div>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details>
+      <summary>How accurate is this really?</summary>
+      <p>Call it plus or minus 10 percent against a certified scale, and read the answer as a band rather than a number. Well-measured fish of typical build land closer; spawned-out or oddly proportioned fish land further out.</p>
+    </details>
+    <details>
+      <summary>Where exactly do I measure girth?</summary>
+      <p>Around the fattest part of the body, normally just ahead of the dorsal fin, with the tape perpendicular to the body and snug without squeezing. Consistency matters more than the exact landmark: measure the same way every time and your numbers become comparable trip to trip.</p>
+    </details>
+    <details>
+      <summary>Do I use total length or fork length?</summary>
+      <p>Total length: snout to the tip of the tail with the lobes pinched together. If you measured to the fork by mistake, your estimate will come out light, and the error grows with the size of the fish.</p>
+    </details>
+    <details>
+      <summary>Can I use this for a record or a size limit?</summary>
+      <p>No. Records need a certified scale and witnesses, and many regulations are written around measured length rather than weight specifically so that estimates cannot be used. Treat this as a fishing-log tool.</p>
+    </details>
+    <details>
+      <summary>Why does my fish weigh less than last year at the same length?</summary>
+      <p>Season and spawning cycle mostly. A fish measured just after spawning is lighter for its length than the same fish in autumn. If you log length, girth, date and water, the pattern becomes visible in your own records within a season or two.</p>
+    </details>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Fishing Tools — free calculators for anglers.</span>
+    <span><a href="../index.html">All tools</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // species -> [imperial C, metric C, label, typical build note]
+  var SPECIES = {
+    bass:      [1050, 0.0000, "Largemouth bass", "Thick shoulders, deep belly"],
+    smallmouth:[1100, 0.0000, "Smallmouth bass", "Slightly slimmer than largemouth"],
+    trout:     [800,  0.0000, "Trout", "Slim, torpedo shaped"],
+    salmon:    [800,  0.0000, "Salmon", "Full-bodied, varies hugely by run"],
+    pike:      [900,  0.0000, "Northern pike", "Long tube, heavy head"],
+    walleye:   [900,  0.0000, "Walleye", "Slim to average"],
+    catfish:   [900,  0.0000, "Catfish", "Heavy head, broad body"],
+    carp:      [800,  0.0000, "Carp", "Deep bodied, round"],
+    bluegill:  [1200, 0.0000, "Bluegill / panfish", "Tall and flat sided"],
+    striper:   [900,  0.0000, "Striped bass", "Muscular, thick mid-body"],
+    redfish:   [900,  0.0000, "Redfish", "Broad shoulders"],
+    generic:   [900,  0.0000, "Other / unknown", "Mid-range assumption"]
+  };
+
+  function row(k, v, cls) {
+    return '<div class="kv-row"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
+  }
+
+  function update() {
+    var spKey = document.getElementById("species").value;
+    var unit = document.getElementById("unit").value;
+    var len = parseFloat(document.getElementById("len").value);
+    var girth = parseFloat(document.getElementById("girth").value);
+    var out = document.getElementById("out");
+    var hint = document.getElementById("hint");
+
+    document.getElementById("lenUnit").textContent = unit === "in" ? "(in, total length)" : "(cm, total length)";
+    document.getElementById("girthUnit").textContent = unit === "in" ? "(in, fattest point)" : "(cm, fattest point)";
+
+    if (!isFinite(len) || !isFinite(girth) || len <= 0 || girth <= 0) {
+      out.innerHTML = row("Estimate", "Enter length and girth above");
+      return;
+    }
+    if (girth > len) {
+      out.innerHTML = row("Check measurements", "Girth is larger than length — that almost always means a tape error. Girth is normally 60 to 80 percent of length.");
+      return;
+    }
+
+    var sp = SPECIES[spKey];
+    var weight, unitLabel, convNote, formulaC;
+
+    if (unit === "in") {
+      // 英制：W(lb) = L(in) × G(in)² ÷ C
+      weight = (len * girth * girth) / sp[0];
+      formulaC = sp[0];
+      unitLabel = weight.toFixed(2) + " lb";
+      convNote = (weight * 0.4536).toFixed(2) + " kg";
+    } else {
+      // 公制换算：1 in = 2.54 cm，1 lb = 0.4536 kg
+      // W(kg) = L(cm) × G(cm)² ÷ (2.54³ × C ÷ 0.4536) = L × G² ÷ (36.128 × C)
+      var cMetric = 36.128 * sp[0];
+      weight = (len * girth * girth) / cMetric;
+      formulaC = Math.round(cMetric);
+      unitLabel = weight.toFixed(2) + " kg";
+      convNote = (weight * 2.2046).toFixed(2) + " lb";
+    }
+
+    var low = weight * 0.9, high = weight * 1.1;
+    var unitShort = unit === "in" ? " lb" : " kg";
+
+    out.innerHTML =
+      row("Estimated weight", '<strong>' + unitLabel + '</strong>') +
+      row("Likely range", low.toFixed(2) + unitShort + " – " + high.toFixed(2) + unitShort) +
+      row("Also", convNote) +
+      row("Species basis", sp[2] + ' <span class="hint">' + sp[3] + '</span>') +
+      row("Formula", "length &times; girth&sup2; &divide; " + formulaC);
+
+    hint.textContent = "Estimates run about ±10% against a certified scale. Not valid for records or regulated size limits.";
+  }
+
+  function renderTable() {
+    var html = "";
+    Object.keys(SPECIES).forEach(function (k) {
+      var s = SPECIES[k];
+      html += '<div class="kv-row"><span class="k">' + s[2] + '</span><span class="v">÷ ' +
+              s[0] + ' <span class="hint">' + s[3] + '</span></span></div>';
+    });
+    document.getElementById("tbl").innerHTML = html;
+  }
+
+  ["species", "unit", "len", "girth"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", update);
+    document.getElementById(id).addEventListener("change", update);
+  });
+
+  renderTable();
+  update();
+})();
+</script>
+
+</body>
+</html>
