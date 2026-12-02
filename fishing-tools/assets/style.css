@@ -286,3 +286,70 @@ div.tool { opacity: .72; }
 .tool strong { display: block; font-size: 16.5px; letter-spacing: -.01em; margin-bottom: 5px; }
 .tool .what { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
 
+
+
+/* ---------- article tables & quotes (braid-diameter-explained) ---------- */
+main article h1 { margin-bottom: 14px; }
+main article h2 { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line); }
+main article h3 { margin-top: 24px; color: var(--ink); }
+main article p { color: var(--muted); line-height: 1.75; }
+main article li { color: var(--muted); line-height: 1.7; margin-bottom: 6px; }
+main article strong { color: var(--ink); }
+
+main article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 22px;
+  font-size: 0.94rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+main article caption {
+  caption-side: top;
+  text-align: left;
+  color: var(--dim);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  padding: 0 0 9px;
+}
+main article th {
+  text-align: left;
+  padding: 11px 13px;
+  background: var(--panel-2);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+main article td {
+  padding: 10px 13px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+main article tbody tr:last-child td { border-bottom: none; }
+main article tbody tr:hover td { background: var(--bg-2); }
+
+main article blockquote {
+  margin: 18px 0;
+  padding: 14px 18px;
+  background: var(--bg-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
+main article blockquote p {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+main article blockquote p:last-child { margin-bottom: 0; }
+
+@media (max-width: 620px) {
+  main article table { font-size: 0.86rem; }
+  main article th, main article td { padding: 8px 9px; }
+  main article th { white-space: normal; }
+}

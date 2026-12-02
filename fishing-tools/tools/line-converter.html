@@ -42,7 +42,7 @@
       "name": "What does PE rating mean on a fishing rod?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "PE is the Japanese sizing system for braided line, short for polyethylene. The number refers to the line's weight per unit length rather than its breaking strain: PE 1.0 weighs about one gram per metre. Because braid density is consistent, the PE number maps closely to diameter, which is why Japanese rods and reels are rated in PE rather than pounds."
+        "text": "PE is the Japanese sizing system for braided line, short for polyethylene. Despite the name pointing at the material, it is a diameter gauge far more than a strength rating: PE 1.0 is nominally 0.165 mm across. The underlying weight basis is a denier figure (about 200 denier for PE 1.0, roughly 0.02 to 0.03 g per metre), not one gram per metre. Japanese reels are rated in PE because it predicts how many metres of line fit on the spool, not how hard the line pulls. The strength attached to a given PE size is not fixed: PE 1.0 is quoted anywhere from about 15 lb to 24 lb depending on strand count and manufacturer."
       }
     },
     {
@@ -83,6 +83,12 @@
   <link rel="icon" href="/fishing-tools/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/fishing-tools/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/fishing-tools/assets/apple-touch-icon.png">
+<link rel="manifest" href="/fishing-tools/manifest.json">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fishing Tools">
 </head>
 <body>
 
@@ -104,6 +110,11 @@
   <section class="hero">
     <h1>Fishing line converter</h1>
     <p class="lede">Pounds, kilograms, PE rating and actual diameter — converted in both directions, per material. Because a "20 lb" braid and a "20 lb" mono are not remotely the same thickness.</p>
+
+    <p class="note-link" style="margin:14px 0 0;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;">
+      Why do charts list a 20 lb braid as both 0.205 mm and 0.45 mm?
+      <a href="braid-diameter-explained.html" style="color:var(--accent);font-weight:600;">Read the source-by-source breakdown →</a>
+    </p>
     <div class="trust">
       <span>No signup</span>
       <span>Runs offline</span>
@@ -408,5 +419,12 @@
 })();
 </script>
 
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/fishing-tools/sw.js', { scope: '/fishing-tools/' }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
