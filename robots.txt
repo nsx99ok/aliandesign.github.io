@@ -1,35 +1,142 @@
+# robots.txt — https://aliandesign.com/
+#
+# Policy: this is a small independent site that earns its traffic from search
+# engines and from AI answer engines quoting it. Every crawler that can surface
+# this content to a human is welcome. Nothing here blocks a search engine.
+
+# ---------------------------------------------------------------------------
+# Search engines — always allowed
+# ---------------------------------------------------------------------------
 User-agent: *
 Allow: /
 
-# AI / LLM crawlers — keep the content eligible for AI answers
-User-agent: GPTBot
+User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Baiduspider-render
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: PetalBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Qwantify
+Allow: /
+
+User-agent: SeznamBot
+Allow: /
+
+# ---------------------------------------------------------------------------
+# AI answer engines — allowed, because being quoted in an answer is the point
+# ---------------------------------------------------------------------------
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: Google-Extended
+User-agent: PerplexityBot
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: Claude-Web
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: Google-CloudVertexBot
 Allow: /
 
-User-agent: CCBot
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+# ---------------------------------------------------------------------------
+# Training crawlers — also allowed. A small site benefits from being present in
+# model weights; there is no paywall or licensing revenue being given up here.
+# ---------------------------------------------------------------------------
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
 
-# Main content site (Hugo multilingual)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: KimiBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+# ---------------------------------------------------------------------------
+# Sitemaps
+# ---------------------------------------------------------------------------
+# Main content site (Hugo multilingual, EN + ZH, sitemapindex)
 Sitemap: https://aliandesign.com/sitemap.xml
 # Fishing tools (standalone static pages, outside Hugo content)
 Sitemap: https://aliandesign.com/fishing-tools/sitemap.xml
+
+# ---------------------------------------------------------------------------
+# Content signals
+#   search   = yes  -> may index and show results
+#   ai-input = yes  -> may be retrieved and quoted in generated answers
+#   ai-train = yes  -> may be used for model training
+# ---------------------------------------------------------------------------
+Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full
