@@ -30,6 +30,6 @@ User-agent: Applebot-Extended
 Allow: /
 
 # Main content site (Hugo multilingual)
-Sitemap: https://astro.aliandesign.com/sitemap.xml
+Sitemap: https://aliandesign.com/sitemap.xml
 # Fishing tools (standalone static pages, outside Hugo content)
-Sitemap: https://astro.aliandesign.com/fishing-tools/sitemap.xml
+Sitemap: https://aliandesign.com/fishing-tools/sitemap.xml

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://astro.aliandesign.com/fishing-tools/sitemap.xml
+Sitemap: https://aliandesign.com/fishing-tools/sitemap.xml
