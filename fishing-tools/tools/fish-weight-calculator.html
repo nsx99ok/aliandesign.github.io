@@ -83,6 +83,12 @@
   <link rel="icon" href="/fishing-tools/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/fishing-tools/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/fishing-tools/assets/apple-touch-icon.png">
+<link rel="manifest" href="/fishing-tools/manifest.json">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fishing Tools">
 </head>
 <body>
 
@@ -302,5 +308,12 @@
 })();
 </script>
 
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/fishing-tools/sw.js', { scope: '/fishing-tools/' }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
