@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaZi Chart Calculator — Free Four Pillars of Destiny (No Signup)</title>
+<meta name="description" content="Free BaZi (Four Pillars) calculator in your browser. Correct solar-time adjustment by longitude, all Ten Gods, hidden stems, and element counts — with the Chinese characters next to every English term. No signup, no ads, nothing sent to a server.">
+<link rel="canonical" href="https://aliandesign.com/bazi-tools/tools/bazi-calculator.html">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* page-specific: element colour system */
+  :root {
+    --wx-wood:  #4ade80;
+    --wx-fire:  #f87171;
+    --wx-earth: #d6a75c;
+    --wx-metal: #cbd5e1;
+    --wx-water: #60a5fa;
+  }
+  .bazi-form { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12.5px; color: var(--muted); letter-spacing: .02em; text-transform: uppercase; font-weight: 600; }
+  .field input, .field select {
+    background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 9px; padding: 10px 11px; font-size: 15px; font-family: inherit; width: 100%;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--accent-dim); border-color: var(--accent); }
+  .field .hint { font-size: 11.5px; color: var(--dim); line-height: 1.4; }
+  .btn-go {
+    background: var(--accent); color: #10151f; border: 0; border-radius: 9px;
+    padding: 12px 20px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-go:hover { filter: brightness(1.08); }
+
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0; }
+  @media (max-width: 620px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+  .pillar {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 10px; text-align: center;
+  }
+  .pillar .plabel { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .pillar .gz { font-size: 34px; line-height: 1.25; margin: 8px 0 2px; font-weight: 600; letter-spacing: .04em; }
+  .pillar .py { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .pillar .god { font-size: 12.5px; color: var(--accent); font-weight: 600; }
+  .pillar .god-en { font-size: 11.5px; color: var(--muted); }
+  .pillar .animal { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+  .pillar .hidden { font-size: 11.5px; color: var(--dim); margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 7px; }
+
+  .wx-wood  { color: var(--wx-wood); }
+  .wx-fire  { color: var(--wx-fire); }
+  .wx-earth { color: var(--wx-earth); }
+  .wx-metal { color: var(--wx-metal); }
+  .wx-water { color: var(--wx-water); }
+
+  .dm-box { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 16px 18px; margin: 16px 0; }
+  .dm-box .dm-title { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); font-weight: 700; margin-bottom: 8px; }
+  .dm-box .dm-main { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+  .dm-box p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; }
+
+  .wx-bars { display: grid; gap: 9px; margin: 14px 0; }
+  .wx-row { display: grid; grid-template-columns: 78px 1fr 34px; gap: 10px; align-items: center; font-size: 13.5px; }
+  .wx-track { background: var(--panel-2); border-radius: 6px; height: 15px; overflow: hidden; }
+  .wx-fill { height: 100%; border-radius: 6px; transition: width .45s ease; }
+  .wx-count { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  table.terms { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+  table.terms th, table.terms td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.terms th { color: var(--dim); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  table.terms td.zh { font-size: 16px; color: var(--accent); white-space: nowrap; }
+
+  .note { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; font-size: 13.5px; color: var(--muted); margin: 14px 0; }
+  .note strong { color: var(--ink); }
+  .err { background: #3a1a1a; border: 1px solid #7f2b2b; color: #ffc9c9; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+  .hidden-init { display: none; }
+  .copy-line { font-size: 12.5px; color: var(--dim); margin-top: 12px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BaZi Chart Calculator",
+  "url": "https://aliandesign.com/bazi-tools/tools/bazi-calculator.html",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Runs entirely in the browser; JavaScript required.",
+  "description": "Free Four Pillars (BaZi) calculator with solar-time correction by longitude, Ten Gods, hidden stems and element counts.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">☯</span> BaZi Tools</a>
+    <nav class="site-nav">
+      <a href="./">Chart calculator</a>
+      <a href="#terms">Term glossary</a>
+      <a href="#solar-time">Solar time</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" style="padding:30px 0 6px">
+    <h1>BaZi chart calculator</h1>
+    <p class="lede">Four Pillars of Destiny, calculated in your browser. No signup, no ads, and no clock-time rounding — if you know your birth <em>longitude</em>, the hour pillar is corrected to true solar time, which changes the reading for a large share of people born near an hour boundary.</p>
+  </section>
+
+  <section class="panel" style="padding:20px">
+    <form class="bazi-form" id="f">
+      <div class="field">
+        <label for="bd">Birth date</label>
+        <input type="date" id="bd" required min="1900-01-01" max="2100-12-31">
+      </div>
+      <div class="field">
+        <label for="bt">Birth time (clock)</label>
+        <input type="time" id="bt" required value="12:00">
+        <div class="hint">Local clock time as written on the certificate.</div>
+      </div>
+      <div class="field">
+        <label for="lon">Longitude <span style="color:var(--dim)">optional</span></label>
+        <input type="number" id="lon" step="0.01" min="-180" max="180" placeholder="e.g. 106.4">
+        <div class="hint">Degrees east, + for east / − for west. Enables solar-time correction.</div>
+      </div>
+      <div class="field">
+        <label for="sect">Late Zi hour</label>
+        <select id="sect">
+          <option value="1" selected>Next day (23:00–23:59)</option>
+          <option value="2">Same day</option>
+        </select>
+        <div class="hint">Schools disagree; switch it to compare both readings.</div>
+      </div>
+      <div class="field" style="grid-column: 1 / -1">
+        <button type="submit" class="btn-go">Calculate chart</button>
+      </div>
+    </form>
+    <p class="copy-line">Everything runs locally. Coordinates and dates never leave this device.</p>
+  </section>
+
+  <section id="out" class="hidden-init"></section>
+
+  <section id="solar-time" style="margin-top:34px">
+    <h2>Why longitude changes the hour pillar</h2>
+    <p class="muted">BaZi divides the day into twelve double-hours keyed to the sun, not to a time zone. China uses one clock for the whole country (UTC+8, centred on 120°E), so a birth recorded at 03:30 in Jingxi (106.4°E) actually happened about 54 minutes earlier in solar terms — 02:36 — which falls in the <em>Chou</em> (Ox) hour rather than the <em>Yin</em> (Tiger) hour. The day pillar is unchanged; the hour pillar and its Ten God are not.</p>
+    <div class="note">
+      <strong>What this calculator does:</strong> corrects clock time by (longitude − 120) × 4 minutes and rolls the date if the correction crosses midnight.<br>
+      <strong>What it deliberately leaves out:</strong> the equation of time, which shifts the result by at most ±16 minutes per year and only matters if the birth time is known to that precision. DST is not applied — enter the clock time actually recorded, then adjust longitude to your birth place.
+    </div>
+  </section>
+
+  <section id="terms" style="margin-top:34px">
+    <h2>Ten Gods — English, pinyin, Chinese</h2>
+    <p class="muted">English BaZi sources translate these inconsistently. Every term below carries the Chinese characters and pinyin so it can be matched against a Chinese text.</p>
+    <div id="termTable"></div>
+  </section>
+
+  <section style="margin-top:34px">
+    <h2>What this calculator does not do</h2>
+    <p class="muted">It computes the chart. It does not tell you whether you are “strong” or “weak”, does not rank useful gods, and does not predict events. Those are interpretive layers where practitioners legitimately disagree, and a calculator that silently picks one school is hiding a judgement call inside arithmetic. The numbers here are checkable; the reading is yours.</p>
+  </section>
+  <section id="reading" style="margin-top:34px">
+    <h2>The reading is yours — or you can borrow ours</h2>
+    <p class="muted">That paragraph above is not modesty, it is a boundary: a calculator can compute a chart, but it cannot decide what your chart <em>means</em>. We make that call every week anyway — which element is actually doing the work in your chart, what this month's stems and branches change, and what the same moment looks like through Western astrology. Same instant, two systems, one email.</p>
+    <form action="https://formsubmit.co/hello@aliandesign.com" method="POST" style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px">
+      <input type="email" name="email" required placeholder="you@example.com" style="flex:1 1 240px;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font-size:15px" />
+      <button type="submit" class="btn-go">Send me the weekly reading</button>
+      <input type="hidden" name="_subject" value="BaZi weekly - new subscriber" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value="https://aliandesign.com/bazi-tools/?subscribed=1" />
+    </form>
+    <p class="muted" style="font-size:13.5px">One email a week, free. We do not sell your address, and the calculator above keeps working with no signup, offline, forever.</p>
+  </section>
+
+</main>
+
+<footer style="border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px">
+  <div class="wrap" style="color:var(--dim);font-size:13px">
+    BaZi Tools — free, offline-capable Four Pillars utilities. Calendar engine: lunar-javascript (MIT).
+  </div>
+</footer>
+
+<script src="assets/lunar.js"></script>
+<script src="assets/bazi.js"></script>
+<script>
+(function () {
+  'use strict';
+  var out = document.getElementById('out');
+  var WX_COLOR = { Wood: 'var(--wx-wood)', Fire: 'var(--wx-fire)', Earth: 'var(--wx-earth)', Metal: 'var(--wx-metal)', Water: 'var(--wx-water)' };
+  var WX_ZH = { Wood: '木', Fire: '火', Earth: '土', Metal: '金', Water: '水' };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+  function renderTermTable() {
+    var host = document.getElementById('termTable');
+    var rows = Object.keys(BaZi.TEN_GOD).filter(function (k) { return k !== '日主'; }).map(function (zh) {
+      var t = BaZi.TEN_GOD[zh];
+      return '<tr><td class="zh">' + zh + '</td><td>' + esc(t.pinyin) + '</td><td><strong>' + esc(t.en) + '</strong></td><td style="color:var(--dim)">' + esc(BaZi.TEN_GOD_MEANING[zh] || '') + '</td></tr>';
+    }).join('');
+    host.innerHTML = '<table class="terms"><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th><th>Reading</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function render(r) {
+    var dm = r.dayMaster;
+    var dmCls = 'wx-' + dm.element.toLowerCase();
+
+    var pillarsHtml = r.pillars.map(function (p) {
+      var gCls = 'wx-' + p.ganElement.toLowerCase();
+      var zCls = 'wx-' + p.zhiElement.toLowerCase();
+      var gods = (p.zhiGods || []).slice(0, 3).map(function (g) {
+        var t = BaZi.TEN_GOD[g] || {};
+        return esc(t.en || g);
+      }).join(' · ');
+      return '<div class="pillar">'
+        + '<div class="plabel">' + esc(p.label) + '</div>'
+        + '<div class="gz"><span class="' + gCls + '">' + esc(p.gan) + '</span><span class="' + zCls + '">' + esc(p.zhi) + '</span></div>'
+        + '<div class="py">' + esc(p.ganPinyin) + ' ' + esc(p.zhiPinyin) + '</div>'
+        + '<div class="god">' + esc(p.ganGod) + '</div>'
+        + '<div class="god-en">' + esc((BaZi.TEN_GOD[p.ganGod] || {}).en || '') + '</div>'
+        + '<div class="animal">' + esc(p.animal) + '</div>'
+        + (gods ? '<div class="hidden">branch gods: ' + gods + '</div>' : '')
+        + '</div>';
+    }).join('');
+
+    var maxCount = Math.max.apply(null, Object.keys(r.elements).map(function (k) { return r.elements[k]; }).concat([1]));
+    var barsHtml = Object.keys(r.elements).map(function (k) {
+      var c = r.elements[k];
+      var w = Math.round((c / Math.max(maxCount, 8)) * 100);
+      return '<div class="wx-row">'
+        + '<div class="wx-' + k.toLowerCase() + '">' + k + ' <span style="color:var(--dim)">' + WX_ZH[k] + '</span></div>'
+        + '<div class="wx-track"><div class="wx-fill" style="width:' + w + '%;background:' + WX_COLOR[k] + '"></div></div>'
+        + '<div class="wx-count">' + c + '</div>'
+        + '</div>';
+    }).join('');
+
+    var godsRows = r.tenGods.map(function (t) {
+      return '<tr><td>' + esc(t.pillar) + '</td><td class="zh" style="font-size:15px">' + esc(t.zh) + '</td><td>' + esc(t.pinyin) + '</td><td><strong>' + esc(t.en) + '</strong></td></tr>';
+    }).join('');
+
+    var solarNote = r.solarCorrected
+      ? '<div class="note"><strong>Solar time applied:</strong> ' + r.solarCorrected.offsetMinutes + ' min → chart computed at <strong>' + esc(r.solarCorrected.time) + '</strong> on ' + esc(r.solarCorrected.date) + '.</div>'
+      : '<div class="note">No longitude given, so clock time was used as entered. Add your birth longitude above to check whether the hour pillar changes.</div>';
+
+    var missingNote = r.missingElements.length
+      ? 'Elements absent from the eight visible characters: <strong>' + r.missingElements.map(function (k) { return k + ' ' + WX_ZH[k]; }).join(', ') + '</strong>.'
+      : 'All five elements appear among the eight visible characters.';
+
+    out.innerHTML =
+      '<h2 style="margin-top:30px">Your chart</h2>'
+      + '<p class="muted" style="margin:0 0 4px">Lunar date ' + esc(r.lunarText) + ' · zodiac year <strong>' + esc(r.zodiac) + '</strong></p>'
+      + '<div class="pillars">' + pillarsHtml + '</div>'
+      + solarNote
+      + '<div class="dm-box">'
+      +   '<div class="dm-title">Day Master · 日主</div>'
+      +   '<div class="dm-main"><span class="' + dmCls + '">' + esc(dm.gan) + '</span> ' + esc(dm.pinyin) + ' — ' + esc(dm.polarity) + ' ' + esc(dm.element) + ' <span style="color:var(--dim)">(' + esc(dm.elementZh) + ')</span></div>'
+      +   '<p>The day stem is the reference point for the whole chart: every other character is described by its relationship to this one. A ' + esc(dm.polarity.toLowerCase()) + ' ' + esc(dm.element.toLowerCase()) + ' day master is read against the season it was born in, not in isolation — which is why this page shows the counts and leaves the judgement to you.</p>'
+      + '</div>'
+      + '<h3>Element count (eight visible characters)</h3>'
+      + '<div class="wx-bars">' + barsHtml + '</div>'
+      + '<div class="note">' + missingNote + ' Counting only visible stems and branches, one point each. Hidden stems inside the branches are listed per pillar above and are <em>not</em> double-counted here.</div>'
+      + '<h3>Ten Gods by pillar</h3>'
+      + '<table class="terms"><thead><tr><th>Pillar</th><th>Chinese</th><th>Pinyin</th><th>English</th></tr></thead><tbody>' + godsRows + '</tbody></table>'
+      + '<div class="note">Branch relationships (hidden stems) and luck pillars are not included in this version — this page only reports what can be verified from the birth data.</div>';
+
+    out.classList.remove('hidden-init');
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bd = document.getElementById('bd').value;
+    var bt = document.getElementById('bt').value || '12:00';
+    var lonRaw = document.getElementById('lon').value;
+    var sect = parseInt(document.getElementById('sect').value, 10) || 2;
+    if (!bd) { out.className = ''; out.innerHTML = '<div class="err">Enter a birth date.</div>'; return; }
+    var dp = bd.split('-').map(Number);
+    var tp = bt.split(':').map(Number);
+    var opts = { year: dp[0], month: dp[1], day: dp[2], hour: tp[0], minute: tp[1], sect: sect };
+    if (lonRaw !== '' && !isNaN(parseFloat(lonRaw))) opts.longitude = parseFloat(lonRaw);
+    try {
+      var res = BaZi.compute(opts);
+      render(res);
+      window.__lastChart = res;
+    } catch (err) {
+      out.className = '';
+      out.innerHTML = '<div class="err">' + esc(err.message) + '</div>';
+    }
+  });
+
+  renderTermTable();
+
+  // default demo date so the page is not blank on first load
+  document.getElementById('bd').value = '1990-05-15';
+})();
+</script>
+</body>
+</html>
