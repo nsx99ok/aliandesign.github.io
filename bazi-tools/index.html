@@ -162,15 +162,25 @@
   <section id="reading" style="margin-top:34px">
     <h2>The reading is yours — or you can borrow ours</h2>
     <p class="muted">That paragraph above is not modesty, it is a boundary: a calculator can compute a chart, but it cannot decide what your chart <em>means</em>. We make that call every week anyway — which element is actually doing the work in your chart, what this month's stems and branches change, and what the same moment looks like through Western astrology. Same instant, two systems, one email.</p>
-    <form action="https://formsubmit.co/hello@aliandesign.com" method="POST" style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px">
-      <input type="email" name="email" required placeholder="you@example.com" style="flex:1 1 240px;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font-size:15px" />
+    <form id="subForm" style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px">
+      <input type="email" id="subEmail" placeholder="you@example.com" style="flex:1 1 240px;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font-size:15px" />
       <button type="submit" class="btn-go">Send me the weekly reading</button>
-      <input type="hidden" name="_subject" value="BaZi weekly - new subscriber" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_next" value="https://aliandesign.com/bazi-tools/?subscribed=1" />
     </form>
     <p class="muted" style="font-size:13.5px">One email a week, free. We do not sell your address, and the calculator above keeps working with no signup, offline, forever.</p>
+    <p class="muted" style="font-size:13px">Or write to <strong>hello@aliandesign.com</strong> directly — a human answers.</p>
+    <script>
+    (function(){
+      var f=document.getElementById('subForm');
+      if(!f) return;
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var em=(document.getElementById('subEmail').value||'').trim();
+        var sub=encodeURIComponent('BaZi weekly — subscribe');
+        var body=encodeURIComponent('Please add me to the weekly BaZi x Western astrology reading.\n\n'+(em?('My address: '+em+'\n'):'')+'\n(The chart I just ran: '+(document.getElementById('bd')?document.getElementById('bd').value:'')+' '+(document.getElementById('bt')?document.getElementById('bt').value:'')+')\n');
+        window.location.href='mailto:hello@aliandesign.com?subject='+sub+'&body='+body;
+      });
+    })();
+    </script>
   </section>
 
 </main>
