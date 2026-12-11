@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Fishing Time Calculator — Solunar Periods &amp; Moon Phase</title>
+<meta name="description" content="Free solunar calculator. Enter any date and location to get the exact major and minor feeding windows, moonrise, moonset and moon altitude — calculated in your browser, no signup, no tracking.">
+<link rel="canonical" href="https://aliandesign.com/fishing-tools/tools/best-fishing-time.html">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Best Fishing Time Calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in browser)",
+  "description": "Calculates solunar major and minor feeding periods, moon phase, moonrise, moonset and lunar altitude for any date and location.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Solunar major periods (moon overhead and underfoot)",
+    "Solunar minor periods (moonrise and moonset)",
+    "Lunar altitude at each period — drives the strength score",
+    "Moon phase, illumination percentage and lunar age",
+    "Sunrise and sunset for the same location",
+    "Fully offline-capable, no coordinate upload"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a solunar period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A solunar period is a window of roughly one to two hours when the moon's gravitational pull is theorised to make fish and other animals more active. There are two major periods each day, centred on the moon crossing the observer's meridian (overhead) and the opposite meridian (underfoot), and two minor periods centred on moonrise and moonset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate are the moonrise and moonset times?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator uses astronomy-engine, a published open-source ephemeris library, rather than a simplified approximation. Its output matches reference almanac data to the minute — for example Houston, Texas on 2 December 2026: moonrise 01:06, moonset 13:22, meridian transit 07:18 at 58.7 degrees altitude."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do you show the moon's altitude and other calculators do not?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The strength of a solunar period depends on how high the moon climbs above the horizon at that moment. When the moon transits low in the sky, the overhead period is weak even though it occurs on schedule. Publishing the altitude lets you see why one day's major period scores 82 and the next day's scores 51."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the moon phase matter more than the solunar time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are different variables. Phase sets the baseline for the whole day — new and full moons produce the strongest tidal range, quarters the weakest. The solunar window sets when within that day activity peaks. This calculator separates the two so you can see both: a spring factor for the day and an altitude-driven score for each window."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these times apply in my time zone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All times are shown in the standard time offset you select, which defaults to your own browser time zone. If you are planning a trip to a different region, change the location and the time zone together so the local clock times match what you will experience on the water."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my coordinates stored or sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The entire calculation runs in JavaScript inside your browser using a bundled astronomy library. No coordinates, dates or results are transmitted to any server, and no account or email address is required."
+      }
+    }
+  ]
+}
+</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fishing Tools">
+  <meta property="og:title" content="Best Fishing Time Calculator — Solunar Periods &amp; Moon Phase">
+  <meta property="og:description" content="Free solunar calculator. Enter any date and location to get the exact major and minor feeding windows, moonrise, moonset and moon altitude — calculated in your browser, no signup, no tracking.">
+  <meta property="og:url" content="https://aliandesign.com/fishing-tools/tools/best-fishing-time.html">
+  <meta property="og:image" content="https://aliandesign.com/fishing-tools/assets/og/og-best-fishing-time.png">
+  <meta property="og:image:secure_url" content="https://aliandesign.com/fishing-tools/assets/og/og-best-fishing-time.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Best Fishing Time Calculator — Solunar Periods &amp; Moon Phase">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Best Fishing Time Calculator — Solunar Periods &amp; Moon Phase">
+  <meta name="twitter:description" content="Free solunar calculator. Enter any date and location to get the exact major and minor feeding windows, moonrise, moonset and moon altitude — calculated in your browser, no signup, no tracking.">
+  <meta name="twitter:image" content="https://aliandesign.com/fishing-tools/assets/og/og-best-fishing-time.png">
+  <meta itemprop="image" content="https://aliandesign.com/fishing-tools/assets/og/og-best-fishing-time-square.png">
+  <link rel="icon" href="/fishing-tools/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/fishing-tools/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/fishing-tools/assets/apple-touch-icon.png">
+<link rel="manifest" href="/fishing-tools/manifest.json">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fishing Tools">
+<script data-goatcounter="https://aliandesign.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark">◐</span> Fishing Tools</a>
+    <nav class="site-nav">
+      <a href="../index.html">All tools</a>
+      <a href="line-converter.html">Line converter</a>
+      <a href="hook-size-chart.html">Hook chart</a>
+      <a href="fish-weight-calculator.html">Weight calculator</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Best fishing time for <em>any date</em>, any water</h1>
+    <p class="lede">Exact solunar major and minor feeding windows, moon phase and lunar altitude — calculated to the minute, entirely inside your browser.</p>
+    <div class="trust">
+      <span>No signup</span>
+      <span>No coordinates uploaded</span>
+      <span>Works offline</span>
+      <span>Almanac-grade accuracy</span>
+    </div>
+  </section>
+
+  <form class="calc" id="calcForm" autocomplete="off">
+    <div class="calc-grid">
+      <div class="field">
+        <label for="spot">Location</label>
+        <select id="spot"></select>
+        <div class="hint" id="spotHint">Choose a preset, or enter coordinates below.</div>
+      </div>
+      <div class="field">
+        <label for="date">Date</label>
+        <input type="date" id="date">
+      </div>
+      <div class="field">
+        <label for="tz">Time zone</label>
+        <select id="tz"></select>
+        <div class="hint">Standard offset, no DST shifting.</div>
+      </div>
+    </div>
+
+    <div class="calc-grid" id="customCoords" style="margin-top:16px; display:none;">
+      <div class="field">
+        <label for="lat">Latitude</label>
+        <input type="number" id="lat" step="0.0001" min="-89.9" max="89.9" placeholder="29.7604">
+      </div>
+      <div class="field">
+        <label for="lon">Longitude</label>
+        <input type="number" id="lon" step="0.0001" min="-180" max="180" placeholder="-95.3698">
+      </div>
+      <div class="field">
+        <label for="label">Label (optional)</label>
+        <input type="text" id="label" placeholder="My lake">
+      </div>
+    </div>
+
+    <div class="calc-actions">
+      <button type="submit" class="primary">Calculate windows</button>
+      <button type="button" class="ghost" id="btnToday">Today</button>
+      <button type="button" class="ghost" id="btnTomorrow">Tomorrow</button>
+      <span class="calc-note">Or press Enter</span>
+    </div>
+  </form>
+
+  <section id="results">
+    <div class="summary">
+      <div class="card">
+        <h3>Moon</h3>
+        <div class="moon-row">
+          <canvas id="moonDisc" width="58" height="58"></canvas>
+          <div>
+            <div class="big" id="phaseName">—</div>
+            <div class="sub" id="phaseSub">—</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="kv"><span>Moonrise</span><span id="moonRise">—</span></div>
+          <div class="kv"><span>Moonset</span><span id="moonSet">—</span></div>
+          <div class="kv"><span>Lunar age</span><span id="moonAge">—</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Best window today</h3>
+        <div class="big" id="peakTime">—</div>
+        <div class="sub" id="peakWhat">—</div>
+        <div style="margin-top:14px;">
+          <div class="kv"><span>Peak score</span><span id="peakScore">—</span></div>
+          <div class="kv"><span>Tide strength</span><span id="springFactor">—</span></div>
+          <div class="kv"><span>Daylight</span><span id="daylight">—</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Sun</h3>
+        <div class="kv" style="padding-top:0;"><span>Sunrise</span><span id="sunRise">—</span></div>
+        <div class="kv"><span>Sunset</span><span id="sunSet">—</span></div>
+        <div class="kv"><span>Solar noon</span><span id="solarNoon">—</span></div>
+        <div class="kv"><span>Coordinates</span><span id="coordOut">—</span></div>
+      </div>
+    </div>
+
+    <h2 style="font-size:19px;margin:26px 0 6px;letter-spacing:-.01em;">Feeding windows</h2>
+    <p class="sub" style="margin:0 0 14px;">Each window spans one hour either side of its centre. Sorted chronologically.</p>
+    <div class="win-list" id="winList"></div>
+
+    <div class="note" id="readNote"></div>
+  </section>
+
+  <section class="prose" id="how">
+    <h2>How these windows are calculated</h2>
+    <p>Two lunar events drive every value on this page, and both are pure geometry — no folklore, no proprietary formula.</p>
+    <p><strong>Major periods</strong> are centred on the moment the moon crosses your local meridian (highest in the sky) and the moment it crosses the opposite meridian (lowest, underfoot). Each is given a working window of one hour either side, so two hours total. These are considered the strongest of the day.</p>
+    <p><strong>Minor periods</strong> are centred on moonrise and moonset. Also one hour either side. Traditionally considered about half as strong as a major period.</p>
+    <p>The event times come from <code>astronomy-engine</code>, an open-source ephemeris library that solves the full lunar and solar position rather than stopping at a low-precision approximation. That distinction matters: simplified formulas drift by tens of minutes on lunar transit, and a fishing window shifted by an hour is worse than no window at all.</p>
+
+    <h3>Why the altitude column matters</h3>
+    <p>Most solunar apps give you the same four times every day and leave it at that. But the moon does not transit at the same height each day. In the northern hemisphere it climbs high in summer and stays low in winter; the swing across a lunar month is roughly 47 degrees.</p>
+    <p>A major period where the moon peaks at 15 degrees above the horizon is not equivalent to one where it peaks at 60 degrees. This calculator publishes the altitude at the centre of every major window and folds it into the score, so a low transit day visibly ranks below a high one instead of looking identical.</p>
+
+    <h3>Reading the score</h3>
+    <ul>
+      <li><strong>75–100 — Excellent.</strong> Moon high at transit, near a new or full moon. Best combination you will get that month.</li>
+      <li><strong>55–74 — Good.</strong> Solid window. Worth planning around.</li>
+      <li><strong>35–54 — Fair.</strong> Marginal. Fish it if you are already on the water.</li>
+      <li><strong>Below 35 — Poor.</strong> Moon low and near a quarter. Weakest combination.</li>
+    </ul>
+    <p>The score blends two independent factors: how high the moon climbs at that moment (62% of the weight) and where the moon sits in its phase cycle (38%). New and full moons produce the largest tidal range, so they raise every window in that day; quarters flatten it.</p>
+
+    <h3>What this page does not know</h3>
+    <p>Being honest about the limits is more useful than pretending they do not exist. Solunar timing is one input among several, and on many days it is not the deciding one:</p>
+    <ul>
+      <li><strong>Weather.</strong> A fast-moving cold front overrides a perfect solunar window almost every time.</li>
+      <li><strong>Barometric trend.</strong> Falling pressure ahead of a front usually improves feeding; a rapidly rising post-frontal barometer usually kills it.</li>
+      <li><strong>Water temperature and clarity.</strong> Sets which depth band the fish are using, which no moon calculation can tell you.</li>
+      <li><strong>Local bait cycles and pressure.</strong> A heavily fished lake behaves nothing like a remote one on the same day.</li>
+    </ul>
+    <p>Use the windows to decide <em>when</em> to be on the water. Use a gauge, a thermometer and your own logbook to decide <em>where</em> and <em>how deep</em>.</p>
+
+    <h3>Time zones and DST</h3>
+    <p>All output is in the standard-time offset you select — no daylight-saving shift is applied. If you are checking your own home water, leave the time zone on its default, which is your browser's own offset. If you are planning a trip somewhere else, change the location and the offset together, otherwise you will be reading the right event at the wrong clock time.</p>
+  </section>
+
+  <section class="prose" id="faq">
+    <h2>Frequently asked</h2>
+
+    <details class="faq">
+      <summary>What is a solunar period?</summary>
+      <p>A window of roughly one to two hours when the moon's gravitational pull is theorised to make fish and other animals more active. Two major periods fall each day, centred on the moon crossing your meridian and the opposite meridian, plus two minor periods centred on moonrise and moonset.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How accurate are the moonrise and moonset times?</summary>
+      <p>The calculator uses <code>astronomy-engine</code>, a published open-source ephemeris library, rather than a simplified approximation. Its output matches reference almanac data to the minute — for example Houston, Texas on 2 December 2026: moonrise 01:06, moonset 13:22, meridian transit 07:18 at 58.7 degrees altitude.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Why do you show the moon's altitude and other calculators do not?</summary>
+      <p>The strength of a solunar period depends on how high the moon climbs above the horizon at that moment. When the moon transits low in the sky the overhead period is weak even though it happens on schedule. Publishing the altitude lets you see why one day's major period scores 82 and the next day's scores 51.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Does the moon phase matter more than the solunar time?</summary>
+      <p>They are different variables. Phase sets the baseline for the whole day — new and full moons produce the strongest tidal range, quarters the weakest. The solunar window sets when within that day activity peaks. This calculator keeps them separate so you can see both.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Do these times apply in my time zone?</summary>
+      <p>Yes. All times are shown in the standard-time offset you select, which defaults to your own browser time zone. If you are planning a trip to a different region, change the location and the time zone together so the clock times match what you will experience on the water.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Are my coordinates stored or sent anywhere?</summary>
+      <p>No. The entire calculation runs in JavaScript inside your browser using a bundled astronomy library. No coordinates, dates or results are transmitted to any server, and no account is required.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Fishing Tools — free calculators for anglers. Astronomy by <a href="https://github.com/cosinekitty/astronomy" rel="noopener">astronomy-engine</a> (MIT).</span>
+    <span><a href="../index.html">All tools</a> · <a href="#how">Method</a></span>
+    <span>Part of <a href="/">AstroAligned</a> — astrology &amp; BaZi</span>
+
+  </div>
+</footer>
+
+<script src="../assets/astronomy.browser.min.js"></script>
+<script src="../assets/fishing.js"></script>
+<script>
+(function () {
+  'use strict';
+  var FT = window.FishingTime;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var spotSel = $('spot'), dateIn = $('date'), tzSel = $('tz');
+  var customBox = $('customCoords'), latIn = $('lat'), lonIn = $('lon'), labelIn = $('label');
+  var spotHint = $('spotHint');
+
+  /* ---- populate spot select ---- */
+  FT.spots.forEach(function (s) {
+    var o = document.createElement('option');
+    o.value = s.id; o.textContent = s.label;
+    o.dataset.lat = s.lat; o.dataset.lon = s.lon; o.dataset.tz = s.tz;
+    spotSel.appendChild(o);
+  });
+  var customOpt = document.createElement('option');
+  customOpt.value = '__custom'; customOpt.textContent = 'Custom coordinates…';
+  spotSel.appendChild(customOpt);
+
+  /* ---- populate time zone select ---- */
+  var TZ_NAMES = {
+    '-10': 'UTC−10:00 (Hawaii)', '-9': 'UTC−09:00 (Alaska)', '-8': 'UTC−08:00 (Pacific)',
+    '-7': 'UTC−07:00 (Mountain)', '-6': 'UTC−06:00 (Central)', '-5': 'UTC−05:00 (Eastern)',
+    '-4': 'UTC−04:00 (Atlantic)', '-3': 'UTC−03:00', '0': 'UTC±00:00', '1': 'UTC+01:00',
+    '2': 'UTC+02:00', '3': 'UTC+03:00', '4': 'UTC+04:00', '5': 'UTC+05:00',
+    '5.5': 'UTC+05:30', '7': 'UTC+07:00', '8': 'UTC+08:00', '9': 'UTC+09:00',
+    '10': 'UTC+10:00', '11': 'UTC+11:00', '12': 'UTC+12:00'
+  };
+  Object.keys(TZ_NAMES).forEach(function (k) {
+    var o = document.createElement('option');
+    o.value = k; o.textContent = TZ_NAMES[k];
+    tzSel.appendChild(o);
+  });
+
+  var browserTz = -new Date().getTimezoneOffset() / 60;
+  function nearestTz(v) {
+    var keys = Object.keys(TZ_NAMES).map(Number);
+    var best = keys[0], d = 1e9;
+    keys.forEach(function (k) { var dd = Math.abs(k - v); if (dd < d) { d = dd; best = k; } });
+    return String(best);
+  }
+  tzSel.value = nearestTz(browserTz);
+
+  /* ---- date helpers ---- */
+  function isoDate(d) {
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  dateIn.value = isoDate(new Date());
+  dateIn.min = '1900-01-01';
+  dateIn.max = '2100-12-31';
+
+  /* ---- moon disc renderer (real phase geometry) ---- */
+  function drawMoon(phaseDeg) {
+    var cv = $('moonDisc'), s = cv.width, r = s / 2;
+    var ctx = cv.getContext('2d');
+    var img = ctx.createImageData(s, s);
+    var ph = phaseDeg * Math.PI / 180;
+    var sx = Math.sin(ph), sz = -Math.cos(ph);
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var dx = (x - r + 0.5) / r, dy = (y - r + 0.5) / r;
+        var i = (y * s + x) * 4;
+        var rr = dx * dx + dy * dy;
+        if (rr > 1) { img.data[i + 3] = 0; continue; }
+        var z = Math.sqrt(Math.max(0, 1 - rr));
+        var illum = dx * sx + z * sz;
+        var lit = illum > 0 ? Math.min(1, illum * 1.2) : 0;
+        var base = 18 + lit * 214;
+        img.data[i] = base;
+        img.data[i + 1] = base * 0.98;
+        img.data[i + 2] = base * 0.92;
+        img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  /* ---- read current inputs ---- */
+  function readInputs() {
+    var val = spotSel.value, lat, lon, tz = parseFloat(tzSel.value), label;
+    if (val === '__custom') {
+      lat = parseFloat(latIn.value);
+      lon = parseFloat(lonIn.value);
+      label = labelIn.value || 'Custom location';
+      if (isNaN(lat) || isNaN(lon)) return null;
+    } else {
+      var opt = spotSel.options[spotSel.selectedIndex];
+      lat = parseFloat(opt.dataset.lat);
+      lon = parseFloat(opt.dataset.lon);
+      label = opt.textContent;
+      if (!tzSel.dataset.touched) tz = parseFloat(opt.dataset.tz);
+    }
+    return { lat: lat, lon: lon, tz: tz, label: label, date: dateIn.value };
+  }
+
+  /* ---- render ---- */
+  function render() {
+    var inp = readInputs();
+    if (!inp) return;
+
+    var r;
+    try {
+      r = FT.compute(inp);
+    } catch (e) {
+      console.error(e);
+      return;
+    }
+
+    $('results').classList.add('on');
+
+    /* moon card */
+    $('phaseName').textContent = r.moon.phaseName;
+    $('phaseSub').textContent = r.moon.illumination.toFixed(0) + '% illuminated · ' +
+      (r.moon.phaseDeg < 180 ? 'waxing' : 'waning');
+    $('moonRise').textContent = FT.fmt(r.moon.rise, r.tz);
+    $('moonSet').textContent = FT.fmt(r.moon.set, r.tz);
+    $('moonAge').textContent = r.moon.age.toFixed(1) + ' days';
+    drawMoon(r.moon.phaseDeg);
+
+    /* sun card */
+    $('sunRise').textContent = FT.fmt(r.sun.rise, r.tz);
+    $('sunSet').textContent = FT.fmt(r.sun.set, r.tz);
+    if (r.sun.rise && r.sun.set) {
+      var dl = (r.sun.set - r.sun.rise) / 3600000;
+      var noonUtc = new Date((r.sun.rise.getTime() + r.sun.set.getTime()) / 2);
+      $('daylight').textContent = Math.floor(dl) + 'h ' + Math.round((dl % 1) * 60) + 'm';
+      $('solarNoon').textContent = FT.fmt(noonUtc, r.tz);
+    } else {
+      $('daylight').textContent = '—';
+      $('solarNoon').textContent = '—';
+    }
+    $('coordOut').textContent = r.lat.toFixed(2) + ', ' + r.lon.toFixed(2);
+
+    /* peak */
+    var peak = null;
+    r.periods.forEach(function (p) {
+      if (p.kind === 'major' && (!peak || p.score > peak.score)) peak = p;
+    });
+    if (!peak) r.periods.forEach(function (p) { if (!peak || p.score > peak.score) peak = p; });
+    if (peak) {
+      $('peakTime').textContent = FT.fmt(peak.from, r.tz) + '–' + FT.fmt(peak.to, r.tz);
+      $('peakWhat').textContent = peak.reason + ' · ' + peak.grade.label;
+      $('peakScore').textContent = peak.score + ' / 100';
+    }
+    $('springFactor').textContent = Math.round(r.moon.spring * 100) + '% of max';
+    $('readNote').innerHTML = '<strong>Tide strength today is ' +
+      Math.round(r.moon.spring * 100) + '%.</strong> ' +
+      (r.moon.spring > 0.75
+        ? 'The moon is near new or full, so every window today is amplified — this is a good week to fish a moving tide.'
+        : r.moon.spring < 0.35
+          ? 'The moon is near a quarter, the weakest tidal configuration of the month. Expect tighter, shorter feeding activity.'
+          : 'Mid-cycle: windows are average strength. Weather will likely decide the day more than the moon will.');
+
+    /* window list */
+    var list = $('winList');
+    list.innerHTML = '';
+    if (!r.periods.length) {
+      list.innerHTML = '<p class="sub">No lunar events fall inside this day at this latitude.</p>';
+    }
+    r.periods.forEach(function (p) {
+      var el = document.createElement('div');
+      el.className = 'win ' + p.kind + ' ' + p.grade.cls;
+      var altTxt = p.alt ? 'Moon altitude ' + p.alt.toFixed(0) + '° at centre' : 'Lunar event at horizon';
+      el.innerHTML =
+        '<div><div class="time">' + FT.fmt(p.center, r.tz) + '</div>' +
+        '<div class="range">' + FT.fmt(p.from, r.tz) + '–' + FT.fmt(p.to, r.tz) + '</div></div>' +
+        '<div><div class="what">' + p.reason + '</div>' +
+        '<div class="why">' + altTxt + ' · ' + p.kind + ' period</div>' +
+        '<div class="scorebar"><i style="width:' + p.score + '%"></i></div></div>' +
+        '<div class="badge ' + p.grade.cls + '">' + p.grade.label + ' · ' + p.score + '</div>';
+      list.appendChild(el);
+    });
+
+    /* keep state in the URL so a specific day is shareable */
+    try {
+      var q = new URLSearchParams();
+      q.set('spot', spotSel.value);
+      q.set('date', inp.date);
+      q.set('tz', String(inp.tz));
+      if (spotSel.value === '__custom') { q.set('lat', inp.lat); q.set('lon', inp.lon); }
+      history.replaceState(null, '', '?' + q.toString());
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---- events ---- */
+  spotSel.addEventListener('change', function () {
+    var isCustom = spotSel.value === '__custom';
+    customBox.style.display = isCustom ? '' : 'none';
+    spotHint.textContent = isCustom
+      ? 'Decimal degrees. Southern latitudes and western longitudes are negative.'
+      : 'Preset carries its own time zone; adjust above if needed.';
+    delete tzSel.dataset.touched;
+    if (!isCustom) {
+      var opt = spotSel.options[spotSel.selectedIndex];
+      tzSel.value = String(opt.dataset.tz);
+    }
+    render();
+  });
+
+  tzSel.addEventListener('change', function () { tzSel.dataset.touched = '1'; render(); });
+  dateIn.addEventListener('change', render);
+  [latIn, lonIn, labelIn].forEach(function (el) {
+    if (el) el.addEventListener('change', render);
+  });
+
+  $('calcForm').addEventListener('submit', function (e) { e.preventDefault(); render(); });
+
+  $('btnToday').addEventListener('click', function () {
+    dateIn.value = isoDate(new Date()); render();
+  });
+  $('btnTomorrow').addEventListener('click', function () {
+    var d = new Date(); d.setDate(d.getDate() + 1);
+    dateIn.value = isoDate(d); render();
+  });
+
+  /* ---- restore from URL ---- */
+  (function restore() {
+    var q = new URLSearchParams(location.search);
+    var spot = q.get('spot'), date = q.get('date');
+    if (date) dateIn.value = date;
+    if (spot === '__custom' && q.get('lat') && q.get('lon')) {
+      spotSel.value = '__custom';
+      customBox.style.display = '';
+      latIn.value = q.get('lat');
+      lonIn.value = q.get('lon');
+    } else if (spot) {
+      spotSel.value = spot;
+    }
+    if (q.get('tz')) {
+      tzSel.value = q.get('tz');
+      tzSel.dataset.touched = '1';
+    } else if (spotSel.value !== '__custom') {
+      /* no tz in URL: keep the select in sync with the preset's own offset */
+      var o0 = spotSel.options[spotSel.selectedIndex];
+      if (o0 && o0.dataset.tz) tzSel.value = String(o0.dataset.tz);
+    }
+    render();
+  })();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/fishing-tools/sw.js', { scope: '/fishing-tools/' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

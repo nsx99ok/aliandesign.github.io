@@ -77,4 +77,4 @@ The whole document fits on one page. If it doesn't, you're writing a plan, not a
 
 ---
 
-*[Source7](https://astro.aliandesign.com/source7/) writes this memo for your business: a structured decision on what to automate first, what it's worth in real hours, what to cut, and a 90-day sequence. From $49, delivered as a PDF you can act on.*
+*[Source7](https://aliandesign.com/source7/) writes this memo for your business: a structured decision on what to automate first, what it's worth in real hours, what to cut, and a 90-day sequence. From $49, delivered as a PDF you can act on.*

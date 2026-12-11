@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishing Line Converter — lb to kg to PE Rating to Diameter</title>
+<meta name="description" content="Convert fishing line between lb, kg, PE rating and actual diameter for braid, monofilament and fluorocarbon. Includes a diameter chart and why a 20 lb braid is half the thickness of 20 lb mono.">
+<link rel="canonical" href="https://aliandesign.com/fishing-tools/tools/line-converter.html">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fishing Line Converter",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in browser)",
+  "description": "Converts fishing line ratings between pounds, kilograms, PE rating and actual diameter for braid, monofilament and fluorocarbon.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "lb to kg to PE rating conversion",
+    "Nominal diameter lookup per material",
+    "Compare braid vs mono vs fluoro at the same breaking strain",
+    "Works offline in the browser"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is 20 lb braid much thinner than 20 lb monofilament?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Breaking strain is a strength number, not a size number. Braid is made from tightly woven gel-spun polyethylene fibres, so most of its cross-section is load-bearing material. Monofilament is a single extruded strand of nylon, and the nylon itself stretches and weakens under load, so a much larger diameter is needed to reach the same breaking strain. As a rule of thumb, 20 lb braid is roughly the diameter of 6 lb monofilament."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does PE rating mean on a fishing rod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PE is the Japanese sizing system for braided line, short for polyethylene. Despite the name pointing at the material, it is a diameter gauge far more than a strength rating: PE 1.0 is nominally 0.165 mm across. The underlying weight basis is a denier figure (about 200 denier for PE 1.0, roughly 0.02 to 0.03 g per metre), not one gram per metre. Japanese reels are rated in PE because it predicts how many metres of line fit on the spool, not how hard the line pulls. The strength attached to a given PE size is not fixed: PE 1.0 is quoted anywhere from about 15 lb to 24 lb depending on strand count and manufacturer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a kg rating the same as a lb rating divided by 2.2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Arithmetically yes, one kilogram equals 2.2046 pounds, so 10 kg is 22.05 lb. In practice the two numbers on a product label are often independently rounded nominal figures, not a converted pair, so a line sold as 10 kg in one market may be labelled 20 lb in another. Trust the diameter when comparing across brands."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate are the diameters in this chart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are nominal industry figures, not measurements of a specific spool. Real diameter varies by brand, batch and how tightly the line is wound. Treat the numbers as close enough to judge whether two lines are in the same class, and measure with calipers if a half-thousandth of an inch matters to your application."
+      }
+    }
+  ]
+}
+</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fishing Tools">
+  <meta property="og:title" content="Fishing Line Converter — lb to kg to PE Rating to Diameter">
+  <meta property="og:description" content="Convert fishing line between lb, kg, PE rating and actual diameter for braid, monofilament and fluorocarbon. Includes a diameter chart and why a 20 lb braid is half the thickness of 20 lb mono.">
+  <meta property="og:url" content="https://aliandesign.com/fishing-tools/tools/line-converter.html">
+  <meta property="og:image" content="https://aliandesign.com/fishing-tools/assets/og/og-line-converter.png">
+  <meta property="og:image:secure_url" content="https://aliandesign.com/fishing-tools/assets/og/og-line-converter.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fishing Line Converter — lb to kg to PE Rating to Diameter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fishing Line Converter — lb to kg to PE Rating to Diameter">
+  <meta name="twitter:description" content="Convert fishing line between lb, kg, PE rating and actual diameter for braid, monofilament and fluorocarbon. Includes a diameter chart and why a 20 lb braid is half the thickness of 20 lb mono.">
+  <meta name="twitter:image" content="https://aliandesign.com/fishing-tools/assets/og/og-line-converter.png">
+  <meta itemprop="image" content="https://aliandesign.com/fishing-tools/assets/og/og-line-converter-square.png">
+  <link rel="icon" href="/fishing-tools/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/fishing-tools/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/fishing-tools/assets/apple-touch-icon.png">
+<link rel="manifest" href="/fishing-tools/manifest.json">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fishing Tools">
+<script data-goatcounter="https://aliandesign.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark">◐</span> Fishing Tools</a>
+    <nav class="site-nav">
+      <a href="../index.html">All tools</a>
+      <a href="best-fishing-time.html">Solunar</a>
+      <a href="line-converter.html">Line converter</a>
+      <a href="hook-size-chart.html">Hook chart</a>
+      <a href="fish-weight-calculator.html">Weight calculator</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Fishing line converter</h1>
+    <p class="lede">Pounds, kilograms, PE rating and actual diameter — converted in both directions, per material. Because a "20 lb" braid and a "20 lb" mono are not remotely the same thickness.</p>
+
+    <p class="note-link" style="margin:14px 0 0;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;">
+      Why do charts list a 20 lb braid as both 0.205 mm and 0.45 mm?
+      <a href="braid-diameter-explained.html" style="color:var(--accent);font-weight:600;">Read the source-by-source breakdown →</a>
+    </p>
+    <div class="trust">
+      <span>No signup</span>
+      <span>Runs offline</span>
+      <span>No ads</span>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="calc-grid cols-3">
+      <div class="field">
+        <label for="val">Value</label>
+        <input id="val" type="number" inputmode="decimal" step="any" value="20" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="unit">Unit you have</label>
+        <select id="unit">
+          <option value="lb" selected>Pounds (lb)</option>
+          <option value="kg">Kilograms (kg)</option>
+          <option value="pe">PE rating</option>
+          <option value="mm">Diameter (mm)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mat">Line material</label>
+        <select id="mat">
+          <option value="braid" selected>Braid (PE)</option>
+          <option value="mono">Monofilament (nylon)</option>
+          <option value="fluoro">Fluorocarbon</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint" id="hint">Diameter lookup uses nominal figures for the selected material. Brand variance is typically ±10%.</p>
+  </div>
+
+  <h2>Result</h2>
+  <div class="card">
+    <div class="kv" id="out"></div>
+  </div>
+
+  <h2>Same breaking strain, different thickness</h2>
+  <p class="prose" id="compare"></p>
+
+  <h2>Diameter reference charts</h2>
+  <p class="prose">Nominal figures in millimetres. If you are ordering line online, compare the diameter column, not the printed strength — strength ratings are not standardised across countries, diameters are closer to it.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Braided line (PE)</h3>
+    <div class="kv" id="tbl-braid"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Monofilament</h3>
+    <div class="kv" id="tbl-mono"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Fluorocarbon</h3>
+    <div class="kv" id="tbl-fluoro"></div>
+  </div>
+
+  <h2>How to actually use this</h2>
+  <div class="prose">
+    <p>Reel spools and rod blanks are rated two ways: by line strength (common in the US) and by PE number (common in Japan and increasingly in Europe). If your reel says "PE 0.8–1.5" and you only know pounds, convert to diameter first — that is the number the reel's line capacity was actually designed around. Overfilling a spool with a line thicker than rated costs you casting distance and invites wind knots.</p>
+    <p>The reverse trip matters for leader material. A common inshore setup is 20 lb braid main line with a 20 lb fluorocarbon leader. Those two numbers matching does not mean the two lines match in size: 20 lb fluoro is roughly 1.7 times the diameter of 20 lb braid, which is exactly why the leader does not slice through the braid at the knot and why the join needs a proper connection knot rather than a simple bend.</p>
+  </div>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details>
+      <summary>Why is 20 lb braid thinner than 20 lb mono?</summary>
+      <p>Breaking strain is strength, not size. Braid is woven gel-spun polyethylene, almost all of the cross-section carries load. Monofilament is one extruded nylon strand that stretches and thins under load, so it needs far more cross-section to hit the same number. 20 lb braid lands near the diameter of 6 lb mono.</p>
+    </details>
+    <details>
+      <summary>What does PE mean on a fishing rod?</summary>
+      <p>PE is the Japanese braid sizing system, short for polyethylene. The number tracks weight per length — PE 1.0 is about a gram per metre — which maps closely to diameter because braid density is consistent. That is why Japanese rods are rated in PE instead of pounds.</p>
+    </details>
+    <details>
+      <summary>Is the kg rating just lb divided by 2.2?</summary>
+      <p>Arithmetically, one kilogram is 2.2046 pounds. But the two numbers printed on packaging are usually independently rounded nominal figures rather than a converted pair, so a line sold as 10 kg in one market and 20 lb in another may be the same spool, or may not be. Compare diameter when it matters.</p>
+    </details>
+    <details>
+      <summary>Are these diameters exact?</summary>
+      <p>No — they are nominal industry figures. Real diameter moves with brand, batch and winding tension. They are accurate enough to tell whether two lines are in the same class. Use calipers if a fraction of a millimetre matters for your application.</p>
+    </details>
+    <details>
+      <summary>Does diameter affect casting distance?</summary>
+      <p>Yes, directly. Thinner line has less air resistance and less spool inertia, so it casts further with the same lure weight. That is the whole reason braid displaced mono on spinning reels: you get the strength of 20 lb line at roughly the diameter of 6 lb line.</p>
+    </details>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Fishing Tools — free calculators for anglers.</span>
+    <span><a href="../index.html">All tools</a></span>
+    <span>Part of <a href="/">AstroAligned</a> — astrology &amp; BaZi</span>
+
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Nominal industry figures. [label, mm diameter]
+  var DATA = {
+    braid: [
+      ["PE 0.4", 0.104], ["PE 0.6", 0.128], ["PE 0.8", 0.148],
+      ["PE 1.0", 0.165], ["PE 1.2", 0.185], ["PE 1.5", 0.205],
+      ["PE 2.0", 0.235], ["PE 2.5", 0.260], ["PE 3.0", 0.285],
+      ["PE 4.0", 0.330], ["PE 5.0", 0.370], ["PE 6.0", 0.405],
+      ["PE 8.0", 0.470], ["PE 10.0", 0.520]
+    ],
+    mono: [
+      ["2 lb", 0.15], ["4 lb", 0.20], ["6 lb", 0.23], ["8 lb", 0.26],
+      ["10 lb", 0.30], ["12 lb", 0.33], ["15 lb", 0.37], ["17 lb", 0.40],
+      ["20 lb", 0.43], ["25 lb", 0.48], ["30 lb", 0.53], ["40 lb", 0.62],
+      ["50 lb", 0.70], ["60 lb", 0.78]
+    ],
+    fluoro: [
+      ["2 lb", 0.148], ["4 lb", 0.185], ["6 lb", 0.205], ["8 lb", 0.235],
+      ["10 lb", 0.260], ["12 lb", 0.285], ["15 lb", 0.330], ["17 lb", 0.360],
+      ["20 lb", 0.390], ["25 lb", 0.435], ["30 lb", 0.470], ["40 lb", 0.520],
+      ["50 lb", 0.570], ["60 lb", 0.620]
+    ]
+  };
+
+  // PE number to approximate pound test (nominal)
+  var PE_LB = { "0.4": 4, "0.6": 6, "0.8": 8, "1.0": 10, "1.2": 12, "1.5": 15,
+                "2.0": 20, "2.5": 25, "3.0": 30, "4.0": 40, "5.0": 50,
+                "6.0": 60, "8.0": 80, "10.0": 100 };
+
+  var METER_PER_LB = 0.45359237;
+
+  function nearest(table, mm) {
+    var best = table[0], bestDiff = Infinity;
+    for (var i = 0; i < table.length; i++) {
+      var d = Math.abs(table[i][1] - mm);
+      if (d < bestDiff) { bestDiff = d; best = table[i]; }
+    }
+    return best;
+  }
+
+  function row(k, v) {
+    return '<div class="kv-row"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
+  }
+
+  function renderTable(id, table, strengthMap) {
+    var html = "";
+    table.forEach(function (t) {
+      var strength = strengthMap ? strengthMap[t[0].replace(/[^0-9.]/g, "")] : null;
+      var extra = strength ? strength + " lb" : "";
+      html += row(t[0], t[1].toFixed(3) + ' mm' + (extra ? ' <span class="hint">~' + extra + "</span>" : ""));
+    });
+    document.getElementById(id).innerHTML = html;
+  }
+
+  function convert() {
+    var raw = parseFloat(document.getElementById("val").value);
+    var unit = document.getElementById("unit").value;
+    var mat = document.getElementById("mat").value;
+    var out = document.getElementById("out");
+    var hint = document.getElementById("hint");
+    var compare = document.getElementById("compare");
+
+    if (!isFinite(raw) || raw <= 0) {
+      out.innerHTML = row("Status", "Enter a number greater than zero.");
+      compare.textContent = "";
+      return;
+    }
+
+    var table = DATA[mat];
+    var lb, kg, mm, peLabel;
+
+    if (unit === "lb") {
+      lb = raw;
+      kg = lb * METER_PER_LB;
+      mm = diameterFromStrength(table, lb, mat);
+      peLabel = peForDiameter(mm);
+    } else if (unit === "kg") {
+      kg = raw;
+      lb = kg / METER_PER_LB;
+      mm = diameterFromStrength(table, lb, mat);
+      peLabel = peForDiameter(mm);
+    } else if (unit === "mm") {
+      mm = raw;
+      var n = nearest(table, mm);
+      peLabel = mat === "braid" ? n[0] : peForDiameter(mm);
+      lb = strengthFromDiameter(table, mm, mat);
+      kg = lb * METER_PER_LB;
+    } else {
+      // PE rating — PE is by definition a braid specification
+      mat = "braid";
+      document.getElementById("mat").value = "braid";
+      table = DATA.braid;
+      var peNum = raw.toFixed(1);
+      var label = "PE " + peNum;
+      var found = null;
+      for (var i = 0; i < DATA.braid.length; i++) {
+        if (DATA.braid[i][0] === label) { found = DATA.braid[i]; break; }
+      }
+      mm = found ? found[1] : peToDiameter(raw);
+      lb = PE_LB[peNum] || Math.round(raw * 10);
+      kg = lb * METER_PER_LB;
+      peLabel = label;
+    }
+
+    var peRowLabel = (unit === "pe") ? "PE rating" : "PE equivalent (same diameter)";
+    out.innerHTML =
+      row("Pounds", isFinite(lb) ? lb.toFixed(1) + " lb" : "—") +
+      row("Kilograms", isFinite(kg) ? kg.toFixed(2) + " kg" : "—") +
+      row(peRowLabel, peLabel || "—") +
+      row("Nominal diameter", isFinite(mm) ? mm.toFixed(3) + " mm" : "—") +
+      row("Inches", isFinite(mm) ? (mm / 25.4).toFixed(4) + " in" : "—") +
+      row("Material basis", { braid: "Braid (PE)", mono: "Monofilament", fluoro: "Fluorocarbon" }[mat]);
+
+    hint.textContent = "Diameter is the nominal " +
+      { braid: "braid", mono: "monofilament", fluoro: "fluorocarbon" }[mat] +
+      " figure nearest that strength. Brand variance is typically ±10%.";
+
+    // Cross-material comparison at the same breaking strain
+    if (isFinite(lb) && lb > 0) {
+      var b = diameterFromStrength(DATA.braid, lb, "braid");
+      var m = diameterFromStrength(DATA.mono, lb, "mono");
+      var f = diameterFromStrength(DATA.fluoro, lb, "fluoro");
+      var parts = [];
+      parts.push("At <strong>" + lb.toFixed(0) + " lb</strong> breaking strain, nominal diameters are roughly:");
+      parts.push("braid <strong>" + b.toFixed(3) + " mm</strong>, monofilament <strong>" + m.toFixed(3) + " mm</strong>, fluorocarbon <strong>" + f.toFixed(3) + " mm</strong>.");
+      if (b > 0) {
+        parts.push("Mono is about <strong>" + (m / b).toFixed(1) + "×</strong> the diameter of braid, fluoro about <strong>" + (f / b).toFixed(1) + "×</strong>. Same strength number, very different amount of line on the spool.");
+      }
+      parts.push("This ratio is why a 20 lb braid main line pairs sensibly with a 20 lb fluoro leader, and why the two must be joined with a proper connection knot instead of a simple bend.");
+      compare.innerHTML = parts.join(" ");
+    } else {
+      compare.textContent = "";
+    }
+  }
+
+  function peToDiameter(pe) {
+    // linear fit through the nominal PE chart
+    return 0.104 + (pe - 0.4) * ((0.520 - 0.104) / (10.0 - 0.4));
+  }
+
+  function peForDiameter(mm) {
+    if (!isFinite(mm)) return "—";
+    if (mm <= 0.104) return "PE 0.4 or lighter";
+    if (mm >= 0.520) return "PE 10 or heavier";
+    var lo = DATA.braid[0], hi = DATA.braid[DATA.braid.length - 1];
+    for (var i = 0; i < DATA.braid.length - 1; i++) {
+      if (mm >= DATA.braid[i][1] && mm <= DATA.braid[i + 1][1]) {
+        lo = DATA.braid[i]; hi = DATA.braid[i + 1];
+        break;
+      }
+    }
+    var mid = (lo[1] + hi[1]) / 2;
+    return mm < mid ? lo[0] : hi[0];
+  }
+
+  function diameterFromStrength(table, lb, mat) {
+    if (mat === "braid") {
+      // pick the PE entry whose nominal pound rating is closest
+      var peLb = lb;
+      var bestPe = "1.0", bestDiff = Infinity;
+      for (var k in PE_LB) {
+        if (PE_LB[k] === peLb) { bestPe = k; break; }
+        var d = Math.abs(PE_LB[k] - peLb);
+        if (d < bestDiff) { bestDiff = d; bestPe = k; }
+      }
+      for (var i = 0; i < DATA.braid.length; i++) {
+        if (DATA.braid[i][0] === "PE " + bestPe) return DATA.braid[i][1];
+      }
+      return peToDiameter(parseFloat(bestPe));
+    }
+    // mono/fluoro tables are labelled in pounds
+    var best = null, bestD = Infinity;
+    for (var j = 0; j < table.length; j++) {
+      var nums = parseFloat(table[j][0]);
+      var dd = Math.abs(nums - lb);
+      if (dd < bestD) { bestD = dd; best = table[j]; }
+    }
+    return best ? best[1] : 0;
+  }
+
+  function strengthFromDiameter(table, mm, mat) {
+    var n = nearest(table, mm);
+    if (mat === "braid") {
+      var peNum = parseFloat(n[0].replace(/[^0-9.]/g, ""));
+      return PE_LB[peNum.toFixed(1)] || Math.round(peNum * 10);
+    }
+    return parseFloat(n[0]);
+  }
+
+  renderTable("tbl-braid", DATA.braid, PE_LB);
+  renderTable("tbl-mono", DATA.mono, null);
+  renderTable("tbl-fluoro", DATA.fluoro, null);
+
+  ["val", "unit", "mat"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", convert);
+    el.addEventListener("change", convert);
+  });
+  convert();
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/fishing-tools/sw.js', { scope: '/fishing-tools/' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

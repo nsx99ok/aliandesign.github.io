@@ -68,4 +68,4 @@ description: "付费小企业的AI月支出中位数是250美元。这笔钱买�
 
 ---
 
-*[Source7](https://astro.aliandesign.com/source7/zh/) 就做这件事：出一份决策备忘录，说清先自动化哪个流程、按小时和美元值多少、该砍什么、90天怎么排。49美元起。*
+*[Source7](https://aliandesign.com/source7/zh/) 就做这件事：出一份决策备忘录，说清先自动化哪个流程、按小时和美元值多少、该砍什么、90天怎么排。49美元起。*

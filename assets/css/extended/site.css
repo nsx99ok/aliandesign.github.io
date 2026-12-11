@@ -1,0 +1,21 @@
+/* 站内工具页入口（footer）— 与 PaperMod 页脚保持同一视觉层级，不抢主体内容 */
+.footer-tools {
+    text-align: center;
+    font-size: 12.5px;
+    opacity: 0.72;
+    margin-top: 8px;
+    letter-spacing: 0.2px;
+    line-height: 1.5;
+}
+
+.footer-tools a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dashed currentColor;
+    padding-bottom: 1px;
+}
+
+.footer-tools a:hover {
+    opacity: 1;
+    border-bottom-style: solid;
+}

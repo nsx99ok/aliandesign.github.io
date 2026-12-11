@@ -1,0 +1,11 @@
+{{- /* 站内工具页入口 — 修复 /fishing-tools/ 孤岛问题：
+       该目录此前全站零内链，sitemap 可发现但无权重传递。
+       放在全站 footer，保证每个页面都有一条指向它的内链。 */ -}}
+{{- $lang := site.Language.Lang -}}
+<div class="footer-tools">
+    {{- if eq $lang "zh" -}}
+    <a href="/fishing-tools/">免费钓鱼工具集 · 潮汐月相 / 鱼线换算 / 鱼钩尺寸 / 估重</a>
+    {{- else -}}
+    <a href="/fishing-tools/">Free Fishing &amp; Angling Calculators</a>
+    {{- end -}}
+</div>

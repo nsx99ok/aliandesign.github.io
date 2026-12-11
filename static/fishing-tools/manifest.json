@@ -1,0 +1,60 @@
+{
+  "name": "Fishing Tools — Offline Calculators",
+  "short_name": "Fishing Tools",
+  "description": "Four free calculators for anglers that keep working with no signal: fish weight, line and leader conversion, hook sizes, and solunar feeding times.",
+  "start_url": "/fishing-tools/?source=pwa",
+  "scope": "/fishing-tools/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d1b2a",
+  "theme_color": "#0d1b2a",
+  "categories": [
+    "utilities",
+    "sports",
+    "productivity"
+  ],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/fishing-tools/assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/fishing-tools/assets/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/fishing-tools/assets/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/fishing-tools/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Fish weight",
+      "url": "/fishing-tools/tools/fish-weight-calculator.html"
+    },
+    {
+      "name": "Line converter",
+      "url": "/fishing-tools/tools/line-converter.html"
+    },
+    {
+      "name": "Hook sizes",
+      "url": "/fishing-tools/tools/hook-size-chart.html"
+    },
+    {
+      "name": "Best time to fish",
+      "url": "/fishing-tools/tools/best-fishing-time.html"
+    }
+  ]
+}

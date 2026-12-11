@@ -77,4 +77,4 @@ description: "在你买下一个AI工具之前，先写一页纸。问题、基�
 
 ---
 
-*[Source7](https://astro.aliandesign.com/source7/zh/) 替你写出这份备忘录：先自动化哪个流程、按真实小时算值多少、该砍什么、90天怎么排。49美元起，交付PDF，拿到就能用。*
+*[Source7](https://aliandesign.com/source7/zh/) 替你写出这份备忘录：先自动化哪个流程、按真实小时算值多少、该砍什么、90天怎么排。49美元起，交付PDF，拿到就能用。*

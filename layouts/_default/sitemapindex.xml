@@ -1,0 +1,18 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{ range . }}
+  <sitemap>
+    <loc>{{ .SitemapAbsURL }}</loc>
+    {{ if not .Lastmod.IsZero }}<lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>{{ end }}
+  </sitemap>
+  {{ end }}
+  {{- /* 手工挂载 Hugo 管不到的 static 独立站：
+         fishing-tools（19 个 URL）和 bazi-tools（1 个 URL）。
+         这两块是纯静态文件，Hugo 不会自动收进 sitemap。 */ -}}
+  <sitemap>
+    <loc>https://aliandesign.com/fishing-tools/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://aliandesign.com/bazi-tools/sitemap.xml</loc>
+  </sitemap>
+</sitemapindex>

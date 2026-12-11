@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishing Tools — Free Offline Calculators for Anglers</title>
+<meta name="description" content="Free, no-signup fishing calculators that keep working with no signal: solunar feeding times, line and leader converter (lb, kg, PE, diameter), hook size chart with gap widths, and a fish weight estimator with an honest error band.">
+<link rel="canonical" href="https://aliandesign.com/fishing-tools/">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Fishing Tools",
+  "description": "Free offline fishing calculators and reference tables.",
+  "url": "https://aliandesign.com/fishing-tools/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Do these fishing calculators really work without signal?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each page runs entirely in your browser with no server round-trip, and the first visit caches the pages and scripts locally. After that the calculators open and compute normally in airplane mode or out of cell range. The weight, line and hook pages never needed a network in the first place; the solunar page needs the local clock, not the internet."}},
+    {"@type":"Question","name":"How do I install it on my phone?","acceptedAnswer":{"@type":"Answer","text":"On iPhone open the site in Safari, tap Share, then Add to Home Screen. On Android open it in Chrome, tap the three-dot menu, then Add to Home screen or Install app. It then launches like a normal app, full screen, without a browser bar."}},
+    {"@type":"Question","name":"Where do the solunar times come from?","acceptedAnswer":{"@type":"Answer","text":"They are computed from lunar and solar ephemeris in the browser using the open-source astronomy-engine library, not looked up from a table. That is why any date and any location works, including future dates no almanac has printed yet."}},
+    {"@type":"Question","name":"How accurate is the fish weight estimate?","acceptedAnswer":{"@type":"Answer","text":"Roughly plus or minus ten percent for a well-measured fish, and the page states that band instead of presenting the number as exact. The two inputs that move the result most are girth measurement error and choosing the wrong species coefficient. A pinched tail or a tape held off the body can cost more accuracy than the formula itself."}},
+    {"@type":"Question","name":"Why is a 1/0 hook bigger than a size 1 hook?","acceptedAnswer":{"@type":"Answer","text":"The aught scale runs in the opposite direction once it passes zero. Sizes count down toward the smallest hook, then the /0 notation counts back up in size, so 1/0 sits just above size 1 and 5/0 is much larger still. The hook chart page shows nominal gap widths so you can see the real spacing rather than guessing from the label."}},
+    {"@type":"Question","name":"Is there a signup, an account or a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. There is no account, no email capture gate and no subscription. Every tool is free and opens straight onto the numbers."}},
+    {"@type":"Question","name":"Do solunar times predict whether fish will bite?","acceptedAnswer":{"@type":"Answer","text":"No, and treating them that way is the most common mistake. Solunar periods are a scheduling aid. Weather fronts, water temperature, barometric pressure, water clarity and fishing pressure all outrank the moon on a given day. Use the times to decide when it is worth going out, not to expect a guaranteed bite."}}
+  ]
+}
+</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fishing Tools">
+  <meta property="og:title" content="Fishing Tools — Free Offline Calculators for Anglers">
+  <meta property="og:description" content="Free, no-signup fishing calculators that keep working with no signal: solunar feeding times, line and leader converter (lb, kg, PE, diameter), hook size chart with gap widths, and a fish weight estimator with an honest error band.">
+  <meta property="og:url" content="https://aliandesign.com/fishing-tools/">
+  <meta property="og:image" content="https://aliandesign.com/fishing-tools/assets/og/og-home.png">
+  <meta property="og:image:secure_url" content="https://aliandesign.com/fishing-tools/assets/og/og-home.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fishing Tools — Free Offline Calculators for Anglers">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fishing Tools — Free Offline Calculators for Anglers">
+  <meta name="twitter:description" content="Free, no-signup fishing calculators that keep working with no signal: solunar feeding times, line and leader converter (lb, kg, PE, diameter), hook size chart with gap widths, and a fish weight estimator with an honest error band.">
+  <meta name="twitter:image" content="https://aliandesign.com/fishing-tools/assets/og/og-home.png">
+  <meta itemprop="image" content="https://aliandesign.com/fishing-tools/assets/og/og-home-square.png">
+  <link rel="icon" href="/fishing-tools/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/fishing-tools/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/fishing-tools/assets/apple-touch-icon.png">
+<link rel="manifest" href="/fishing-tools/manifest.json">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fishing Tools">
+<script data-goatcounter="https://aliandesign.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">◐</span> Fishing Tools</a>
+    <nav class="site-nav">
+      <a href="tools/best-fishing-time.html">Solunar calculator</a>
+      <a href="tools/line-converter.html">Line converter</a>
+      <a href="tools/hook-size-chart.html">Hook chart</a>
+      <a href="tools/fish-weight-calculator.html">Weight calculator</a>
+      <a href="#install">Offline</a>
+      <a href="#why">Why</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Free fishing tools that work <em>offline</em></h1>
+    <p class="lede">No signup, no ads, no subscription. Every calculator runs in your browser — nothing is sent to a server, and it keeps working when you lose signal on the water.</p>
+    <div class="trust">
+      <span>Zero accounts</span>
+      <span>Runs offline</span>
+      <span>No ads</span>
+      <span>Open method</span>
+    </div>
+  </section>
+
+  <h2>Calculators</h2>
+
+  <div class="tool-grid">
+    <a class="tool is-live" href="tools/best-fishing-time.html">
+      <span class="tag">Live</span>
+      <strong>Best fishing time — any date, any water</strong>
+      <span class="what">Solunar major and minor feeding windows with the moon's altitude at each peak, moon phase, moonrise and moonset, sunrise and sunset. Almanac-grade ephemeris, calculated in your browser.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/line-converter.html">
+      <span class="tag">Live</span>
+      <strong>Line &amp; leader converter</strong>
+      <span class="what">lb ↔ kg ↔ PE rating ↔ diameter, per material — because a "20 lb" braid and a "20 lb" mono are not remotely the same thickness.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/hook-size-chart.html">
+      <span class="tag">Live</span>
+      <strong>Hook size chart</strong>
+      <span class="what">Hook size vs species vs bait, with nominal gap widths — and an explanation of why a 1/0 is bigger than a size 1.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/fish-weight-calculator.html">
+      <span class="tag">Live</span>
+      <strong>Fish weight calculator</strong>
+      <span class="what">Length plus girth, with a coefficient per species — and an honest error band instead of a fake-precise number.</span>
+    </a>
+  </div>
+
+  <h2>Line &amp; leader, by exact rating</h2>
+  <p>These are the questions the converters get asked most, answered with real diameters instead of a single number.</p>
+
+  <div class="tool-grid">
+    <a class="tool is-live" href="tools/20lb-braid-diameter.html">
+      <span class="tag">Chart</span>
+      <strong>20 lb braid diameter</strong>
+      <span class="what">0.20–0.23 mm, roughly PE 1.5 — the same thickness as 6 lb mono. Actual break strength lands near 34 lb.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/30lb-braid-diameter.html">
+      <span class="tag">Chart</span>
+      <strong>30 lb braid diameter</strong>
+      <span class="what">0.24–0.32 mm, PE 2.0–2.5, the diameter of 8–10 lb mono. Why it is the best all-round braid size.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/50lb-braid-diameter.html">
+      <span class="tag">Chart</span>
+      <strong>50 lb braid diameter</strong>
+      <span class="what">0.36–0.42 mm, PE 4–5, the diameter of 12–15 lb mono. When 50 lb is the right call, and when it is overkill.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/65lb-braid-diameter.html">
+      <span class="tag">Chart</span>
+      <strong>65 lb braid diameter</strong>
+      <span class="what">0.40–0.47 mm, PE 5–6, the diameter of 20 lb mono. When to step up from 50, and when to stay put.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/braid-to-mono-diameter-conversion.html">
+      <span class="tag">Chart</span>
+      <strong>Braid to mono conversion</strong>
+      <span class="what">Braid runs about 3× stronger than mono at the same thickness: 20 lb braid ≈ 6 lb mono, 30 ≈ 10, 50 ≈ 15.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/fishing-line-conversion-mm-to-lbs.html">
+      <span class="tag">Chart</span>
+      <strong>mm to lb, all three materials</strong>
+      <span class="what">20 lb mono is 0.42 mm but 20 lb braid is 0.21 mm. Full tables for nylon, fluorocarbon and PE.</span>
+    </a>
+  </div>
+
+  <h2>Hook size, by species</h2>
+  <p>The same question, asked six different ways. Each page gives the size range, the bait it pairs with, and the line weight that matches.</p>
+
+  <div class="tool-grid">
+    <a class="tool is-live" href="tools/what-size-hook-for-bass.html">
+      <span class="tag">Species</span>
+      <strong>Bass</strong>
+      <span class="what">3/0–5/0 EWG for largemouth soft plastics, #1–3/0 for smallmouth — sizes by bait type plus matching line.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/what-size-hook-for-bluegill.html">
+      <span class="tag">Species</span>
+      <strong>Bluegill</strong>
+      <span class="what">#8 covers most fishing, #10–#12 for small fish and clear water, #6 for bull gills. Long-shank Aberdeen explained.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/what-size-hook-for-catfish.html">
+      <span class="tag">Species</span>
+      <strong>Catfish</strong>
+      <span class="what">1/0–3/0 channel, 5/0–8/0 blue, 6/0–10/0 flathead — by species and by fish weight. Circle vs J-hook.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/what-size-hook-for-crappie.html">
+      <span class="tag">Species</span>
+      <strong>Crappie</strong>
+      <span class="what">#2–#6 light-wire Aberdeen for minnows, #8–#10 for waxworms and jigs. Wire gauge matters more than size.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/what-size-hook-for-trout.html">
+      <span class="tag">Species</span>
+      <strong>Trout</strong>
+      <span class="what">#10–#12 for worms, eggs and dough bait, #8 for big bait, #14 in clear pressured water.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/what-size-hook-for-walleye.html">
+      <span class="tag">Species</span>
+      <strong>Walleye</strong>
+      <span class="what">#4–#1 for minnows and leeches, 1/0–3/0 for jigs and plastics — plus why walleye throw hooks.</span>
+    </a>
+  </div>
+
+  <h2>Where the numbers come from — and where they break</h2>
+  <p>Two pages that go after the sources of error rather than the arithmetic.</p>
+
+  <div class="tool-grid">
+    <a class="tool is-live" href="tools/braid-diameter-explained.html">
+      <span class="tag">Method</span>
+      <strong>Why every braid chart disagrees</strong>
+      <span class="what">0.205 mm to 0.45 mm for the same "20 lb". Not wrong charts — one figure measures strength, the other measures thickness.</span>
+    </a>
+
+    <a class="tool is-live" href="tools/fish-weight-formula-explained.html">
+      <span class="tag">Method</span>
+      <strong>Why two weight calculators disagree</strong>
+      <span class="what">The same 20-inch bass reads 5.62 lb on one calculator and 3.38 lb on another. A 2-inch girth error beats the formula.</span>
+    </a>
+  </div>
+
+  <h2 id="install">Built for no-signal places</h2>
+  <p>The moment these tools matter most is the moment your phone is least useful. Boat ramps, jetties, river bends and backcountry lakes are exactly where the bars disappear — which is why every calculator here is designed to run with the radios off.</p>
+  <p>Add it to your home screen once on wifi and you carry all four tools with you:</p>
+  <ul>
+    <li><strong>iPhone / iPad:</strong> open this site in Safari, tap the Share sheet, choose <em>Add to Home Screen</em>.</li>
+    <li><strong>Android:</strong> open it in Chrome, tap the three-dot menu, choose <em>Add to Home screen</em> or <em>Install app</em>.</li>
+  </ul>
+  <p>It then opens full screen like a normal app, without a browser bar, and the calculators keep computing in airplane mode. The weight, line and hook pages never needed a network to begin with; the solunar page needs your phone's clock and location, not the internet.</p>
+
+  <h2>How each one works, and where it can be wrong</h2>
+  <p>Each tool states its own method on the page rather than hiding it behind a result box. The short version:</p>
+  <ul>
+    <li><strong>Solunar times</strong> come from computed lunar and solar ephemeris — the open-source astronomy-engine library running locally — not from a printed table. That is why it covers any date and any coordinate, including dates no paper almanac has printed yet. The weak point is not the astronomy, it is interpretation: the moon does not outrank a cold front.</li>
+    <li><strong>Line and leader conversion</strong> is where most charts mislead you. A 20 lb mono, a 20 lb fluoro and a 20 lb braid sit at three different diameters, and a PE number describes diameter rather than strength. The converter keeps the material explicit so you cannot accidentally compare a braid rating against a mono diameter.</li>
+    <li><strong>Hook sizes</strong> follow the aught convention, which reverses direction past zero — that is the whole reason a 1/0 looks wrong next to a size 1. The page prints nominal gap widths so you can see real spacing instead of trusting the label.</li>
+    <li><strong>Fish weight</strong> is length-and-girth estimation with a species coefficient, and it returns a range with a stated error band of roughly ten percent. Girth measurement error and picking the wrong coefficient matter more than the formula.</li>
+  </ul>
+
+  <h2 id="why">Why these exist</h2>
+  <p>Most fishing calculators online are ad farms that ask you to sign up before showing a single number, or app-store apps that push a subscription for what is a 200-line calculation. These are the tools I wanted on my own phone: open, tap, read, done. If a tool here is wrong, that is a bug and I want to hear about it.</p>
+
+  <h2>What this does not do</h2>
+  <p>It does not replace your state's published regulations, and it does not predict whether fish will bite. Solunar timing is a scheduling aid layered on top of weather, water temperature and barometric pressure — those outrank the moon on any given day. Treat the output as "when to bother going", not "what will happen".</p>
+
+  <h2>Common questions</h2>
+
+  <h3>Do these really work without signal?</h3>
+  <p>Yes. Each page runs entirely in the browser with no server round-trip, and the first visit caches the pages and scripts locally. After that they open and compute in airplane mode or out of cell range.</p>
+
+  <h3>How do I install it on my phone?</h3>
+  <p>iPhone: open in Safari, tap Share, then <em>Add to Home Screen</em>. Android: open in Chrome, tap the three-dot menu, then <em>Add to Home screen</em>. It launches full screen like an app, without a browser bar.</p>
+
+  <h3>Where do the solunar times come from?</h3>
+  <p>From lunar and solar ephemeris computed in your browser with the open-source astronomy-engine library — not looked up from a table. Any date and any location works, including future dates no almanac has printed yet.</p>
+
+  <h3>How accurate is the weight estimate?</h3>
+  <p>Roughly plus or minus ten percent for a well-measured fish, and the page states that band rather than pretending the number is exact. Girth measurement error and the species coefficient move the result more than the formula does — a pinched tail or a tape held off the body costs more accuracy than the maths.</p>
+
+  <h3>Why is a 1/0 hook bigger than a size 1?</h3>
+  <p>The aught scale reverses direction past zero. Sizes count down toward the smallest hook, then the /0 notation counts back up in size, so 1/0 sits just above size 1 and 5/0 is much larger. The hook chart prints nominal gap widths so you can see the real spacing.</p>
+
+  <h3>Is there a signup or subscription?</h3>
+  <p>No account, no email gate, no subscription. Every tool is free and opens straight onto the numbers.</p>
+
+  <p style="margin-top:28px;"><a class="tool is-live" href="tools/best-fishing-time.html" style="display:inline-block;padding:13px 22px;"><strong style="margin:0;">Open the solunar calculator →</strong></a></p>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Fishing Tools — free calculators for anglers. Astronomy by <a href="https://github.com/cosinekitty/astronomy" rel="noopener">astronomy-engine</a> (MIT).</span>
+    <span><a href="tools/best-fishing-time.html">Solunar calculator</a></span>
+    <span>Part of <a href="/">AstroAligned</a> — astrology &amp; BaZi</span>
+
+  </div>
+</footer>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/fishing-tools/sw.js', { scope: '/fishing-tools/' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

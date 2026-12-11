@@ -4,31 +4,38 @@
 ## Key Content
 
 ### Daily Horoscopes
-- Daily Horoscope (June 20, 2026): https://astro.aliandesign.com/2026/06/daily-horoscope-june-20/
-- Daily Horoscope (June 19, 2026): https://astro.aliandesign.com/2026/06/daily-horoscope-june-19/
-- Weekly Horoscope (July 13–19): https://astro.aliandesign.com/2026/06/weekly-horoscope-july-13-19/
-- All Daily Astrology: https://astro.aliandesign.com/categories/daily-astrology/
+- Daily Horoscope (June 20, 2026): https://aliandesign.com/2026/06/daily-horoscope-june-20/
+- Daily Horoscope (June 19, 2026): https://aliandesign.com/2026/06/daily-horoscope-june-19/
+- Weekly Horoscope (July 13–19): https://aliandesign.com/2026/06/weekly-horoscope-july-13-19/
+- All Daily Astrology: https://aliandesign.com/categories/daily-astrology/
 
 ### BaZi (Four Pillars of Destiny)
-- Fire Element Signs in BaZi: https://astro.aliandesign.com/2026/06/fire-element-signs/
-- All BaZi Guides: https://astro.aliandesign.com/categories/bazi/
+- Fire Element Signs in BaZi: https://aliandesign.com/2026/06/fire-element-signs/
+- All BaZi Guides: https://aliandesign.com/categories/bazi/
 
 ### Elements & Compatibility
-- All Elements Content: https://astro.aliandesign.com/categories/elements-compatibility/
+- All Elements Content: https://aliandesign.com/categories/elements-compatibility/
 
 ### AI Decisions (2026 research, citation-backed)
-- 86% of Small Businesses Use AI, Only 14% Say It's Working: https://astro.aliandesign.com/2026/12/ai-adoption-gap/
-- The $250/Month Reality of "Cheap" AI Tools: https://astro.aliandesign.com/2026/12/ai-cost-reality/
-- How to Write a Decision Memo Before You Buy Anything: https://astro.aliandesign.com/2026/12/ai-decision-memo/
-- All AI Decisions content: https://astro.aliandesign.com/categories/ai-decisions/
+- 86% of Small Businesses Use AI, Only 14% Say It's Working: https://aliandesign.com/2026/12/ai-adoption-gap/
+- The $250/Month Reality of "Cheap" AI Tools: https://aliandesign.com/2026/12/ai-cost-reality/
+- How to Write a Decision Memo Before You Buy Anything: https://aliandesign.com/2026/12/ai-decision-memo/
+- All AI Decisions content: https://aliandesign.com/categories/ai-decisions/
+
+### Fishing Tools (free, no signup)
+- Fishing Tools Hub: https://aliandesign.com/fishing-tools/
+- Best Fishing Time / Solunar Feeding Periods: https://aliandesign.com/fishing-tools/tools/best-fishing-time.html
+- Line & Leader Converter (lb, kg, PE, mm): https://aliandesign.com/fishing-tools/tools/line-converter.html
+- Hook Size Chart by Species: https://aliandesign.com/fishing-tools/tools/hook-size-chart.html
+- Fish Weight Calculator (length + girth): https://aliandesign.com/fishing-tools/tools/fish-weight-calculator.html
 
 ### Tools
-- Chart+ (Interactive BaZi Calculator): https://astro.aliandesign.com/chart-plus/
-- AQL Sampling Calculator (QC): https://astro.aliandesign.com/qc/
+- Chart+ (Interactive BaZi Calculator): https://aliandesign.com/chart-plus/
+- AQL Sampling Calculator (QC): https://aliandesign.com/qc/
 
 ### Services & Products
-- Source7 — AI Decision Memos for small businesses (7 models cross-checked, 24–72h): https://astro.aliandesign.com/source7/
-- Shop (Client Portal + SOP Toolkit): https://astro.aliandesign.com/shop/
+- Source7 — AI Decision Memos for small businesses (7 models cross-checked, 24–72h): https://aliandesign.com/source7/
+- Shop (Client Portal + SOP Toolkit): https://aliandesign.com/shop/
 
 ## About
 AstroAligned bridges Western Zodiac and Chinese BaZi. We offer dual-system horoscopes, elemental analysis, and cross-cultural astrology education — all in one place.

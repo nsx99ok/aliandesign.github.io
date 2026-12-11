@@ -68,4 +68,4 @@ The honest position on AI for a small business in 2027 is this: it's a modest, r
 
 ---
 
-*[Source7](https://astro.aliandesign.com/source7/) produces a decision memo on exactly this: which process to automate first, what it's worth in hours and dollars, what to cut, and a 90-day sequence. From $49.*
+*[Source7](https://aliandesign.com/source7/) produces a decision memo on exactly this: which process to automate first, what it's worth in hours and dollars, what to cut, and a 90-day sequence. From $49.*

@@ -72,4 +72,4 @@ If you can't name one in thirty seconds, no tool will help. If you can, the tool
 
 ---
 
-*If you'd like this applied to your specific business, [Source7](https://astro.aliandesign.com/source7/) produces a written decision memo: which process to automate first, what it's worth in hours, what to cut, and a 90-day sequence. Fixed price, no retainer.*
+*If you'd like this applied to your specific business, [Source7](https://aliandesign.com/source7/) produces a written decision memo: which process to automate first, what it's worth in hours, what to cut, and a 90-day sequence. Fixed price, no retainer.*
