@@ -1,1 +1,38 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>AI决策 on AstroAligned — 当西方星座遇见东方八字</title><link>https://aliandesign.com/zh/categories/ai-decisions/</link><description>Recent content in AI决策 on AstroAligned — 当西方星座遇见东方八字</description><image><title>AstroAligned — 当西方星座遇见东方八字</title><url>https://aliandesign.com/img/hero-crescent.svg</url><link>https://aliandesign.com/img/hero-crescent.svg</link></image><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://aliandesign.com/zh/categories/ai-decisions/index.xml" rel="self" type="application/rss+xml"/><item><title>86%的小企业在用AI，只有14%说它真起作用——差在哪</title><link>https://aliandesign.com/zh/2026/12/ai-adoption-gap/</link><pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate><guid>https://aliandesign.com/zh/2026/12/ai-adoption-gap/</guid><description>大多数小企业已经买过AI工具，但很少有人能指出它究竟改变了哪个流程。问题不在工具，而在买工具之前那个决定。</description></item><item><title>AI决策备忘录：一页纸，帮你省下一万块学费</title><link>https://aliandesign.com/zh/2026/12/ai-decision-memo/</link><pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate><guid>https://aliandesign.com/zh/2026/12/ai-decision-memo/</guid><description>在你买下一个AI工具之前，先写一页纸。问题、基线成本、两个选项、终止标准——这套结构比任何战略PPT都管用。</description></item><item><title>每月250美元的真相：小企业在AI上到底花多少钱</title><link>https://aliandesign.com/zh/2026/12/ai-cost-reality/</link><pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate><guid>https://aliandesign.com/zh/2026/12/ai-cost-reality/</guid><description>付费小企业的AI月支出中位数是250美元。这笔钱买到了什么、没人计算的隐形成本，以及怎么判断你的钱有没有白花。</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>AI决策 on AstroAligned — 当西方星座遇见东方八字</title>
+    <link>https://aliandesign.com/zh/categories/ai-decisions/</link>
+    <description>Recent content in AI决策 on AstroAligned — 当西方星座遇见东方八字</description>
+    <image>
+      <title>AstroAligned — 当西方星座遇见东方八字</title>
+      <url>https://aliandesign.com/img/hero-crescent.svg</url>
+      <link>https://aliandesign.com/img/hero-crescent.svg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://aliandesign.com/zh/categories/ai-decisions/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>86%的小企业在用AI，只有14%说它真起作用——差在哪</title>
+      <link>https://aliandesign.com/zh/2026/12/ai-adoption-gap/</link>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://aliandesign.com/zh/2026/12/ai-adoption-gap/</guid>
+      <description>大多数小企业已经买过AI工具，但很少有人能指出它究竟改变了哪个流程。问题不在工具，而在买工具之前那个决定。</description>
+    </item>
+    <item>
+      <title>AI决策备忘录：一页纸，帮你省下一万块学费</title>
+      <link>https://aliandesign.com/zh/2026/12/ai-decision-memo/</link>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://aliandesign.com/zh/2026/12/ai-decision-memo/</guid>
+      <description>在你买下一个AI工具之前，先写一页纸。问题、基线成本、两个选项、终止标准——这套结构比任何战略PPT都管用。</description>
+    </item>
+    <item>
+      <title>每月250美元的真相：小企业在AI上到底花多少钱</title>
+      <link>https://aliandesign.com/zh/2026/12/ai-cost-reality/</link>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://aliandesign.com/zh/2026/12/ai-cost-reality/</guid>
+      <description>付费小企业的AI月支出中位数是250美元。这笔钱买到了什么、没人计算的隐形成本，以及怎么判断你的钱有没有白花。</description>
+    </item>
+  </channel>
+</rss>
