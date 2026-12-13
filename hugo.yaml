@@ -140,7 +140,7 @@ languages:
     languageName: "English 🇺🇸"
     weight: 1
     contentDir: content/en
-    title: "AstroAligned — Where Zodiac Meets BaZi"
+    title: "AstroAligned"
     params:
       homeInfoParams:
         Title: "When the Stars Speak in Two Tongues"
@@ -152,6 +152,9 @@ languages:
           Two systems. One sky. Daily horoscopes, elemental deep-dives, and cross-cultural astrology — all in one place.
 
           **Explore:** [Daily Horoscope](/categories/daily-astrology/) · [BaZi Basics](/categories/bazi/) · [Elements & Compatibility](/categories/elements-compatibility/) · [AI Decisions](/categories/ai-decisions/)
+
+          **Free tools:** [BaZi Chart Calculator](/bazi-tools/) — your four pillars in seconds, no signup · [Fishing & Angling Calculators](/fishing-tools/) — solunar times, line & hook charts
+
       footer:
         text: "[Terms of Service](/terms/) · [Privacy Policy](/privacy/) · [Shop](/shop/) · [Contact](mailto:hello@aliandesign.com)"
     menu:
@@ -198,7 +201,7 @@ languages:
     languageName: "中文 🇨🇳"
     weight: 2
     contentDir: content/zh
-    title: "AstroAligned — 当西方星座遇见东方八字"
+    title: "AstroAligned"
     params:
       homeInfoParams:
         Title: "当星星用两种语言说话"
@@ -210,6 +213,9 @@ languages:
           两套体系，同一片星空。每日运势、五行深度解读、中西占星碰撞——尽在此处。
 
           **开始探索：** [每日运势](/zh/categories/daily-astrology/) · [八字入门](/zh/categories/bazi/) · [元素与相容性](/zh/categories/elements-compatibility/) · [AI决策](/zh/categories/ai-decisions/)
+
+          **免费工具：** [八字排盘计算器](/bazi-tools/) — 四柱秒出，不用注册 · [钓鱼工具集](/fishing-tools/) — 潮汐月相 / 鱼线换算 / 鱼钩尺寸
+
       footer:
         text: "[服务条款](/zh/terms/) · [隐私政策](/zh/privacy/) · [商店](/zh/shop/) · [联系](mailto:hello@aliandesign.com)"
     menu:

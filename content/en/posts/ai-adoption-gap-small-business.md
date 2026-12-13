@@ -1,11 +1,11 @@
 ---
-title: "86% of Small Businesses Use AI. Only 14% Say It's Working. Here's the Gap."
+title: "86% Use AI, 14% Say It Works: The Adoption Gap"
 date: 2026-12-01
 slug: "ai-adoption-gap"
 draft: false
 categories: ["ai-decisions"]
 tags: ["small business AI", "AI adoption", "AI ROI", "decision memo", "automation"]
-description: "Most small businesses have already bought AI tools. Few can point to a process it actually changed. The gap isn't the tool — it's the decision that came before it."
+description: Most small businesses already bought AI tools. Few can point to a process it changed. The gap is not the tool - it is the decision that came before it.
 ---
 
 Almost every small business owner I talk to has already tried AI. A chatbot on the website. A writing assistant. An automation that was supposed to save six hours a week and instead created a new folder of half-finished drafts.

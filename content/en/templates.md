@@ -1,9 +1,9 @@
 ---
-title: "Free Printable Templates — Vacation Rental, Restaurant & Wedding"
-description: "Three free printable templates from Alian Design: an Airbnb welcome book sample, a restaurant menu set and a wedding RSVP card. No email, no signup, no watermark."
+title: Free Printable Templates — Rental, Restaurant, Wedding
+description: "Three free printable templates: an Airbnb welcome book sample, a restaurant menu set and a wedding RSVP card. No email, no signup, no watermark."
 ---
 
-# Three free templates. No email, no signup.
+## Three free templates. No email, no signup.
 
 These are the exact designs people have saved from us thousands of times on Pinterest — pulled down as real, printable files. Download, print, fill in your own details. No account, no watermark, no catch.
 

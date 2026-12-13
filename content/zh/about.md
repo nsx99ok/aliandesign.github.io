@@ -5,7 +5,7 @@ description: "当西方星座遇见东方八字——我们的故事"
 
 🌙
 
-# 关于 AstroAligned
+## 关于 AstroAligned
 
 ## 两种语言，同一片星空
 

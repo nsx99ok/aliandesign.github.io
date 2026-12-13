@@ -14,7 +14,7 @@ tags:
 description: "5 serene lunar-inspired wallpapers. Free download from Through Chinese Eyes."
 ---
 
-# 🌙 Under the Moon — Lunar Energy Wallpapers
+## 🌙 Under the Moon — Lunar Energy Wallpapers
 
 The Moon governs tides, emotions, and the quiet cycles of life. In Chinese cosmology, the Moon is closely tied to **Water energy** — receptive, deep, and ever-changing. While the Sun fuels action, the Moon invites reflection.
 
@@ -57,6 +57,24 @@ The new moon — invisible but powerfully present. A time for beginnings, for pl
 In Chinese astrology, the Moon's phases align with the **Yin and Yang cycles** of energy. New Moon = pure Yin potential. Full Moon = Yang at peak expression. Your wallpaper choice might be reflecting exactly the phase you're in right now.
 
 ---
+
+---
+
+### The Moon as the Timer
+
+The moon isn't one of the five elements — it's the clock that moves them. In Chinese astrology the lunar month sets which element holds the strongest position when you're born, which is why BaZi readings start with the solar terms, not the Gregorian date.
+
+The new moon favours beginnings and clearing; the full moon favours completion and visibility. The five elements stay the same all year — the moon decides when they're loudest.
+
+---
+
+
+### More Element Wallpapers
+
+🌙 Moon (you are here) · 🔥 [Fire](/2026/06/fire-element-wallpapers/) · 🌍 [Earth](/2026/06/earth-element-wallpapers/) · ⚔️ [Metal](/2026/06/metal-element-wallpapers/) · 💧 [Water](/2026/06/water-element-wallpapers/) · 🌳 [Wood](/2026/06/wood-element-wallpapers/)
+
+Same free pack, six different moods — pick the one that matches the energy you're actually working with.
+
 
 ## 📥 Download All 30 Wallpapers Free
 

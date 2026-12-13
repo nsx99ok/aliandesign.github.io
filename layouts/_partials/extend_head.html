@@ -3,3 +3,52 @@
     <link rel="stylesheet" href="{{ . | absURL }}">
   {{- end }}
 {{- end }}
+
+{{- /* ============================================================
+     注意：layouts/_partials/extend_head.html（带下划线）优先于
+     layouts/partials/extend_head.html。后者写了也不会生效。
+     本文件已合并原 partials/ 版里的 Person / Organization schema。
+     ============================================================ */ -}}
+
+{{- /* ---- 1. 标签页 / 分类页：noindex ----
+     /tags/ 和 /categories/ 是导航而非内容。
+     ⚠️ 具体输出已上移到 layouts/_partials/head.html 的 $robots 变量
+     （原实现会让每页出现两个冲突的 robots 标签）。此处不再输出。 */ -}}
+
+{{- /* ---- 2. Person Schema（作者 EEAT）----
+     只放在首页和关于页，避免每页重复。 */ -}}
+{{- if or .IsHome (eq .RelPermalink "/about/") (eq .RelPermalink "/en/about/") (eq .RelPermalink "/zh/about/") }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Alian Design",
+  "url": "{{ .Site.BaseURL }}about/",
+  "knowsAbout": [
+    "Western Astrology",
+    "Chinese BaZi",
+    "Four Pillars of Destiny",
+    "Five Elements",
+    "Chinese Astrology",
+    "Zodiac Compatibility"
+  ]
+}
+</script>
+{{- end }}
+
+{{- /* ---- 3. Organization Schema（发布方 + 社交同源）----
+     全站只在首页输出一次。 */ -}}
+{{- if .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AstroAligned",
+  "url": "{{ .Site.BaseURL }}",
+  "description": "Where Western Zodiac meets Chinese BaZi — daily horoscopes, elemental wisdom, and cross-cultural astrology insights.",
+  "sameAs": [
+    "https://pinterest.com/arrivalkit"
+  ]
+}
+</script>
+{{- end }}

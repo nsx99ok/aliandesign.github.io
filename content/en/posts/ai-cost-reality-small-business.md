@@ -1,11 +1,11 @@
 ---
-title: "The $250/Month Reality: What Small Businesses Actually Spend on AI"
+title: "What Small Businesses Actually Spend on AI: $250/Month"
 date: 2026-12-01
 slug: "ai-cost-reality"
 draft: false
 categories: ["ai-decisions"]
 tags: ["AI cost", "AI budget", "small business", "subscriptions", "ROI"]
-description: "The median small business paying for AI spends $250 a month. Here's what that money buys, the hidden costs nobody counts, and how to tell if yours is working."
+description: "The median small business paying for AI spends $250 a month. Where that number comes from and what it actually buys."
 ---
 
 The AI conversation is dominated by two extremes: companies spending millions on infrastructure, and people insisting you can run everything on free tiers.

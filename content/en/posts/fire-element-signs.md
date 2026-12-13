@@ -1,6 +1,9 @@
 ---
-title: "5 Signs You're a Fire Element (Aries, Leo, Sagittarius — and Maybe You)"
+title: "5 Signs You're a Fire Element (Aries, Leo, Sagittarius)"
 date: 2026-06-18
+slug: "fire-element-signs"
+aliases:
+  - /2026/06/5-signs-youre-a-fire-element-aries-leo-sagittarius/
 draft: false
 categories: ["elements-compatibility"]
 tags: ["fire element", "aries", "leo", "sagittarius", "personality", "wu xing", "east vs west"]

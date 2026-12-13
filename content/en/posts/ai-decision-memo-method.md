@@ -1,11 +1,11 @@
 ---
-title: "The AI Decision Memo: A One-Page Document That Stops You Wasting $10,000"
+title: "The AI Decision Memo: One Page That Stops $10K Waste"
 date: 2026-12-01
 slug: "ai-decision-memo"
 draft: false
 categories: ["ai-decisions"]
 tags: ["decision memo", "AI strategy", "automation", "small business", "ROI"]
-description: "Before you buy another AI tool, write one page. Here's the exact structure — problem, baseline cost, options, kill criteria — and why it outperforms every strategy deck."
+description: Before you buy another AI tool, write one page. The exact structure - problem, baseline cost, options, kill criteria - and why it beats any strategy deck.
 ---
 
 Every business that has wasted money on AI wasted it in the same way: they bought first and justified later.

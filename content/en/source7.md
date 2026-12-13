@@ -4,7 +4,7 @@ description: "Seven AI models, cross-checked against fresh market data. Plain-En
 showtoc: true
 ---
 
-# Source7 — Don't Guess. Decide with Evidence.
+## Source7 — Don't Guess. Decide with Evidence.
 
 You have a business problem. Everyone tells you "just use AI." Nobody tells you **whether** to, **where** to start, or **what to cut**.
 
