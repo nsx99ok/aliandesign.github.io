@@ -310,7 +310,7 @@
       var q = new URLSearchParams(window.location.search);
       if (q.get('sent') !== '1') return;
       var b = document.getElementById('s7-thanks');
-      var f = document.querySelector('form[action*="formsubmit"]');
+      var f = document.querySelector('form[action*="serverform"]');
       if (b) b.style.display = 'block';
       if (f) f.style.display = 'none';
       if (b && b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -322,11 +322,11 @@
 </script>
 <h2 id="从这里开始">从这里开始<a hidden class="anchor" aria-hidden="true" href="#从这里开始">#</a></h2>
 <p>填这 8 个问题，大概 2 分钟。24 小时内你会收到明确报价和交付日期——没有订阅、不电话销售。</p>
-<form action="https://formsubmit.co/chartplus@qq.com" method="POST" style="margin:1.5rem 0 2rem;">
-  <input type="hidden" name="_subject" value="Source7 询单（来自 aliandesign.com 中文页）">
-  <input type="hidden" name="_next" value="https://aliandesign.com/zh/source7/?sent=1">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_template" value="table">
+<form action="https://serverform.com/api/v1/submit" method="POST" style="margin:1.5rem 0 2rem;">
+  <input type="hidden" name="access_key" value="fdc6389f-7eb4-4549-bc9b-ade0b1bd0688">
+  <input type="hidden" name="subject" value="Source7 询单（来自 aliandesign.com 中文页）">
+  <input type="hidden" name="redirect" value="https://aliandesign.com/zh/source7/?sent=1">
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
   <p style="margin-bottom:.4rem;"><label for="z7-name"><strong>1. 你的名字</strong></label><br>
   <input id="z7-name" name="name" type="text" required placeholder="张三"
          style="width:100%;padding:.6rem .7rem;border:1px solid #3a3a3d;border-radius:6px;background:#1b1b1d;color:#e8e8e8;"></p>
