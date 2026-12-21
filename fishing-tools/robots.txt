@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://aliandesign.com/fishing-tools/sitemap.xml

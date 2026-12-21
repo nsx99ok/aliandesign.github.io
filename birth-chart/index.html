@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birth Chart Calculator — Free Natal Chart (Sun, Moon &amp; Rising)</title>
+<meta name="description" content="Free birth chart calculator. Enter your birth date, time and city to see your Sun, Moon and Rising signs, every planet's sign and your house cusps — calculated in your browser. No signup.">
+<link rel="canonical" href="https://aliandesign.com/birth-chart/">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .calc-grid.cols-2b { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .calc-grid.cols-2b { grid-template-columns: 1fr; } }
+  .big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+  @media (max-width: 760px) { .big3 { grid-template-columns: 1fr; } }
+  .big3 .card { position: relative; }
+  .big3 .glyph { position: absolute; right: 16px; top: 12px; font-size: 30px; color: var(--accent); opacity: .85; }
+  .big3 .role { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .big3 .sign { font-size: 25px; font-weight: 700; margin: 4px 0 2px; letter-spacing: -.02em; }
+  .big3 .deg { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  table.pt { width: 100%; border-collapse: collapse; margin: 6px 0 4px; font-size: 14.5px; }
+  table.pt th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); padding: 0 8px 8px 0; font-weight: 600; }
+  table.pt td { padding: 8px 8px 8px 0; border-top: 1px solid rgba(36,50,75,.7); font-variant-numeric: tabular-nums; }
+  table.pt td:last-child, table.pt th:last-child { text-align: right; padding-right: 0; }
+  .rx { color: var(--fair); font-weight: 700; font-size: 12px; }
+  .houses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 14px; margin: 8px 0 4px; }
+  @media (max-width: 760px) { .houses { grid-template-columns: 1fr 1fr; } }
+  .houses .h { font-size: 13.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px solid rgba(36,50,75,.55); }
+  .houses .h b { color: var(--ink); font-weight: 600; }
+  details.fine print { margin-top: 6px; }
+  details.fineprint { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  details.fineprint summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+  details.fineprint .calc-grid { margin-top: 12px; }
+  .cityhint { font-size: 12.5px; color: var(--dim); margin-top: 5px; min-height: 18px; }
+  .cityhint.ok { color: var(--excellent); }
+  .cityhint.bad { color: var(--fair); }
+  .prose { max-width: 760px; }
+  .prose h2 { font-size: 22px; margin: 36px 0 10px; letter-spacing: -.02em; }
+  .prose h3 { font-size: 17px; margin: 22px 0 6px; }
+  .prose p, .prose li { color: var(--muted); font-size: 15.5px; }
+  .prose li { margin-bottom: 5px; }
+  .faq q { color: var(--ink); font-weight: 600; display: block; margin: 16px 0 3px; font-size: 15.5px; quotes: none; }
+  .faq q::before, .faq q::after { content: ""; }
+  .faq p { margin: 0; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Birth Chart Calculator",
+      "url": "https://aliandesign.com/birth-chart/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free birth chart calculator: Sun, Moon and Rising signs, planet positions and house cusps computed in the browser."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aliandesign.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Birth Chart Calculator", "item": "https://aliandesign.com/birth-chart/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a birth chart?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A birth chart (also called a natal chart) is a map of the sky at the exact moment and place you were born: the positions of the Sun, Moon and planets along the zodiac, plus the Ascendant and the twelve houses." }
+        },
+        {
+          "@type": "Question",
+          "name": "What time of birth do I need for an accurate chart?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your Sun and planet signs are accurate with just the date. Your Rising sign (Ascendant) and the house cusps change roughly every two hours, so an exact birth time is needed for those. If you do not know your birth time, the default of 12:00 gives the correct planet signs but only an approximate Ascendant." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Sun, Moon and Rising sign?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your Sun sign is the zodiac sign the Sun occupied on your birth date — the sign most people mean by 'my sign'. Your Moon sign is what the Moon occupied, traditionally linked to emotions and inner needs. Your Rising sign (Ascendant) is the sign rising on the eastern horizon at your birth time and place, and it sets the layout of your houses." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this birth chart calculator free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The calculator runs entirely in your browser using the Astronomy Engine ephemeris — no signup, no email, no account, and no data is sent to a server." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which house system does it use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "This calculator shows whole sign houses: the rising sign is the whole first house and each following sign is the next house. Whole sign is the oldest house system and is standard in Hellenistic astrology." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">✦</span> AstroAligned</a>
+    <nav class="site-nav">
+      <a href="./">Birth chart</a>
+      <a href="/bazi-tools/">BaZi chart</a>
+      <a href="/chart-plus/">Chart+</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" style="padding:30px 0 6px">
+    <h1>Birth chart calculator</h1>
+    <p class="lede">Your birth chart is a map of the sky at the moment you were born. Enter your birth date, time and place — you'll get your <em>Sun, Moon and Rising</em> signs, every planet's sign, and your house cusps. Free, no signup.</p>
+    <div class="trust">
+      <span>Runs in your browser</span>
+      <span>No signup</span>
+      <span>Astronomy Engine ephemeris</span>
+    </div>
+  </section>
+
+  <section class="calc">
+    <form id="f" autocomplete="off">
+      <div class="calc-grid cols-2b">
+        <div class="field">
+          <label for="bd">Birth date</label>
+          <input type="date" id="bd" required min="1800-01-01" max="2100-12-31">
+        </div>
+        <div class="field">
+          <label for="bt">Birth time (local clock)</label>
+          <input type="time" id="bt" value="12:00" required>
+          <div class="hint">Unknown time? Leave 12:00 — planet signs stay correct, the Rising sign becomes approximate.</div>
+        </div>
+      </div>
+      <div class="calc-grid cols-2b" style="margin-top:14px">
+        <div class="field">
+          <label for="city">Birthplace (city)</label>
+          <input id="city" list="citylist" placeholder="Start typing, e.g. New York" autocomplete="off">
+          <datalist id="citylist"></datalist>
+          <div class="cityhint" id="cityhint">Type your birth city — latitude, longitude and time zone fill in automatically.</div>
+        </div>
+        <div class="field">
+          <label>Birthplace (manual)</label>
+          <details class="fineprint" style="border:0;padding:0;margin:0">
+            <summary>City not listed? Enter coordinates + UTC offset</summary>
+            <div class="calc-grid cols-3" style="margin-top:10px;grid-template-columns:1fr 1fr 1fr">
+              <div class="field">
+                <label for="lat">Latitude</label>
+                <input type="number" id="lat" step="0.0001" placeholder="40.7128">
+              </div>
+              <div class="field">
+                <label for="lon">Longitude</label>
+                <input type="number" id="lon" step="0.0001" placeholder="-74.0060">
+              </div>
+              <div class="field">
+                <label for="tzsel">UTC offset</label>
+                <select id="tzsel"></select>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="calc-actions">
+        <button class="primary" type="submit">Calculate birth chart</button>
+        <span class="calc-note">Nothing leaves your browser.</span>
+      </div>
+    </form>
+  </section>
+
+  <section id="results">
+    <div class="big3" id="big3"></div>
+
+    <div class="card">
+      <h3>Planets in signs</h3>
+      <table class="pt" id="ptable"></table>
+      <div class="calc-note" id="retroNote">℞ = retrograde at the moment of birth.</div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Houses — whole sign</h3>
+      <div class="houses" id="houses"></div>
+      <div class="calc-note" id="chartmeta"></div>
+    </div>
+  </section>
+
+  <section class="prose">
+
+    <h2>What is a birth chart?</h2>
+    <p>A birth chart — also called a natal chart — is a snapshot of the sky at the exact time and place you were born. It records where the Sun, the Moon and the planets sat against the twelve zodiac signs, which sign was rising over the eastern horizon at that moment (your <strong>Ascendant</strong>), and how the sky divides into twelve <strong>houses</strong>.</p>
+    <p>Astrologers read a chart as a starting point: the Sun for core identity, the Moon for emotional life, the Ascendant for how you meet the world, and the other planets for how each kind of energy plays out. It is not science, and you should treat it as a lens rather than a verdict — but it is a genuinely precise piece of sky.</p>
+
+    <h2>Sun, Moon and Rising</h2>
+    <ul>
+      <li><strong>Sun sign</strong> — the sign the Sun was in on your birth date. This is what people mean when they ask “what's your sign”.</li>
+      <li><strong>Moon sign</strong> — the sign the Moon was in. The Moon moves about 13° a day, so it changes sign roughly every 2.5 days.</li>
+      <li><strong>Rising sign / Ascendant</strong> — the sign on the eastern horizon at your birth time and place. It changes roughly every two hours, so the exact birth time and location matter for it.</li>
+    </ul>
+
+    <h2>How this calculator works</h2>
+    <p>Everything is computed in your browser with the open-source <a href="https://github.com/cosinekitty/astronomy" rel="noopener">Astronomy Engine</a> ephemeris. Planet longitudes are geocentric, apparent positions; the Ascendant is derived from the true sidereal time at your longitude and the true obliquity of the ecliptic; houses use the whole sign system. Results agree with the Swiss Ephemeris to a fraction of an arcminute for the signs.</p>
+    <p><strong>Birth time matters.</strong> The Sun and planets move slowly enough that the date alone fixes their signs. The Ascendant and the house cusps move with the Earth's rotation — if you leave the time at 12:00, read the Rising sign as approximate and treat the house cusps as a rough guide.</p>
+    <p><strong>Time zones and daylight saving.</strong> When you pick a city, the UTC offset is resolved for that date using the IANA time zone database in your browser. Cities that no longer match the birth location can still be entered by hand with an explicit UTC offset.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <q>Is the birth chart calculator really free?</q>
+      <p>Yes — no account, no email, no paywall. The page is static and works offline once loaded.</p>
+      <q>What if I don't know my birth time?</q>
+      <p>Leave the time at 12:00. Your Sun, Moon and planet signs are still correct. The Rising sign and house cusps will be off unless your birth time is right.</p>
+      <q>Which house system is used?</q>
+      <p>Whole sign houses: the rising sign is the entire first house, the next sign is the second, and so on. It is the oldest system and the default in Hellenistic astrology.</p>
+      <q>Do the results get saved?</q>
+      <p>No. Nothing you type is sent anywhere — the calculation runs in JavaScript on your device.</p>
+    </div>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/bazi-tools/">BaZi chart calculator</a> — the Chinese Four Pillars chart from the same birth data.</li>
+      <li><a href="/chart-plus/">Chart+</a> — a printable Western + BaZi chart report.</li>
+      <li><a href="/categories/elements-compatibility/">Elements &amp; compatibility</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer style="border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px">
+  <div class="wrap" style="color:var(--dim);font-size:13px">
+    AstroAligned — free astrology tools. Planet positions: Astronomy Engine (MIT). For entertainment and reflection.
+  </div>
+</footer>
+
+<script src="assets/astronomy.js"></script>
+<script src="assets/cities.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = window.Astronomy;
+  var SIGNS = [
+    ['Aries', '♈'], ['Taurus', '♉'], ['Gemini', '♊'], ['Cancer', '♋'],
+    ['Leo', '♌'], ['Virgo', '♍'], ['Libra', '♎'], ['Scorpio', '♏'],
+    ['Sagittarius', '♐'], ['Capricorn', '♑'], ['Aquarius', '♒'], ['Pisces', '♓']
+  ];
+  var PLANETS = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
+
+  function $(id) { return document.getElementById(id); }
+  function rad(d) { return d * Math.PI / 180; }
+  function deg(r) { return r * 180 / Math.PI; }
+  function norm360(x) { x = x % 360; return x < 0 ? x + 360 : x; }
+
+  function signIndex(lon) { return Math.floor(norm360(lon) / 30); }
+  function fmtDeg(lon) {
+    var within = norm360(lon) % 30;
+    var d = Math.floor(within);
+    var m = Math.round((within - d) * 60);
+    if (m === 60) { d += 1; m = 0; }
+    return d + '° ' + ('0' + m).slice(-2) + '′';
+  }
+
+  /* ------------------------------ city picker ------------------------------ */
+  var cityIndex = {};
+  (window.CITIES || []).forEach(function (c) {
+    var k = (c[0] + ', ' + c[1]).toLowerCase();
+    cityIndex[k] = c;
+    if (!cityIndex[c[0].toLowerCase()]) cityIndex[c[0].toLowerCase()] = c;
+  });
+  var tzSel = $('tzsel');
+  for (var o = -12; o <= 14; o++) {
+    var opt = document.createElement('option');
+    opt.value = String(o);
+    opt.textContent = (o >= 0 ? 'UTC+' : 'UTC') + o;
+    tzSel.appendChild(opt);
+  }
+  tzSel.value = '0';
+
+  var dl = $('citylist');
+  (window.CITIES || []).forEach(function (c) {
+    var opt = document.createElement('option');
+    opt.value = c[0] + ', ' + c[1];
+    dl.appendChild(opt);
+  });
+
+  var activeTz = null;   // IANA timezone when a city is matched
+
+  $('city').addEventListener('input', function () {
+    var v = this.value.trim().toLowerCase();
+    var c = cityIndex[v];
+    if (c) {
+      $('lat').value = c[2];
+      $('lon').value = c[3];
+      activeTz = c[4];
+      $('cityhint').textContent = '✓ ' + c[0] + ', ' + c[1] + ' — ' + c[2] + '°, ' + c[3] + '° (' + c[4] + ')';
+      $('cityhint').className = 'cityhint ok';
+    } else {
+      activeTz = null;
+      $('cityhint').textContent = v.length > 2
+        ? 'City not found — open "City not listed?" below and enter latitude, longitude and UTC offset.'
+        : 'Type your birth city — latitude, longitude and time zone fill in automatically.';
+      $('cityhint').className = v.length > 2 ? 'cityhint bad' : 'cityhint';
+    }
+  });
+
+  function tzOffsetMinutes(tz, utcDate) {
+    try {
+      var f = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' });
+      var part = f.formatToParts(utcDate).filter(function (p) { return p.type === 'timeZoneName'; })[0].value;
+      var m = part.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/);
+      if (!m) return 0;
+      var sign = m[1] === '-' ? -1 : 1;
+      return sign * (parseInt(m[2], 10) * 60 + (m[3] ? parseInt(m[3], 10) : 0));
+    } catch (e) { return null; }
+  }
+
+  /* ------------------------------ astronomy ------------------------------ */
+  function eclipticLon(planet, date) {
+    if (planet === 'Moon') return A.Ecliptic(A.GeoMoon(date)).elon;
+    var body = A.Body[planet];
+    return A.Ecliptic(A.GeoVector(body, date, true)).elon;
+  }
+
+  function computeChart(localDateStr, localTimeStr, lat, lon, offsetMin) {
+    var dp = localDateStr.split('-').map(Number);
+    var tp = localTimeStr.split(':').map(Number);
+    var utcMs = Date.UTC(dp[0], dp[1] - 1, dp[2], tp[0], tp[1], 0) - offsetMin * 60000;
+    var date = new Date(utcMs);
+
+    var place = {};
+    PLANETS.forEach(function (p) {
+      var lonNow = eclipticLon(p, date);
+      var lonPrev = eclipticLon(p, new Date(utcMs - 86400000));
+      var diff = ((lonNow - lonPrev + 540) % 360) - 180;
+      place[p] = { lon: lonNow, retro: diff < 0 && p !== 'Sun' && p !== 'Moon' };
+    });
+
+    var st = A.SiderealTime(date);            // GAST, hours
+    var ramc = norm360(st * 15 + lon);
+    var eps = A.e_tilt(date).tobl;            // true obliquity, degrees
+    var ascRad = Math.atan2(
+      Math.cos(rad(ramc)),
+      -(Math.sin(rad(ramc)) * Math.cos(rad(eps)) + Math.tan(rad(lat)) * Math.sin(rad(eps)))
+    );
+    var asc = norm360(deg(ascRad));
+    var mc = norm360(deg(Math.atan2(Math.sin(rad(ramc)), Math.cos(rad(ramc)) * Math.cos(rad(eps)))));
+
+    return { date: date, utcMs: utcMs, place: place, asc: asc, mc: mc, lat: lat, lon: lon };
+  }
+
+  /* ------------------------------ render ------------------------------ */
+  function signName(lon) { return SIGNS[signIndex(lon)][0]; }
+  function signGlyph(lon) { return SIGNS[signIndex(lon)][1]; }
+
+  function render(chart) {
+    // big three
+    var sun = chart.place.Sun.lon, moon = chart.place.Moon.lon, asc = chart.asc;
+    var cards = [
+      { role: 'Sun sign', lon: sun },
+      { role: 'Moon sign', lon: moon },
+      { role: 'Rising sign', lon: asc }
+    ];
+    $('big3').innerHTML = cards.map(function (c) {
+      return '<div class="card"><span class="glyph">' + signGlyph(c.lon) + '</span>' +
+        '<div class="role">' + c.role + '</div>' +
+        '<div class="sign">' + signName(c.lon) + '</div>' +
+        '<div class="deg">' + fmtDeg(c.lon) + '</div></div>';
+    }).join('');
+
+    // planets table
+    var rows = ['<tr><th>Planet</th><th>Sign</th><th>Degree</th><th>℞</th></tr>'];
+    PLANETS.forEach(function (p) {
+      var v = chart.place[p];
+      rows.push('<tr><td>' + p + '</td><td>' + signName(v.lon) + ' ' + signGlyph(v.lon) + '</td>' +
+        '<td>' + fmtDeg(v.lon) + '</td><td>' + (v.retro ? '<span class="rx">℞</span>' : '') + '</td></tr>');
+    });
+    $('ptable').innerHTML = rows.join('');
+
+    // whole sign houses
+    var firstSign = signIndex(asc);
+    var hh = '';
+    for (var i = 0; i < 12; i++) {
+      var si = (firstSign + i) % 12;
+      hh += '<div class="h"><span>House ' + (i + 1) + '</span><b>' + SIGNS[si][1] + ' ' + SIGNS[si][0] + '</b></div>';
+    }
+    $('houses').innerHTML = hh;
+
+    $('chartmeta').textContent = 'UTC ' + chart.date.toISOString().slice(0, 16).replace('T', ' ') +
+      ' · Ascendant ' + fmtDeg(asc) + ' · Midheaven ' + fmtDeg(chart.mc) +
+      ' · Whole sign houses';
+
+    $('results').className = 'on';
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ------------------------------ submit ------------------------------ */
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var dstr = $('bd').value, tstr = $('bt').value || '12:00';
+    var lat = parseFloat($('lat').value), lon = parseFloat($('lon').value);
+    if (!dstr || isNaN(lat) || isNaN(lon)) {
+      $('cityhint').textContent = 'Please pick a birth city (or enter latitude, longitude and UTC offset).';
+      $('cityhint').className = 'cityhint bad';
+      return;
+    }
+    var offsetMin;
+    if (activeTz) {
+      var probe = new Date(Date.UTC(Number(dstr.slice(0, 4)), Number(dstr.slice(5, 7)) - 1, Number(dstr.slice(8, 10)), 12, 0));
+      offsetMin = tzOffsetMinutes(activeTz, probe);
+      if (offsetMin === null) offsetMin = parseInt(tzSel.value, 10) * 60;
+    } else {
+      offsetMin = parseInt(tzSel.value, 10) * 60;
+    }
+    try {
+      render(computeChart(dstr, tstr, lat, lon, offsetMin));
+    } catch (err) {
+      $('cityhint').textContent = 'Could not calculate: ' + err.message;
+      $('cityhint').className = 'cityhint bad';
+    }
+  });
+})();
+</script>
+</body>
+</html>
