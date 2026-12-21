@@ -130,8 +130,8 @@ Allow: /
 # ---------------------------------------------------------------------------
 # Main content site (Hugo multilingual, EN + ZH, sitemapindex)
 Sitemap: https://aliandesign.com/sitemap.xml
-# Fishing tools (standalone static pages, outside Hugo content)
-Sitemap: https://aliandesign.com/fishing-tools/sitemap.xml
+# Birth chart calculator (standalone static page, outside Hugo content)
+Sitemap: https://aliandesign.com/birth-chart/sitemap.xml
 
 # ---------------------------------------------------------------------------
 # Content signals
