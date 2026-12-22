@@ -286,3 +286,12 @@ div.tool { opacity: .72; }
 .tool strong { display: block; font-size: 16.5px; letter-spacing: -.01em; margin-bottom: 5px; }
 .tool .what { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
 
+
+/* mobile: tighten the hero so the Calculate button reaches the first screen */
+@media (max-width: 520px) {
+  .hero { padding: 16px 0 10px; }
+  .hero h1 { font-size: 26px; margin-bottom: 8px; }
+  .hero p.lede { font-size: 15px; margin-bottom: 4px; }
+  .hero .trust { margin-top: 10px; font-size: 12px; gap: 4px 12px; }
+  .calc { margin: 14px 0 20px; }
+}
