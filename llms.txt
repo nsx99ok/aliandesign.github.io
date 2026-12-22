@@ -1,45 +1,22 @@
-# AstroAligned — Where Zodiac Meets BaZi
-> Daily horoscopes, BaZi (Four Pillars) guides, elemental wisdom, and cross-cultural astrology insights.
+# AstroAligned — Birth Chart & Zodiac Tools
+> Free Western astrology calculators and reference pages: a birth chart calculator (Sun, Moon, Rising, planets, houses), zodiac sign by birth date, BaZi (Four Pillars) calculator, and cross-cultural astrology guides.
 
-## Key Content
+## Tools (free, no signup, run in the browser)
+- Birth Chart Calculator — Sun, Moon, Rising signs, all ten planets, whole-sign houses: https://aliandesign.com/birth-chart/
+- Zodiac Sign by Birth Date — what sign is every day of the year: https://aliandesign.com/zodiac-sign/
+- BaZi Chart Calculator — Chinese Four Pillars: https://aliandesign.com/bazi-tools/
+- Chart+ — printable Western + BaZi chart report: https://aliandesign.com/chart-plus/
 
-### Daily Horoscopes
-- Daily Horoscope (June 20, 2026): https://aliandesign.com/2026/06/daily-horoscope-june-20/
-- Daily Horoscope (June 19, 2026): https://aliandesign.com/2026/06/daily-horoscope-june-19/
-- Weekly Horoscope (July 13–19): https://aliandesign.com/2026/06/weekly-horoscope-july-13-19/
-- All Daily Astrology: https://aliandesign.com/categories/daily-astrology/
-
-### BaZi (Four Pillars of Destiny)
-- Fire Element Signs in BaZi: https://aliandesign.com/2026/06/fire-element-signs/
-- All BaZi Guides: https://aliandesign.com/categories/bazi/
-
-### Elements & Compatibility
-- All Elements Content: https://aliandesign.com/categories/elements-compatibility/
-
-### AI Decisions (2026 research, citation-backed)
-- 86% of Small Businesses Use AI, Only 14% Say It's Working: https://aliandesign.com/2026/12/ai-adoption-gap/
-- The $250/Month Reality of "Cheap" AI Tools: https://aliandesign.com/2026/12/ai-cost-reality/
-- How to Write a Decision Memo Before You Buy Anything: https://aliandesign.com/2026/12/ai-decision-memo/
-- All AI Decisions content: https://aliandesign.com/categories/ai-decisions/
-
-### Fishing Tools (free, no signup)
-- Fishing Tools Hub: https://aliandesign.com/fishing-tools/
-- Best Fishing Time / Solunar Feeding Periods: https://aliandesign.com/fishing-tools/tools/best-fishing-time.html
-- Line & Leader Converter (lb, kg, PE, mm): https://aliandesign.com/fishing-tools/tools/line-converter.html
-- Hook Size Chart by Species: https://aliandesign.com/fishing-tools/tools/hook-size-chart.html
-- Fish Weight Calculator (length + girth): https://aliandesign.com/fishing-tools/tools/fish-weight-calculator.html
-
-### Tools
-- Chart+ (Interactive BaZi Calculator): https://aliandesign.com/chart-plus/
-- AQL Sampling Calculator (QC): https://aliandesign.com/qc/
-
-### Services & Products
-- Source7 — AI Decision Memos for small businesses (7 models cross-checked, 24–72h): https://aliandesign.com/source7/
-- Shop (Client Portal + SOP Toolkit): https://aliandesign.com/shop/
+## Reference
+- Zodiac signs by date (all 366 days): https://aliandesign.com/zodiac-sign/
+  - by month: https://aliandesign.com/zodiac-sign/january/ … https://aliandesign.com/zodiac-sign/december/
+- Daily & weekly horoscopes: https://aliandesign.com/categories/daily-astrology/
+- BaZi guides: https://aliandesign.com/categories/bazi/
+- Elements & compatibility: https://aliandesign.com/categories/elements-compatibility/
 
 ## About
-AstroAligned bridges Western Zodiac and Chinese BaZi. We offer dual-system horoscopes, elemental analysis, and cross-cultural astrology education — all in one place.
+AstroAligned bridges Western Zodiac and Chinese BaZi. Birth chart calculations use the Astronomy Engine ephemeris in the browser; sun-sign boundaries are checked against the Swiss Ephemeris (1970–2035).
 
 ## Contact
-- Pinterest: https://pinterest.com/arrivalkit
 - Email: hello@aliandesign.com
+- Sitemap: https://aliandesign.com/sitemap.xml

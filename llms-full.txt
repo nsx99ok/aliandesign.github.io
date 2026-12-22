@@ -1,52 +1,46 @@
 # AstroAligned — Full Content Index
-> Where Zodiac Meets BaZi — complete site content for AI crawlers.
+> Where Zodiac Meets BaZi — site content for AI crawlers.
 
 ## Site Info
-- Title: AstroAligned | Where Zodiac Meets BaZi
+- Title: AstroAligned | Birth Chart & Zodiac Tools
 - Description: Western Zodiac tells you who you are. Chinese BaZi tells you what you're made of. Two systems. One sky.
 - Language: English
-- Topics: Western Astrology, Chinese BaZi, Four Pillars of Destiny, Horoscopes, Five Elements, Zodiac Compatibility
+- Topics: Western Astrology, Birth Charts, Zodiac Signs, Chinese BaZi, Four Pillars of Destiny, Five Elements
+
+## Tools
+1. Birth Chart Calculator
+   URL: https://aliandesign.com/birth-chart/
+   What: Enter birth date, time and city → Sun, Moon and Rising signs, ten planets in signs (with retrograde), Ascendant, Midheaven, whole-sign houses. Computed in-browser with the Astronomy Engine ephemeris; no signup.
+
+2. Zodiac Sign by Birth Date
+   URL: https://aliandesign.com/zodiac-sign/
+   What: What zodiac sign is each day of the year — 366 day pages plus 12 month pages, with cusp dates flagged from the Swiss Ephemeris (1970–2035).
+
+3. BaZi Chart Calculator (Chinese Four Pillars)
+   URL: https://aliandesign.com/bazi-tools/
+
+4. Chart+ (printable Western + BaZi chart report)
+   URL: https://aliandesign.com/chart-plus/
 
 ## Categories
 - Daily Horoscope: https://aliandesign.com/categories/daily-astrology/
 - BaZi (Four Pillars): https://aliandesign.com/categories/bazi/
 - Elements & Compatibility: https://aliandesign.com/categories/elements-compatibility/
 
-## All Articles
-
-### Daily Horoscopes
-1. Daily Horoscope — June 20, 2026 (Weekend Ease)
-   URL: https://aliandesign.com/2026/06/daily-horoscope-2026-06-20-weekend-ease/
-   Summary: Weekend horoscope for all 12 zodiac signs with BaZi daily element insights.
-
-2. Daily Horoscope — June 20, 2026
-   URL: https://aliandesign.com/2026/06/daily-horoscope-june-20/
-   Summary: Daily horoscope for all zodiac signs with Chinese Five Elements perspective.
-
-3. Daily Horoscope — June 19, 2026
-   URL: https://aliandesign.com/2026/06/daily-horoscope-june-19/
-   Summary: Mid-week horoscope with Western and Chinese astrological insights.
-
-4. Weekly Horoscope — July 13–19, 2026
-   URL: https://aliandesign.com/2026/06/weekly-horoscope-july-13-19/
-   Summary: Complete weekly horoscope covering all zodiac signs with BaZi weekly elements.
-
-### BaZi Guides
-5. Fire Element Signs in BaZi
-   URL: https://aliandesign.com/2026/06/fire-element-signs/
-   Summary: Comprehensive guide to Fire element in Chinese BaZi — characteristics, compatibility, career implications, and elemental balance.
+## Reference articles
+- Fire Element Signs in BaZi: https://aliandesign.com/2026/06/fire-element-signs/
 
 ## Pages
 - Home: https://aliandesign.com/
 - About: https://aliandesign.com/about/
-- Chart+ (BaZi Calculator): https://aliandesign.com/chart-plus/
+- Privacy: https://aliandesign.com/privacy/
+- Terms: https://aliandesign.com/terms/
 
-## RSS Feed
-- Full RSS: https://aliandesign.com/index.xml
+## Sitemaps
+- Index: https://aliandesign.com/sitemap.xml
+- Zodiac sign by date: https://aliandesign.com/zodiac-sign/sitemap.xml
+- Birth chart: https://aliandesign.com/birth-chart/sitemap.xml
+- BaZi tools: https://aliandesign.com/bazi-tools/sitemap.xml
 
-## External Profiles
-- Pinterest: https://pinterest.com/arrivalkit
-
-## Fishing Tools (free, no signup)
-Four offline browser calculators for anglers: solunar feeding periods, line/leader conversion across lb-kg-PE-mm, hook size charts mapped to species, and fish weight from length and girth with a stated ±10% error band.
-Hub: https://aliandesign.com/fishing-tools/
+## Contact
+- Email: hello@aliandesign.com
