@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rising Sign Calculator — Find Your Ascendant (Free)</title>
+<meta name="description" content="Free rising sign calculator. Enter your birth date, time and city to find your Ascendant — plus the rising sign for every hour of your birth date. Runs in your browser, no signup.">
+<link rel="canonical" href="https://aliandesign.com/rising-sign/">
+<link rel="stylesheet" href="/birth-chart/assets/style.css">
+<style>
+  .calc-grid.cols-2b { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .calc-grid.cols-2b { grid-template-columns: 1fr; } }
+  .asc-card { display: block; margin: 20px 0; padding: 26px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); position: relative; }
+  .asc-card .role { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: var(--dim); font-weight: 700; }
+  .asc-card .sign { font-size: 42px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 6px 0 4px; }
+  .asc-card .glyph { position: absolute; right: 22px; top: 18px; font-size: 46px; color: var(--accent); opacity: .85; }
+  .asc-card .deg { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .asc-card .sm { font-size: 13.5px; color: var(--dim); margin-top: 10px; }
+  .hrs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 14px; margin: 8px 0 4px; }
+  @media (max-width: 760px) { .hrs { grid-template-columns: 1fr 1fr; } }
+  .hrs .h { font-size: 13.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px solid rgba(36,50,75,.55); }
+  .hrs .h b { color: var(--ink); font-weight: 600; }
+  .hrs .h.now { color: var(--ink); }
+  .cityhint { font-size: 12.5px; color: var(--dim); margin-top: 5px; min-height: 18px; }
+  .cityhint.ok { color: var(--excellent); }
+  .cityhint.bad { color: var(--fair); }
+  .prose { max-width: 760px; }
+  .prose h2 { font-size: 22px; margin: 36px 0 10px; letter-spacing: -.02em; }
+  .prose h3 { font-size: 17px; margin: 22px 0 6px; }
+  .prose p, .prose li { color: var(--muted); font-size: 15.5px; }
+  .prose li { margin-bottom: 5px; }
+  .faq q { color: var(--ink); font-weight: 600; display: block; margin: 16px 0 3px; font-size: 15.5px; quotes: none; }
+  .faq q::before, .faq q::after { content: ""; }
+  .faq p { margin: 0; }
+  details.fineprint { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  details.fineprint summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Rising Sign Calculator",
+      "url": "https://aliandesign.com/rising-sign/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free rising sign (Ascendant) calculator: enter birth date, time and city; also shows the rising sign for every hour of that date."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aliandesign.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Rising Sign Calculator", "item": "https://aliandesign.com/rising-sign/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is my rising sign?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your rising sign (Ascendant) is the zodiac sign that was coming up over the eastern horizon at the moment and place of your birth. Enter your birth date, birth time and birth city into this calculator to get it — the date alone is not enough." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I find my rising sign from my birth date alone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The Ascendant rotates through the whole zodiac in roughly 24 hours, changing sign about every two hours. The date gives the Sun sign, but the rising sign needs your birth time and birthplace." }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is the rising sign calculator?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The Ascendant is derived from the true sidereal time at your longitude and the true obliquity of the ecliptic using the Astronomy Engine ephemeris — the same formula as the birth chart calculator. Birth time is the limiting factor: a 10-minute error can shift the degree, and near a boundary can change the sign." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the rising sign calculator free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. It runs entirely in your browser, with no signup, and nothing you enter leaves your device." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">✦</span> AstroAligned</a>
+    <nav class="site-nav">
+      <a href="/birth-chart/">Birth chart</a>
+      <a href="./">Rising sign</a>
+      <a href="/zodiac-sign/">Zodiac by date</a>
+      <a href="/moon-sign/">Moon by date</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" style="padding:30px 0 6px">
+    <h1>Rising sign calculator</h1>
+    <p class="lede">Your rising sign (Ascendant) is the sign that was rising over the eastern horizon when you were born. Enter your birth date, exact time and birthplace to get yours — and see how the rising sign changed through that day.</p>
+    <div class="trust">
+      <span>Runs in your browser</span>
+      <span>No signup</span>
+      <span>Astronomy Engine ephemeris</span>
+    </div>
+  </section>
+
+  <section class="calc">
+    <form id="f" autocomplete="off">
+      <div class="calc-grid cols-2b">
+        <div class="field">
+          <label for="bd">Birth date</label>
+          <input type="date" id="bd" required min="1800-01-01" max="2100-12-31">
+        </div>
+        <div class="field">
+          <label for="bt">Birth time (local clock)</label>
+          <input type="time" id="bt" required>
+          <div class="hint">The rising sign needs the exact time — it changes sign about every 2 hours.</div>
+        </div>
+      </div>
+      <div class="calc-grid cols-2b" style="margin-top:14px">
+        <div class="field">
+          <label for="city">Birthplace (city)</label>
+          <input id="city" list="citylist" placeholder="Start typing, e.g. New York" autocomplete="off">
+          <datalist id="citylist"></datalist>
+          <div class="cityhint" id="cityhint">Type your birth city — latitude, longitude and time zone fill in automatically.</div>
+        </div>
+        <div class="field">
+          <label>Birthplace (manual)</label>
+          <details class="fineprint" style="border:0;padding:0;margin:0">
+            <summary>City not listed? Enter coordinates + UTC offset</summary>
+            <div class="calc-grid cols-3" style="margin-top:10px;grid-template-columns:1fr 1fr 1fr">
+              <div class="field">
+                <label for="lat">Latitude</label>
+                <input type="number" id="lat" step="0.0001" placeholder="40.7128">
+              </div>
+              <div class="field">
+                <label for="lon">Longitude</label>
+                <input type="number" id="lon" step="0.0001" placeholder="-74.0060">
+              </div>
+              <div class="field">
+                <label for="tzsel">UTC offset</label>
+                <select id="tzsel"></select>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="calc-actions">
+        <button class="primary" type="submit">Calculate my rising sign</button>
+        <span class="calc-note">Nothing leaves your browser.</span>
+      </div>
+    </form>
+  </section>
+
+  <section id="results">
+    <div id="resultCard"></div>
+    <div class="card" style="margin-top:16px">
+      <h3>Rising sign through the day</h3>
+      <div class="hrs" id="hrs"></div>
+      <div class="calc-note" id="hrsnote"></div>
+    </div>
+  </section>
+
+  <section class="prose">
+
+    <h2>What is a rising sign?</h2>
+    <p>Your rising sign — also called the <strong>Ascendant</strong> — is the zodiac sign that was crossing the eastern horizon at the exact moment and place of your birth. Because the Earth rotates once a day, the Ascendant sweeps through all twelve signs in 24 hours: it changes sign roughly every two hours. That is why the same date can produce twelve different rising signs depending on the hour.</p>
+    <p>In a birth chart the Ascendant sets the structure: it is the start of the first house (with whole sign houses, the rising sign is the whole first house), and astrologers read it as the mask you wear — how you approach new situations and how others first see you.</p>
+
+    <h2>Rising sign vs Sun sign vs Moon sign</h2>
+    <ul>
+      <li><strong>Sun sign</strong> — fixed by the date: the sign the Sun occupied on your birthday. <a href="/zodiac-sign/">Look it up by date</a>.</li>
+      <li><strong>Moon sign</strong> — the sign the Moon occupied; it changes every ~2.3 days, so it depends on the year. <a href="/moon-sign/">Moon sign by date</a>.</li>
+      <li><strong>Rising sign</strong> — the sign on the eastern horizon at your birth time and place. Needs both time and location.</li>
+    </ul>
+
+    <h2>How the rising sign calculator works</h2>
+    <p>The Ascendant is computed from the local sidereal time at your birthplace's longitude and the true obliquity of the ecliptic — the same formula the <a href="/birth-chart/">birth chart calculator</a> uses. All calculations run in your browser with the open-source <a href="https://github.com/cosinekitty/astronomy" rel="noopener">Astronomy Engine</a> ephemeris. <a href="/methodology/">Full methodology →</a></p>
+    <p><strong>Birth time is the limiting factor.</strong> A few minutes can move the Ascendant by a degree, and if you were born near a sign boundary the sign itself can change. If you do not know your birth time, the "rising sign through the day" table below shows which sign was rising at each hour — you can see the range.</p>
+
+    <h2>Rising sign meanings</h2>
+    <p>Each sign rising gives a different first impression and style of meeting the world:</p>
+    <ul>
+      <li><a href="/zodiac-sign/aries/">Aries rising</a> — direct, fast, competitive; you move first and explain later.</li>
+      <li><a href="/zodiac-sign/taurus/">Taurus rising</a> — calm, steady, sensory; you make people feel at ease.</li>
+      <li><a href="/zodiac-sign/gemini/">Gemini rising</a> — curious, talkative, quick; you connect by asking questions.</li>
+      <li><a href="/zodiac-sign/cancer/">Cancer rising</a> — gentle, protective, warm; you read the room before you speak.</li>
+      <li><a href="/zodiac-sign/leo/">Leo rising</a> — warm, visible, expressive; you walk in and people notice.</li>
+      <li><a href="/zodiac-sign/virgo/">Virgo rising</a> — precise, observant, helpful; you notice the details other people miss.</li>
+      <li><a href="/zodiac-sign/libra/">Libra rising</a> — polite, aesthetic, relational; you defuse tension and keep things fair.</li>
+      <li><a href="/zodiac-sign/scorpio/">Scorpio rising</a> — intense, private, magnetic; you keep your cards close.</li>
+      <li><a href="/zodiac-sign/sagittarius/">Sagittarius rising</a> — open, restless, blunt; you bring the bigger picture.</li>
+      <li><a href="/zodiac-sign/capricorn/">Capricorn rising</a> — serious, composed, ambitious; you seem older than your years.</li>
+      <li><a href="/zodiac-sign/aquarius/">Aquarius rising</a> — independent, original, cool; you come from slightly to the side.</li>
+      <li><a href="/zodiac-sign/pisces/">Pisces rising</a> — soft, dreamy, adaptable; you feel the mood of the room.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <q>Can I find my rising sign from my birth date alone?</q>
+      <p>No. The date fixes your Sun sign, but the Ascendant changes sign about every two hours — you need your birth time and birthplace.</p>
+      <q>What if I only know my birth date and place, not the time?</q>
+      <p>Then only the "rising sign through the day" table is useful: the Ascendant passed through all twelve signs that day. Some astrologers use a noon chart as a placeholder, but the rising sign would be speculative.</p>
+      <q>Why is my rising sign different from my Sun sign?</q>
+      <p>They are two different things. The Sun sign comes from the Sun's position on your birth date; the Ascendant comes from the Earth's rotation at your birth time and place. They coincide only sometimes.</p>
+      <q>Do you store my birth data?</q>
+      <p>No. The calculation runs in JavaScript in your browser — nothing is sent or saved.</p>
+    </div>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/birth-chart/">Birth chart calculator</a> — Sun, Moon, Rising, all ten planets and houses.</li>
+      <li><a href="/moon-sign/">Moon sign by date</a> — the Moon sign for any date, by year.</li>
+      <li><a href="/zodiac-sign/">Zodiac sign by date</a> — the Sun sign for every day of the year.</li>
+      <li><a href="/bazi-tools/">BaZi chart calculator</a> — Chinese Four Pillars from the same birth data.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer style="border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px">
+  <div class="wrap" style="color:var(--dim);font-size:13px">
+    AstroAligned — free astrology tools. Ephemeris: Astronomy Engine (MIT). For entertainment and reflection.
+  </div>
+</footer>
+
+<script src="/birth-chart/assets/astronomy.browser.js"></script>
+<script src="/birth-chart/assets/cities.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = window.Astronomy;
+  var SIGNS = [
+    ['Aries', '♈'], ['Taurus', '♉'], ['Gemini', '♊'], ['Cancer', '♋'],
+    ['Leo', '♌'], ['Virgo', '♍'], ['Libra', '♎'], ['Scorpio', '♏'],
+    ['Sagittarius', '♐'], ['Capricorn', '♑'], ['Aquarius', '♒'], ['Pisces', '♓']
+  ];
+  function $(id) { return document.getElementById(id); }
+  function rad(d) { return d * Math.PI / 180; }
+  function deg(r) { return r * 180 / Math.PI; }
+  function norm360(x) { x = x % 360; return x < 0 ? x + 360 : x; }
+  function signIndex(lon) { return Math.floor(norm360(lon) / 30); }
+  function fmtDeg(lon) {
+    var within = norm360(lon) % 30;
+    var d = Math.floor(within);
+    var m = Math.round((within - d) * 60);
+    if (m === 60) { d += 1; m = 0; }
+    return d + '° ' + ('0' + m).slice(-2) + '′';
+  }
+
+  /* ------------------------------ city picker ------------------------------ */
+  var cityIndex = {};
+  (window.CITIES || []).forEach(function (c) {
+    var k = (c[0] + ', ' + c[1]).toLowerCase();
+    cityIndex[k] = c;
+    if (!cityIndex[c[0].toLowerCase()]) cityIndex[c[0].toLowerCase()] = c;
+  });
+  var tzSel = $('tzsel');
+  for (var o = -12; o <= 14; o++) {
+    var opt = document.createElement('option');
+    opt.value = String(o);
+    opt.textContent = (o >= 0 ? 'UTC+' : 'UTC') + o;
+    tzSel.appendChild(opt);
+  }
+  tzSel.value = '0';
+  var dl = $('citylist');
+  (window.CITIES || []).forEach(function (c) {
+    var opt = document.createElement('option');
+    opt.value = c[0] + ', ' + c[1];
+    dl.appendChild(opt);
+  });
+
+  var activeTz = null;
+  $('city').addEventListener('input', function () {
+    var v = this.value.trim().toLowerCase();
+    var c = cityIndex[v];
+    if (!c) {
+      var base = v.split(',')[0].trim();
+      if (base.length >= 3) c = cityIndex[base];
+    }
+    if (c) {
+      $('lat').value = c[2];
+      $('lon').value = c[3];
+      activeTz = c[4];
+      $('cityhint').textContent = '✓ ' + c[0] + ', ' + c[1] + ' — ' + c[2] + '°, ' + c[3] + '° (' + c[4] + ')';
+      $('cityhint').className = 'cityhint ok';
+    } else {
+      activeTz = null;
+      $('cityhint').textContent = v.length > 2
+        ? 'City not found — open "City not listed?" below and enter latitude, longitude and UTC offset.'
+        : 'Type your birth city — latitude, longitude and time zone fill in automatically.';
+      $('cityhint').className = v.length > 2 ? 'cityhint bad' : 'cityhint';
+    }
+  });
+
+  function tzOffsetMinutes(tz, utcDate) {
+    try {
+      var f = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' });
+      var part = f.formatToParts(utcDate).filter(function (p) { return p.type === 'timeZoneName'; })[0].value;
+      var m = part.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/);
+      if (!m) return 0;
+      var sign = m[1] === '-' ? -1 : 1;
+      return sign * (parseInt(m[2], 10) * 60 + (m[3] ? parseInt(m[3], 10) : 0));
+    } catch (e) { return null; }
+  }
+
+  /* ------------------------------ astronomy ------------------------------ */
+  function ascAt(utcMs, lat, lon) {
+    var date = new Date(utcMs);
+    var st = A.SiderealTime(date);
+    var ramc = norm360(st * 15 + lon);
+    var eps = A.e_tilt(date).tobl;
+    var ascRad = Math.atan2(
+      Math.cos(rad(ramc)),
+      -(Math.sin(rad(ramc)) * Math.cos(rad(eps)) + Math.tan(rad(lat)) * Math.sin(rad(eps)))
+    );
+    var asc = norm360(deg(ascRad));
+    var mc = norm360(deg(Math.atan2(Math.sin(rad(ramc)), Math.cos(rad(ramc)) * Math.cos(rad(eps)))));
+    return { asc: asc, mc: mc };
+  }
+
+  function render(dstr, tstr, lat, lon, offsetMin) {
+    var dp = dstr.split('-').map(Number);
+    var tp = tstr.split(':').map(Number);
+    var baseUtc = Date.UTC(dp[0], dp[1] - 1, dp[2], 0, 0) - offsetMin * 60000;
+    var utcMs = Date.UTC(dp[0], dp[1] - 1, dp[2], tp[0], tp[1], 0) - offsetMin * 60000;
+    var r = ascAt(utcMs, lat, lon);
+    var si = signIndex(r.asc);
+    var s = SIGNS[si];
+
+    $('resultCard').innerHTML =
+      '<div class="asc-card">' +
+        '<span class="glyph">' + s[1] + '</span>' +
+        '<div class="role">Your rising sign (Ascendant)</div>' +
+        '<div class="sign">' + s[0] + '</div>' +
+        '<div class="deg">' + fmtDeg(r.asc) + ' · Midheaven ' + fmtDeg(r.mc) + '</div>' +
+        '<div class="sm">Born ' + tstr + ' on ' + dstr + ' · <a href="/zodiac-sign/' + s[0].toLowerCase() + '/">' + s[0] + ' sign</a></div>' +
+      '</div>';
+
+    // rising sign for each hour of the birth date (local clock hours)
+    var html = '';
+    for (var h = 0; h < 24; h++) {
+      var v = ascAt(baseUtc + h * 3600000, lat, lon);
+      var sg = SIGNS[signIndex(v.asc)];
+      var cls = (h === tp[0]) ? 'h now' : 'h';
+      html += '<div class="' + cls + '"><span>' + ('0' + h).slice(-2) + ':00</span><b>' + sg[1] + ' ' + sg[0] + '</b></div>';
+    }
+    $('hrs').innerHTML = html;
+    $('hrsnote').textContent = 'Rising sign at each hour of ' + dstr + ' (local clock time), for your birthplace. Bold row = your birth hour.';
+    $('results').className = 'on';
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var dstr = $('bd').value, tstr = $('bt').value || '12:00';
+    var lat = parseFloat($('lat').value), lon = parseFloat($('lon').value);
+    if (!dstr || isNaN(lat) || isNaN(lon)) {
+      $('cityhint').textContent = 'Please pick a birth city (or enter latitude, longitude and UTC offset).';
+      $('cityhint').className = 'cityhint bad';
+      return;
+    }
+    var offsetMin;
+    if (activeTz) {
+      var probe = new Date(Date.UTC(Number(dstr.slice(0, 4)), Number(dstr.slice(5, 7)) - 1, Number(dstr.slice(8, 10)), 12, 0));
+      offsetMin = tzOffsetMinutes(activeTz, probe);
+      if (offsetMin === null) offsetMin = parseInt(tzSel.value, 10) * 60;
+    } else {
+      offsetMin = parseInt(tzSel.value, 10) * 60;
+    }
+    try {
+      render(dstr, tstr, lat, lon, offsetMin);
+    } catch (err) {
+      $('cityhint').textContent = 'Could not calculate: ' + err.message;
+      $('cityhint').className = 'cityhint bad';
+    }
+  });
+})();
+</script>
+</body>
+</html>
