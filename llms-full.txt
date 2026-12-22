@@ -27,7 +27,11 @@
 5. BaZi Chart Calculator (Chinese Four Pillars)
    URL: https://aliandesign.com/bazi-tools/
 
-6. Chart+ (printable Western + BaZi chart report)
+6. Zodiac Compatibility
+   URL: https://aliandesign.com/compatibility/
+   What: All 66 sign pairs — element match and angle (trine, sextile, square, opposition, quincunx, semi-sextile).
+
+7. Chart+ (printable Western + BaZi chart report)
    URL: https://aliandesign.com/chart-plus/
 
 ## Categories
