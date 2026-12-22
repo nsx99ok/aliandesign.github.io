@@ -31,7 +31,15 @@
    URL: https://aliandesign.com/compatibility/
    What: All 66 sign pairs — element match and angle (trine, sextile, square, opposition, quincunx, semi-sextile).
 
-7. Chart+ (printable Western + BaZi chart report)
+7. Birth chart by sign
+   URL: https://aliandesign.com/birth-chart-for/
+   What: 12 pages — Sun, Moon and Rising sign explained for each zodiac sign.
+
+8. Guides
+   URL: https://aliandesign.com/guides/
+   What: 10 explainer articles — what is a birth chart, sun/moon/rising, houses, cusps, elements, retrograde, BaZi.
+
+9. Chart+ (printable Western + BaZi chart report)
    URL: https://aliandesign.com/chart-plus/
 
 ## Categories
