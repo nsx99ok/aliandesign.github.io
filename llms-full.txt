@@ -16,7 +16,11 @@
    URL: https://aliandesign.com/zodiac-sign/
    What: What zodiac sign is each day of the year — 366 day pages plus 12 month pages, with cusp dates flagged from the Swiss Ephemeris (1970–2035).
 
-3. Planet in Sign
+3. Moon Sign by Date
+   URL: https://aliandesign.com/moon-sign/
+   What: The Moon changes sign every ~2.3 days, so the Moon sign on a calendar date depends on the year. 366 day pages, each with a 1990–2030 table computed from the Swiss Ephemeris (UTC), plus 12 month hubs.
+
+4. Planet in Sign
    URL: https://aliandesign.com/planet-in-sign/
    What: All 120 planet-in-sign combinations (Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto × 12 signs).
 

@@ -4,6 +4,7 @@
 ## Tools (free, no signup, run in the browser)
 - Birth Chart Calculator — Sun, Moon, Rising signs, all ten planets, whole-sign houses: https://aliandesign.com/birth-chart/
 - Zodiac Sign by Birth Date — what sign is every day of the year: https://aliandesign.com/zodiac-sign/
+- Moon Sign by Date — the Moon sign for any date, by year (1990–2030): https://aliandesign.com/moon-sign/
 - Planet in Sign — every planet in every sign (120 pages): https://aliandesign.com/planet-in-sign/
 - Zodiac Compatibility — all 66 sign pairs: https://aliandesign.com/compatibility/
 - Birth chart by sign — Sun/Moon/Rising for each sign: https://aliandesign.com/birth-chart-for/
