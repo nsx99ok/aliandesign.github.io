@@ -4,6 +4,8 @@
 ## Tools (free, no signup, run in the browser)
 - Birth Chart Calculator — Sun, Moon, Rising signs, all ten planets, whole-sign houses: https://aliandesign.com/birth-chart/
 - Zodiac Sign by Birth Date — what sign is every day of the year: https://aliandesign.com/zodiac-sign/
+- Planet in Sign — every planet in every sign (120 pages): https://aliandesign.com/planet-in-sign/
+- Methodology — how the charts are calculated: https://aliandesign.com/methodology/
 - BaZi Chart Calculator — Chinese Four Pillars: https://aliandesign.com/bazi-tools/
 - Chart+ — printable Western + BaZi chart report: https://aliandesign.com/chart-plus/
 

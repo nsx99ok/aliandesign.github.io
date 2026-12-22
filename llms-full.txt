@@ -16,10 +16,18 @@
    URL: https://aliandesign.com/zodiac-sign/
    What: What zodiac sign is each day of the year — 366 day pages plus 12 month pages, with cusp dates flagged from the Swiss Ephemeris (1970–2035).
 
-3. BaZi Chart Calculator (Chinese Four Pillars)
+3. Planet in Sign
+   URL: https://aliandesign.com/planet-in-sign/
+   What: All 120 planet-in-sign combinations (Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto × 12 signs).
+
+4. Zodiac sign pages (12)
+   URL: https://aliandesign.com/zodiac-sign/aries/ …
+   What: Dates, element, modality, ruler, personality, strengths, compatibility for each sign.
+
+5. BaZi Chart Calculator (Chinese Four Pillars)
    URL: https://aliandesign.com/bazi-tools/
 
-4. Chart+ (printable Western + BaZi chart report)
+6. Chart+ (printable Western + BaZi chart report)
    URL: https://aliandesign.com/chart-plus/
 
 ## Categories
