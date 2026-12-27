@@ -37,6 +37,8 @@
 .win.no { background: rgba(251,191,36,.09); border-color: rgba(251,191,36,.35); }
 .win h3 { margin: 0 0 6px; font-size: 19px; }
 .win p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.win .wincta { margin: 10px 0 0; font-size: 14.5px; }
+.win .wincta a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .win[hidden], .actions[hidden] { display: none !important; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
 button.btn { background: var(--accent); color: #10172a; border: 0; border-radius: 10px; padding: 11px 17px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
@@ -128,6 +130,7 @@ details.how li { margin: 5px 0; }
     <div class="win" id="win" hidden>
       <h3 id="winh"></h3>
       <p id="winp"></p>
+      <p class="wincta"><a href="/birth-chart/">Now get your own Big Three — free →</a></p>
     </div>
 
     <div class="actions" id="actions" hidden>
