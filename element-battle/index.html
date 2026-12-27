@@ -123,6 +123,18 @@
     </div>
   </section>
 
+  
+  <section class="daily" style="margin-top:20px">
+    <div class="card" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-color:rgba(240,180,41,.35)">
+      <div style="min-width:250px;flex:1">
+        <div class="side-head" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700">Today's opponent &middot; <span id="dnum"></span></div>
+        <p id="oppline" style="margin:8px 0 0;font-size:19px;font-weight:600"></p>
+        <p style="margin:5px 0 0;font-size:13.5px;color:var(--muted)">One birth date needed — yours. Beat them and the streak below goes up. New opponent tomorrow.</p>
+      </div>
+      <button type="button" id="fighttoday" class="primary" style="white-space:nowrap">Fight today's opponent</button>
+    </div>
+  </section>
+
   <section class="calc">
     <form id="f" autocomplete="off">
       <div class="calc-grid cols-2b">
@@ -172,7 +184,9 @@
       <div class="battle-actions">
         <button type="button" id="copylink">Copy the result link</button>
         <button type="button" class="ghost" id="copytext">Copy as text</button>
+        <button type="button" class="ghost" id="dlcard">Download the battle card</button>
       </div>
+      <div class="streakline" id="streakline" style="margin-top:12px;font-size:13.5px;color:var(--muted)"></div>
     </div>
     <div class="note">
       <strong>Same link, same result.</strong> The birth dates live in the URL (<code>?a=YYYY-MM-DD&amp;b=YYYY-MM-DD</code>) and everything is computed in your browser — send it and they see exactly what you see.
@@ -217,6 +231,16 @@
       <li><a href="/bazi-tools/">BaZi chart calculator</a> — the full Four Pillars chart for one birthday.</li>
       <li><a href="/compatibility/">Zodiac compatibility</a> — the Western version of this argument.</li>
       <li><a href="/chart-plus/">Chart+</a> — both systems in one report.</li>
+    </ul>
+  </section>
+
+
+  <section class="prose" style="margin-top:34px">
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/guess-the-sign/">Guess the Sign</a> — a daily puzzle: one roast, twelve suspects.</li>
+      <li><a href="/birth-chart/">Birth chart calculator</a> — your Sun, Moon and Rising, plus the Astro ID card.</li>
+      <li><a href="/bazi-tools/">BaZi chart calculator</a> — the full Four Pillars chart.</li>
     </ul>
   </section>
 
@@ -403,6 +427,7 @@
     $('results').className = 'on';
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
     window.__BATTLE = { state: state, result: res };
+    if (typeof updateDaily === 'function') updateDaily(state, res);
   }
 
   function readURL() {
@@ -481,7 +506,124 @@
     copy(t, this, 'Copied \u2713');
   });
 
+  /* ---------------- daily opponent + streak + card ---------------- */
+  var D_EPOCH = Date.UTC(2026, 11, 28);
+  var STEMS = ['\u7532','\u4e59','\u4e19','\u4e01','\u620a','\u5df1','\u5e9a','\u8f9b','\u58ec','\u7678'];
+  var OPP = {'\u4e19':'1990-01-01','\u4e01':'1990-01-02','\u620a':'1990-01-03','\u5df1':'1990-01-04','\u5e9a':'1990-01-05','\u8f9b':'1990-01-06','\u58ec':'1990-01-07','\u7678':'1990-01-08','\u7532':'1990-01-09','\u4e59':'1990-01-10'};
+
+  function utcDay() { return Math.floor((Date.now() - D_EPOCH) / 86400000); }
+  function todayOpponent() {
+    var d = utcDay();
+    var g = STEMS[((d % 10) + 10) % 10];
+    return { day: d, gan: g, date: OPP[g] };
+  }
+  function paintDaily() {
+    if (!window.BaZi) return;
+    var o = todayOpponent(), m = dayMaster(parseDate(o.date));
+    $('dnum').textContent = 'Day ' + (o.day + 1);
+    $('oppline').textContent = m.gan + ' ' + m.pinyin + ' \u2014 ' + m.element + ' \u2014 \u201c' + m.epithet + '\u201d';
+  }
+  function loadStreak() { try { return JSON.parse(localStorage.getItem('eb_streak') || '{}') || {}; } catch (e) { return {}; } }
+  function saveStreak(o) { try { localStorage.setItem('eb_streak', JSON.stringify(o)); } catch (e) {} }
+
+  function updateDaily(state, res) {
+    var o = todayOpponent();
+    var isDaily = state.bStr === o.date;
+    var st = loadStreak();
+    if (isDaily) {
+      if (res.aWins) {
+        if (st.last !== o.day) { st.count = (st.last === o.day - 1) ? (st.count || 0) + 1 : 1; st.last = o.day; saveStreak(st); }
+      } else if (st.last !== o.day) {
+        st.count = 0; st.last = o.day; st.lost = true; saveStreak(st);
+      }
+    }
+    var n = st.count || 0;
+    $('streakline').innerHTML = isDaily
+      ? (res.aWins
+          ? 'You beat today\u2019s opponent. Streak: <b style="color:var(--accent)">' + n + '</b> day' + (n === 1 ? '' : 's') + ' in a row. New opponent tomorrow.'
+          : 'Today\u2019s opponent got you \u2014 the streak is back to zero. New opponent tomorrow.')
+      : '';
+  }
+
+  function wrapText(x, text, cx, y, maxW, lh) {
+    var words = String(text).split(' '), line = '', lines = [];
+    for (var i = 0; i < words.length; i++) {
+      var t = line ? line + ' ' + words[i] : words[i];
+      if (x.measureText(t).width > maxW && line) { lines.push(line); line = words[i]; } else line = t;
+    }
+    if (line) lines.push(line);
+    for (var k = 0; k < lines.length; k++) x.fillText(lines[k], cx, y + k * lh);
+    return y + lines.length * lh;
+  }
+
+  function drawCard() {
+    if (!window.__BATTLE) return;
+    var s = window.__BATTLE.state, r = window.__BATTLE.result;
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+    var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, 1920);
+    g.addColorStop(0, '#16233c'); g.addColorStop(1, '#0b1220');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+    x.strokeStyle = '#24324b'; x.lineWidth = 3; x.strokeRect(44, 44, 992, 1832);
+    x.textAlign = 'center';
+    x.fillStyle = '#f0b429'; x.font = '700 38px Georgia, serif';
+    x.fillText('FIVE ELEMENT BATTLE', 540, 170);
+    x.fillStyle = '#90a4c0'; x.font = '26px Arial';
+    x.fillText(new Date().toISOString().slice(0, 10), 540, 214);
+
+    function side(cx, name, m, fallback) {
+      x.fillStyle = '#90a4c0'; x.font = '700 28px Arial';
+      x.fillText(String(name || fallback).toUpperCase().slice(0, 16), cx, 540);
+      x.fillStyle = '#f0b429'; x.font = '700 140px Georgia, serif';
+      x.fillText(m.gan, cx, 700);
+      x.fillStyle = '#e9eff8'; x.font = '600 38px Arial';
+      x.fillText(m.pinyin + ' \u00b7 ' + m.element, cx, 770);
+      x.fillStyle = '#90a4c0'; x.font = 'italic 27px Georgia, serif';
+      wrapText(x, '\u201c' + m.epithet + '\u201d', cx, 830, 400, 38);
+    }
+    side(300, s.aName, s.a, 'You');
+    side(780, s.bName, s.b, 'Them');
+    x.fillStyle = '#f0b429'; x.font = '700 54px Georgia, serif';
+    x.fillText('VS', 540, 660);
+
+    x.fillStyle = '#e9eff8'; x.font = '700 44px Georgia, serif';
+    x.fillText(r.label, 540, 1120);
+    x.fillStyle = '#c7d3e6'; x.font = '30px Arial';
+    var y = wrapText(x, r.line, 540, 1200, 860, 46);
+    x.fillStyle = '#90a4c0'; x.font = '27px Arial';
+    wrapText(x, r.west.replace(/^Western side:\s*/, 'Western side: '), 540, y + 40, 860, 40);
+
+    x.fillStyle = '#f0b429'; x.font = '700 30px Arial';
+    x.fillText('aliandesign.com/element-battle', 540, 1790);
+
+    var name = 'element-battle-' + s.str + '-vs-' + s.a2 + '.png';
+    if (c.toBlob) {
+      c.toBlob(function (blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = name; a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      }, 'image/png');
+    } else {
+      var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = name; a.click();
+    }
+  }
+
+  $('fighttoday').addEventListener('click', function () {
+    var a = $('bd').value;
+    if (!a) {
+      $('err').textContent = 'Enter your birth date first \u2014 it is the only thing today\u2019s fight needs.';
+      $('bd').focus();
+      return;
+    }
+    var o = todayOpponent();
+    $('bd2').value = o.date;
+    $('bn').value = "Today's opponent";
+    run(a, o.date, $('an').value, "Today's opponent", true);
+  });
+  $('dlcard').addEventListener('click', drawCard);
+
   function init() {
+    paintDaily();
     var q = readURL();
     if (q.a && q.b) {
       $('bd').value = q.a;

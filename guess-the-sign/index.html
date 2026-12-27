@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the Sign — a daily astrology puzzle | AstroAligned</title>
+<meta name="description" content="One roast, twelve suspects. A new zodiac puzzle every day — five guesses, and each miss gives you a clue: element, modality, season, ruling planet. Free, no signup.">
+<link rel="canonical" href="https://aliandesign.com/guess-the-sign/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guess the Sign — a daily astrology puzzle">
+<meta property="og:description" content="One roast, twelve suspects. Five guesses. A new one every day.">
+<meta property="og:url" content="https://aliandesign.com/guess-the-sign/">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.hero { padding: 30px 0 6px; }
+@media (max-width: 520px) { .hero { padding: 10px 0 4px; } .hero h1 { font-size: 24px; } }
+.puzzle { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 18px; margin: 18px 0 0; }
+.pmeta { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.quote { font: 600 25px/1.42 Georgia, serif; margin: 16px 0 6px; }
+@media (max-width: 520px) { .quote { font-size: 21px; } }
+.qsub { font-size: 13.5px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 0; }
+@media (max-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.sign { background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; color: var(--ink); padding: 13px 6px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: .12s; }
+.sign:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+.sign .g { display: block; font-size: 19px; margin-bottom: 3px; color: var(--accent); }
+.sign:disabled { opacity: .32; cursor: default; }
+.sign.hit { background: rgba(52,211,153,.16); border-color: var(--excellent); opacity: 1; }
+.sign.near { border-color: var(--fair); }
+.status { margin: 16px 0 0; min-height: 24px; font-size: 14.5px; color: var(--muted); }
+.clues { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.clue { background: rgba(240,180,41,.1); border: 1px solid rgba(240,180,41,.35); border-radius: 999px; padding: 6px 13px; font-size: 13.5px; color: var(--ink); }
+.clue b { color: var(--accent); font-weight: 700; }
+.emoji { letter-spacing: 3px; font-size: 21px; margin-top: 12px; }
+.win { margin: 16px 0 0; padding: 15px 16px; border-radius: 11px; background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.4); }
+.win.no { background: rgba(251,191,36,.09); border-color: rgba(251,191,36,.35); }
+.win h3 { margin: 0 0 6px; font-size: 19px; }
+.win p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.win[hidden], .actions[hidden] { display: none !important; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+button.btn { background: var(--accent); color: #10172a; border: 0; border-radius: 10px; padding: 11px 17px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+button.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 600; }
+.streakline { font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.streakline b { color: var(--accent); }
+details.how { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+details.how summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+details.how ol { padding-left: 20px; font-size: 14.5px; color: var(--muted); margin: 12px 0 0; }
+details.how li { margin: 5px 0; }
+.prose h2 { margin-top: 34px; }
+.faq q { display: block; font-weight: 700; margin-top: 15px; quotes: none; }
+.faq p { margin: 5px 0 0; color: var(--muted); font-size: 15px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Guess the Sign",
+      "url": "https://aliandesign.com/guess-the-sign/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "A daily zodiac puzzle: one roast line, twelve suspected signs, five guesses. Each miss reveals an attribute of the answer."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aliandesign.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Guess the Sign", "item": "https://aliandesign.com/guess-the-sign/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is Guess the Sign?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A daily puzzle. You get one line written about one of the twelve zodiac signs. Guess which one. You have five attempts, and every wrong guess reveals one attribute of the answer: its element, modality, season or ruling planet." } },
+        { "@type": "Question", "name": "Is there a new puzzle every day?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. One puzzle per day, the same for everyone. It resets at midnight UTC (midnight London)." } },
+        { "@type": "Question", "name": "Do I need my birth chart?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Nothing to enter — the puzzle is right there. If you want your own Sun, Moon and Rising, the birth chart calculator does it for free." } },
+        { "@type": "Question", "name": "Does it cost anything?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. No signup, no account, no ads. Progress is stored in your own browser." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">✦</span> AstroAligned</a>
+    <nav class="site-nav">
+      <a href="/birth-chart/">Birth chart</a>
+      <a href="/bazi-tools/">BaZi chart</a>
+      <a href="/element-battle/">Element battle</a>
+      <a href="/chart-plus/">Chart+</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Guess the Sign</h1>
+    <p class="lede">One roast. Twelve suspects. Five guesses — and every miss hands you one more clue. A new puzzle every day.</p>
+    <div class="trust">
+      <span>No signup</span>
+      <span>One puzzle a day</span>
+      <span>Runs in your browser</span>
+    </div>
+  </section>
+
+  <section class="puzzle" id="pz">
+    <div class="pmeta"><span id="pno">PUZZLE</span><span id="pleft">5 guesses left</span></div>
+    <p class="quote" id="quote"></p>
+    <p class="qsub" id="qsub"></p>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="status" id="status"></div>
+    <div class="clues" id="clues"></div>
+    <div class="emoji" id="emoji"></div>
+
+    <div class="win" id="win" hidden>
+      <h3 id="winh"></h3>
+      <p id="winp"></p>
+    </div>
+
+    <div class="actions" id="actions" hidden>
+      <button class="btn" type="button" id="share">Copy your result</button>
+      <button class="btn ghost" type="button" id="again" hidden>Play again (doesn't count)</button>
+    </div>
+
+    <div class="streakline" id="streakline"></div>
+  </section>
+
+  <details class="how">
+    <summary>How to play</summary>
+    <ol>
+      <li>One line was written about <b>one</b> of the twelve zodiac signs. Tap the one you think it is.</li>
+      <li>You have <b>five guesses</b>. A wrong guess is gone for good.</li>
+      <li>Every miss reveals one attribute of the answer — in this order: <b>element</b> → <b>modality</b> → <b>season</b> → <b>ruling planet</b>.</li>
+      <li>Get it right and you get a shareable result grid. Come back tomorrow — the puzzle is different for everyone.</li>
+    </ol>
+  </details>
+
+  <section class="prose">
+
+    <h2>Why a daily puzzle?</h2>
+    <p>Astrology is mostly read in one direction: you put in a birthday, you get a wall of text. Guess the Sign flips it. We give you the roast and hold back the name — you have to use what you actually know about the signs.</p>
+    <p>It also fixes something the twelve-sign vocabulary has always lacked: a reason to come back tomorrow. One puzzle a day, the same puzzle everyone else got, five guesses. Play it before you tell anyone you did.</p>
+
+    <h2>What the clues mean</h2>
+    <div class="cycle">
+      <div><b>Element:</b> Fire · Earth · Air · Water — three signs each.</div>
+      <div><b>Modality:</b> Cardinal (starts things) · Fixed (holds things) · Mutable (ends things) — four signs each.</div>
+      <div><b>Season:</b> Spring · Summer · Autumn · Winter — three signs each.</div>
+      <div><b>Ruling planet:</b> Mars, Venus, Mercury, Moon, Sun, Pluto, Jupiter, Saturn, Uranus or Neptune — the one that actually resembles your answer.</div>
+    </div>
+    <p>With the element plus the modality you are already down to one sign. Most people need that third clue, and that is the point — the fun is arguing with yourself for a few seconds, not getting it in one.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <q>Is it the same puzzle for everyone?</q>
+      <p>Yes. One per day, numbered so you know which one you did.</p>
+      <q>Do I lose anything by guessing?</q>
+      <p>Only the guess. There is no score, no streak penalty and no login — the counter in your browser is the only thing that remembers you.</p>
+      <q>How hard is it?</q>
+      <p>Most answers take two or three guesses. Some lines read like three signs; they are the fun ones.</p>
+      <q>Where do the lines come from?</q>
+      <p>From the same set we print on the <a href="/birth-chart/">birth chart</a> Astro ID card — 36 lines, one set for Sun, Moon and Rising.</p>
+    </div>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/birth-chart/">Birth chart calculator</a> — your Sun, Moon and Rising, plus the full Astro ID card.</li>
+      <li><a href="/element-battle/">Five element battle</a> — two birthdays, one Chinese fight.</li>
+      <li><a href="/bazi-tools/">BaZi chart calculator</a> — the full Four Pillars chart.</li>
+      <li><a href="/chart-plus/">Chart+</a> — both systems in one report.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer style="border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px">
+  <div class="wrap" style="color:var(--dim);font-size:13px">
+    AstroAligned — free astrology tools. For entertainment and reflection.
+  </div>
+</footer>
+
+<script>
+var BANK=[[0, "sun", "You have never finished an argument you started — you got bored and called it a win."], [1, "sun", "You call it “stability”. Your friends call it “you haven’t moved that plant since 2019”."], [2, "sun", "You hold three opinions at once and you’re delivering all of them right now."], [3, "sun", "You remember the exact date of a compliment someone gave you in 2014."], [4, "sun", "You’d rather be disliked for the right reasons than forgotten for nothing."], [5, "sun", "You saw the typo before you saw the headline."], [6, "sun", "You’ve been “about to say something” since Tuesday."], [7, "sun", "You forgive once, on paper, with a copy filed somewhere safe."], [8, "sun", "Your plan is a direction. Your direction changes at every exit."], [9, "sun", "You made a five-year plan at nineteen and you resent anyone who didn’t."], [10, "sun", "You love humanity. It’s the individual humans that are the problem."], [11, "sun", "You cried at a commercial. It wasn’t even a sad one."], [0, "moon", "Your feelings have a two-minute fuse and a very long tail."], [1, "moon", "You are perfectly calm right up until someone moves your chair."], [2, "moon", "You think your feelings out loud until one of them sounds true."], [3, "moon", "You cry in private and then call it “processing”."], [4, "moon", "You need to be one person’s favourite. Not everyone’s — one person’s is enough."], [5, "moon", "You don’t have a feeling about it until you’ve fixed it first."], [6, "moon", "You can’t be angry alone — you need someone to be angry at."], [7, "moon", "You’ve already had this conversation in your head, and you didn’t like the ending."], [8, "moon", "You process by leaving."], [9, "moon", "You have feelings — you just put them on a calendar and then missed the appointment."], [10, "moon", "You understand your feelings. That is not the same as letting anyone watch you have them."], [11, "moon", "You absorb the mood of everyone in the room and then wonder whose it is."], [0, "rising", "People think you’re about to start something. They’re right."], [1, "rising", "You arrive slowly and everyone still waits."], [2, "rising", "You look like you know everyone. You almost do."], [3, "rising", "Strangers think you’re soft. Then you hand them the bill."], [4, "rising", "You walk into a room as if the lights were installed for you."], [5, "rising", "You look like the most put-together person in the room, and it costs you sleep."], [6, "rising", "You’re the nice one. People are genuinely surprised when you’re not."], [7, "rising", "You make strangers want to confess things."], [8, "rising", "You look like you’re on the way somewhere better, and people follow."], [9, "rising", "You look like you’re evaluating them. You are."], [10, "rising", "You look like you’d rather be somewhere else — politely."], [11, "rising", "You look like you’d listen. You will, and you’ll remember."]];
+(function () {
+  'use strict';
+
+  var SIGNS = [
+    { n: 'Aries',       g: '\u2648', el: 'Fire',  mod: 'Cardinal', ruler: 'Mars',    season: 'Spring' },
+    { n: 'Taurus',      g: '\u2649', el: 'Earth', mod: 'Fixed',    ruler: 'Venus',   season: 'Spring' },
+    { n: 'Gemini',      g: '\u264A', el: 'Air',   mod: 'Mutable',  ruler: 'Mercury', season: 'Spring' },
+    { n: 'Cancer',      g: '\u264B', el: 'Water', mod: 'Cardinal', ruler: 'Moon',    season: 'Summer' },
+    { n: 'Leo',         g: '\u264C', el: 'Fire',  mod: 'Fixed',    ruler: 'Sun',     season: 'Summer' },
+    { n: 'Virgo',       g: '\u264D', el: 'Earth', mod: 'Mutable',  ruler: 'Mercury', season: 'Summer' },
+    { n: 'Libra',       g: '\u264E', el: 'Air',   mod: 'Cardinal', ruler: 'Venus',   season: 'Autumn' },
+    { n: 'Scorpio',     g: '\u264F', el: 'Water', mod: 'Fixed',    ruler: 'Pluto',   season: 'Autumn' },
+    { n: 'Sagittarius', g: '\u2650', el: 'Fire',  mod: 'Mutable',  ruler: 'Jupiter', season: 'Autumn' },
+    { n: 'Capricorn',   g: '\u2651', el: 'Earth', mod: 'Cardinal', ruler: 'Saturn',  season: 'Winter' },
+    { n: 'Aquarius',    g: '\u2652', el: 'Air',   mod: 'Fixed',    ruler: 'Uranus',  season: 'Winter' },
+    { n: 'Pisces',      g: '\u2653', el: 'Water', mod: 'Mutable',  ruler: 'Neptune', season: 'Winter' }
+  ];
+
+  var MAXG = 5;
+  var EPOCH = Date.UTC(2026, 11, 27);            // puzzle #1
+  var KEY = 'gts_v1';
+
+  function $(id) { return document.getElementById(id); }
+
+  function utcDay() { return Math.floor((Date.now() - EPOCH) / 86400000); }
+  function puzzleNo(d) { return d + 1; }
+  function puzzleOf(d) {
+    var n = BANK.length;
+    var i = (((d % n) * 13) % n + n) % n;        // 13 is coprime with 36 → full cycle, no repeat
+    return { idx: i, sign: BANK[i][0], type: BANK[i][1], line: BANK[i][2] };
+  }
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  var day = utcDay();
+  var pz = puzzleOf(day);
+  var store = load();
+  var today = store.day === day ? store : { day: day, guesses: [], done: false, won: false };
+  var streak = store.streak || 0;
+  var lastStreakDay = store.lastStreakDay;
+
+  /* ---------------- board ---------------- */
+
+  function drawClues() {
+    var wrong = today.guesses.length;
+    var revealed = [
+      wrong >= 1 ? ['Element', SIGNS[pz.sign].el] : null,
+      wrong >= 2 ? ['Modality', SIGNS[pz.sign].mod] : null,
+      wrong >= 3 ? ['Season', SIGNS[pz.sign].season] : null,
+      wrong >= 4 ? ['Ruler', SIGNS[pz.sign].ruler] : null
+    ].filter(Boolean);
+    $('clues').innerHTML = revealed.map(function (c) {
+      return '<span class="clue"><b>' + c[0] + '</b> · ' + c[1] + '</span>';
+    }).join('');
+  }
+
+  function drawGrid() {
+    var g = $('grid');
+    g.innerHTML = SIGNS.map(function (s, i) {
+      var cls = 'sign';
+      var was = today.guesses.indexOf(i) >= 0;
+      if (was) {
+        cls += (i === pz.sign ? ' hit' : (SIGNS[i].el === SIGNS[pz.sign].el ? ' near' : ''));
+      }
+      return '<button class="' + cls + '" type="button" data-i="' + i + '"' + (was ? ' disabled' : '') + '>' +
+        '<span class="g">' + s.g + '</span>' + s.n + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(g.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { guess(+b.getAttribute('data-i')); });
+    });
+    // After finishing, reveal the right one
+    if (today.done && !today.won) {
+      var hit = g.querySelector('button[data-i="' + pz.sign + '"]');
+      if (hit) { hit.classList.add('hit'); hit.disabled = true; }
+    }
+  }
+
+  function gridEmoji() {
+    return today.guesses.map(function (i) {
+      if (i === pz.sign) return '\uD83D\uDFE9';
+      return SIGNS[i].el === SIGNS[pz.sign].el ? '\uD83D\uDFE8' : '\u2B1B';
+    }).join(' ');
+  }
+
+  function drawStatus() {
+    var left = MAXG - today.guesses.length;
+    $('pleft').textContent = left + ' guess' + (left === 1 ? '' : 'es') + ' left';
+    $('pno').textContent = 'Puzzle #' + puzzleNo(day) + ' · ' + (pz.type === 'sun' ? 'Sun' : pz.type === 'moon' ? 'Moon' : 'Rising');
+    $('emoji').textContent = today.done ? gridEmoji() : '';
+
+    if (!today.done) {
+      $('status').textContent = today.guesses.length
+        ? 'Not it. One more clue unlocked below.'
+        : '';
+      return;
+    }
+    $('win').hidden = false;
+    $('actions').hidden = false;
+    $('again').hidden = false;
+    $('win').className = 'win' + (today.won ? '' : ' no');
+    if (today.won) {
+      $('winh').textContent = 'Yes — ' + SIGNS[pz.sign].n + ', in ' + today.guesses.length + ' guess' + (today.guesses.length === 1 ? '' : 'es') + '.';
+      $('winp').textContent = 'Come back tomorrow for #' + puzzleNo(day + 1) + '. Same puzzle for everyone.';
+      $('status').textContent = '';
+    } else {
+      $('winh').textContent = 'Out of guesses — it was ' + SIGNS[pz.sign].n + '.';
+      $('winp').textContent = 'No harm done. #' + puzzleNo(day + 1) + ' is up tomorrow.';
+      $('status').textContent = '';
+    }
+    $('streakline').innerHTML = streak > 0
+      ? 'You have now played <b>' + streak + '</b> day' + (streak === 1 ? '' : 's') + ' in a row. Play tomorrow to make it ' + (streak + 1) + '.'
+      : 'Play on consecutive days and this line starts counting.';
+  }
+
+  function guess(i) {
+    if (today.done || today.guesses.indexOf(i) >= 0) return;
+    today.guesses.push(i);
+
+    var hit = i === pz.sign;
+    if (hit) {
+      today.done = true; today.won = true;
+      if (!store.counted) {           // only the first finished play of the day counts
+        if (lastStreakDay === day - 1) streak = streak + 1;
+        else streak = 1;
+        lastStreakDay = day;
+      }
+    } else if (today.guesses.length >= MAXG) {
+      today.done = true; today.won = false;
+      if (lastStreakDay !== day) { streak = lastStreakDay === day - 1 ? streak : 0; }
+    }
+
+    store.day = day; store.guesses = today.guesses; store.done = today.done;
+    store.won = today.won; store.streak = streak; store.lastStreakDay = lastStreakDay;
+    if (today.done) store.counted = true;
+    save(store);
+
+    drawGrid(); drawClues(); drawStatus();
+    Array.prototype.forEach.call($('grid').querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { guess(+b.getAttribute('data-i')); });
+    });
+  }
+
+  function shareText() {
+    var n = today.won ? today.guesses.length : 'X';
+    return 'Guess the Sign #' + puzzleNo(day) + ' \u2014 ' + n + '/' + MAXG + '\n' +
+      gridEmoji() + '\naliandesign.com/guess-the-sign';
+  }
+
+  function copy(t, btn) {
+    var old = btn.textContent;
+    function done() { btn.textContent = 'Copied \u2713'; setTimeout(function () { btn.textContent = old; }, 1700); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function () { fallback(t); done(); });
+    } else { fallback(t); done(); }
+  }
+  function fallback(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  $('share').addEventListener('click', function () { copy(shareText(), this); });
+  $('again').addEventListener('click', function () {
+    today = { day: day, guesses: [], done: false, won: false };   // free replay, does not touch the streak
+    $('win').hidden = true; $('actions').hidden = true; $('again').hidden = true;
+    drawGrid(); drawClues(); drawStatus();
+    Array.prototype.forEach.call($('grid').querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { guess(+b.getAttribute('data-i')); });
+    });
+  });
+
+  /* ---------------- boot ---------------- */
+  $('quote').textContent = '\u201c' + pz.line + '\u201d';
+  $('qsub').textContent = 'One of the twelve signs wrote this about themselves. Which one?';
+  drawGrid(); drawClues(); drawStatus();
+})();
+</script>
+</body>
+</html>
