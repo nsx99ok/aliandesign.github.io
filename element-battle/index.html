@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Element Battle — BaZi Day Master Showdown (2 Birthdays)</title>
+<meta name="description" content="Enter two birthdays and let the Chinese five elements fight: Metal cuts Wood, Wood breaks Earth, Water puts out Fire. Get a winner, a verdict you can send, and a link that replays the same result.">
+<link rel="canonical" href="https://aliandesign.com/element-battle/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hero { padding: 30px 0 6px; }
+  @media (max-width: 520px) {
+    .hero { padding: 10px 0 4px; }
+    .hero h1 { font-size: 24px; margin-bottom: 6px; }
+    .hero p.lede { font-size: 14.5px; }
+  }
+  .calc-grid.cols-2b { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 760px) { .calc-grid.cols-2b { grid-template-columns: 1fr; } }
+  .side-head { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+
+  #results { display: none; }
+  #results.on { display: block; }
+  .sides { display: grid; grid-template-columns: 1fr 64px 1fr; align-items: center; gap: 10px; }
+  @media (max-width: 640px) { .sides { grid-template-columns: 1fr; } .vs { text-align: center; } }
+  .side { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-align: center; }
+  .side.win { border-color: rgba(240,180,41,.55); background: linear-gradient(180deg, rgba(240,180,41,.07), transparent 70%), var(--panel-2); }
+  .side .who { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .side .gan { font-size: 54px; line-height: 1.1; color: var(--accent); font-weight: 700; margin: 6px 0 2px; }
+  .side .el { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+  .side .epi { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .vs { text-align: center; font-size: 15px; font-weight: 800; color: var(--dim); letter-spacing: .06em; }
+  .winline { margin: 18px 0 4px; font-size: 24px; font-weight: 800; letter-spacing: -.01em; color: var(--accent); }
+  .verdict { font-size: 17px; color: var(--ink); margin: 6px 0 0; }
+  .west { font-size: 15px; color: var(--muted); margin: 10px 0 0; }
+  .battle-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .battle-actions button { cursor: pointer; border: 0; border-radius: 10px; padding: 11px 16px; font: inherit; font-weight: 700; background: var(--accent); color: #141d2e; }
+  .battle-actions button.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
+  .prose { max-width: 760px; }
+  .prose h2 { font-size: 22px; margin: 36px 0 10px; letter-spacing: -.02em; }
+  .prose p, .prose li { color: var(--muted); font-size: 15.5px; }
+  .prose li { margin-bottom: 5px; }
+  .faq q { color: var(--ink); font-weight: 600; display: block; margin: 16px 0 3px; font-size: 15.5px; quotes: none; }
+  .faq q::before, .faq q::after { content: ""; }
+  .faq p { margin: 0; }
+  .cycle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; margin: 12px 0 4px; }
+  @media (max-width: 560px) { .cycle { grid-template-columns: 1fr; } }
+  .cycle div { font-size: 14.5px; color: var(--muted); }
+  .cycle b { color: var(--ink); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Five Element Battle",
+      "url": "https://aliandesign.com/element-battle/",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Compare two birthdays by BaZi day master element. The five elements fight: Metal cuts Wood, Wood breaks Earth, Earth dams Water, Water puts out Fire, Fire melts Metal."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aliandesign.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Five Element Battle", "item": "https://aliandesign.com/element-battle/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a day master?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In BaZi (Four Pillars) the day master is the heavenly stem of the day you were born — the single character the whole chart is read against. Ten stems map to five elements, so every person is one of Wood, Fire, Earth, Metal or Water." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need my birth time for the battle?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The day master depends only on the calendar day, so a date is enough — unlike the Western Rising sign, which changes every two hours." }
+        },
+        {
+          "@type": "Question",
+          "name": "Who wins the five element battle?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the overcoming cycle: Metal cuts Wood, Wood breaks Earth, Earth dams Water, Water puts out Fire, Fire melts Metal. Same element is a draw; an element that generates the other is not a win — one side simply feeds the other." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the same as a Western compatibility chart?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The battle is decided by the Chinese day master; the page also shows the two Western Sun signs as a second opinion. The two systems often disagree, which is the point." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">✦</span> AstroAligned</a>
+    <nav class="site-nav">
+      <a href="/birth-chart/">Birth chart</a>
+      <a href="/bazi-tools/">BaZi chart</a>
+      <a href="/chart-plus/">Chart+</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Five Element battle</h1>
+    <p class="lede">Two birthdays, one fight. Each of you gets the BaZi <em>day master</em> from your birth date — one of Wood, Fire, Earth, Metal or Water — and the elements settle it: Metal cuts Wood, Wood breaks Earth, Earth dams Water, Water puts out Fire, Fire melts Metal. A date is all you need; no birth time, no city.</p>
+    <div class="trust">
+      <span>Runs in your browser</span>
+      <span>No signup</span>
+      <span>Reproducible link</span>
+    </div>
+  </section>
+
+  <section class="calc">
+    <form id="f" autocomplete="off">
+      <div class="calc-grid cols-2b">
+        <div class="field">
+          <div class="side-head">You</div>
+          <label for="an">Name (optional)</label>
+          <input id="an" placeholder="Just for the card" autocomplete="off">
+          <label for="bd" style="margin-top:12px">Birth date</label>
+          <input type="date" id="bd" required min="1800-01-01" max="2100-12-31">
+        </div>
+        <div class="field">
+          <div class="side-head">Them</div>
+          <label for="bn">Name (optional)</label>
+          <input id="bn" placeholder="Who are you fighting?" autocomplete="off">
+          <label for="bd2" style="margin-top:12px">Birth date</label>
+          <input type="date" id="bd2" required min="1800-01-01" max="2100-12-31">
+        </div>
+      </div>
+      <div class="calc-actions">
+        <button class="primary" type="submit">Start the battle</button>
+        <span class="calc-note">Nothing leaves your browser.</span>
+      </div>
+      <div class="calc-note" id="err" style="color:var(--fair);margin-top:8px"></div>
+    </form>
+  </section>
+
+  <section id="results">
+    <div class="card">
+      <div class="sides">
+        <div class="side" id="sidea">
+          <div class="who" id="whoa">You</div>
+          <div class="gan" id="gana"></div>
+          <div class="el" id="ela"></div>
+          <div class="epi" id="epia"></div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="side" id="sideb">
+          <div class="who" id="whob">Them</div>
+          <div class="gan" id="ganb"></div>
+          <div class="el" id="elb"></div>
+          <div class="epi" id="epib"></div>
+        </div>
+      </div>
+      <div class="winline" id="winline"></div>
+      <p class="verdict" id="verdict"></p>
+      <p class="west" id="west"></p>
+      <div class="battle-actions">
+        <button type="button" id="copylink">Copy the result link</button>
+        <button type="button" class="ghost" id="copytext">Copy as text</button>
+      </div>
+    </div>
+    <div class="note">
+      <strong>Same link, same result.</strong> The birth dates live in the URL (<code>?a=YYYY-MM-DD&amp;b=YYYY-MM-DD</code>) and everything is computed in your browser — send it and they see exactly what you see.
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Your own chart, both systems</h3>
+      <p style="font-size:15px;color:var(--muted);margin:0 0 12px">The battle only uses your day master. Your full <a href="/birth-chart/">birth chart</a> adds Sun, Moon, Rising, houses and an Astro ID — and <a href="/chart-plus/">Chart+</a> puts both systems in one report.</p>
+      <a href="/birth-chart/" style="font-weight:700">Get your birth chart →</a>
+    </div>
+  </section>
+
+  <section class="prose">
+
+    <h2>What is a day master?</h2>
+    <p>In BaZi — the Chinese Four Pillars system — the <strong>day master</strong> is the heavenly stem of the day you were born. It is written with one character, and it maps to one of the five elements: Wood (甲 Jia / 乙 Yi), Fire (丙 Bing / 丁 Ding), Earth (戊 Wu / 己 Ji), Metal (庚 Geng / 辛 Xin), Water (壬 Ren / 癸 Gui). The whole chart is read against it: it is the "you" in your own reading.</p>
+    <p>Because the day master is tied to the calendar day, your birth date is enough. Your birth time and birthplace change other parts of the chart, but not this one.</p>
+
+    <h2>How the fight works</h2>
+    <p>The five elements do not simply rank — they <em>overcome</em> and <em>generate</em>:</p>
+    <div class="cycle">
+      <div><b>Overcoming:</b> Metal cuts Wood · Wood breaks Earth · Earth dams Water · Water puts out Fire · Fire melts Metal</div>
+      <div><b>Generating:</b> Wood feeds Fire · Fire makes Earth · Earth births Metal · Metal carries Water · Water grows Wood</div>
+    </div>
+    <p>When two day masters meet, the overcoming relationship decides the fight: the element being cut, broken, dammed, put out or melted loses. Same element is a draw — two mirrors and no winner. A generating relationship is not a win for either side; one person simply feeds the other, and that is its own kind of verdict.</p>
+    <p>You will also see a second opinion from the Western side: the two Sun signs, which follow a completely different logic. When the two systems agree the verdict is strong. When they disagree — a Chinese win and a Western clash — trust neither and read both.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <q>Do I need my birth time?</q>
+      <p>No. The day master is a property of the calendar day. This is the one BaZi reading you can do from a date alone.</p>
+      <q>What if we have the same element?</q>
+      <p>Draw. Same-element pairs either agree immediately or argue for hours; the page calls it a staring contest.</p>
+      <q>Is the result really the same when someone else opens my link?</q>
+      <p>Yes. The result is a pure function of the two dates in the URL — nothing is random and nothing is stored.</p>
+      <q>Which element am I?</q>
+      <p>Whatever the day master says, not what the Western Sun sign says. The two are independent — that is why the page shows both.</p>
+    </div>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/birth-chart/">Birth chart calculator</a> — Sun, Moon, Rising, houses and your Astro ID.</li>
+      <li><a href="/bazi-tools/">BaZi chart calculator</a> — the full Four Pillars chart for one birthday.</li>
+      <li><a href="/compatibility/">Zodiac compatibility</a> — the Western version of this argument.</li>
+      <li><a href="/chart-plus/">Chart+</a> — both systems in one report.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer style="border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px">
+  <div class="wrap" style="color:var(--dim);font-size:13px">
+    AstroAligned — free astrology tools. Day master calculated with lunar-javascript (MIT). For entertainment and reflection.
+  </div>
+</footer>
+
+<script src="/bazi-tools/assets/lunar.js"></script>
+<script src="/bazi-tools/assets/bazi.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STEM_NICK = {
+    '甲': ['Jia', 'Wood', 'The Tree'], '乙': ['Yi', 'Wood', 'The Vine'],
+    '丙': ['Bing', 'Fire', 'The Sun'], '丁': ['Ding', 'Fire', 'The Candle'],
+    '戊': ['Wu', 'Earth', 'The Mountain'], '己': ['Ji', 'Earth', 'The Field'],
+    '庚': ['Geng', 'Metal', 'The Blade'], '辛': ['Xin', 'Metal', 'The Jewel'],
+    '壬': ['Ren', 'Water', 'The Ocean'], '癸': ['Gui', 'Water', 'The Rain']
+  };
+
+  var SIGN_NAMES = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
+    'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+  var SIGN_WEST = ['fire', 'earth', 'air', 'water', 'fire', 'earth', 'air', 'water', 'fire', 'earth', 'air', 'water'];
+
+  var OVERCOMES = { Wood: 'Earth', Earth: 'Water', Water: 'Fire', Fire: 'Metal', Metal: 'Wood' };
+  var GENERATES = { Wood: 'Fire', Fire: 'Earth', Earth: 'Metal', Metal: 'Water', Water: 'Wood' };
+
+  var OVER_PHRASE = {
+    'Metal>Wood': 'Metal cuts Wood', 'Wood>Earth': 'Wood breaks Earth',
+    'Earth>Water': 'Earth dams Water', 'Water>Fire': 'Water puts out Fire',
+    'Fire>Metal': 'Fire melts Metal'
+  };
+  var GEN_PHRASE = {
+    'Wood>Fire': 'Wood feeds Fire', 'Fire>Earth': 'Fire makes Earth',
+    'Earth>Metal': 'Earth births Metal', 'Metal>Water': 'Metal carries Water',
+    'Water>Wood': 'Water grows Wood'
+  };
+
+  // Verdict lines per relation. {OP} = overcoming phrase, {GP} = generating phrase.
+  var LINES = {
+    a_wins: [
+      '{OP} \u2014 you win. You\u2019ll win the argument and lose the friendship.',
+      '{OP}. Not close. They\u2019ll agree with you and keep doing it anyway.',
+      '{OP} \u2014 your element is their weakness. Enjoy it; they\u2019ll remember the date.',
+      '{OP}. You win. Not saying \u201cI told you so\u201d is the hard part.'
+    ],
+    b_wins: [
+      '{OP} \u2014 they win. You\u2019ll argue anyway; it won\u2019t go better the second time.',
+      '{OP}. They have your number. The good news is they\u2019ll be gracious about it, which is worse.',
+      '{OP} \u2014 wrong element, wrong fight. They win. Best to agree with them now and be right later.',
+      '{OP}. They win. Some losses teach you something; this one teaches you they were right.'
+    ],
+    same: [
+      'Same element, no winner. Two mirrors — you\u2019ll agree furiously and then fight about the wording.',
+      'Identical day masters. This isn\u2019t a battle, it\u2019s a staring contest: nobody blinks, nobody wins.',
+      'Same element. The fight is a draw and the only casualty is the evening.',
+      'Equal elements. Nobody wins; you just mirror each other until someone gets tired.'
+    ],
+    a_gives: [
+      '{GP} \u2014 you feed them. No winner, just a supply line. Try charging for it.',
+      '{GP}. You\u2019re the generator here; think of it as an account receivable.',
+      '{GP}. Nobody wins the fight, but they leave stronger and you leave tired.',
+      '{GP}. You\u2019ll win the argument and keep feeding them anyway.'
+    ],
+    b_gives: [
+      '{GP} \u2014 they feed you. No winner, but you come out ahead.',
+      '{GP}. They\u2019re a renewable resource; be nice to them.',
+      '{GP}. Not a fight \u2014 a recharge. Nobody wins and you leave stronger.',
+      '{GP}. They\u2019ll lose the argument and still feed you afterwards.'
+    ]
+  };
+
+  var WIN_LABEL = {
+    a_wins: 'YOU WIN', b_wins: 'THEY WIN', same: 'DRAW',
+    a_gives: 'YOU FEED THEM', b_gives: 'THEY FEED YOU'
+  };
+
+  var WEST_PAIR = {
+    'fire|fire': 'both fire \u2014 you\u2019ll burn bright for three weeks and then need a nap',
+    'air|fire': 'air feeds fire \u2014 you\u2019ll make each other louder',
+    'earth|fire': 'one of you is eventually going to have to keep the receipts',
+    'fire|water': 'steam, or a hiss \u2014 one of you wins and the other goes quiet',
+    'air|air': 'two ideas, no plan',
+    'air|earth': 'someone has to file the taxes',
+    'air|water': 'you talk, they feel, nobody checks',
+    'earth|earth': 'you\u2019ll build something slowly and never leave',
+    'earth|water': 'you hold each other up',
+    'water|water': 'you\u2019ll feel it together and nobody will say it out loud'
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (y < 1800 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return { y: y, m: mo, d: d, str: s };
+  }
+
+  function dayMaster(dt) {
+    var res = window.BaZi.compute({ year: dt.y, month: dt.m, day: dt.d, hour: 12, minute: 0 });
+    var gan = res.dayMaster.gan;
+    var nick = STEM_NICK[gan] || [res.dayMaster.pinyin, res.dayMaster.element, ''];
+    return { gan: gan, pinyin: nick[0], element: nick[1], epithet: nick[2] };
+  }
+
+  // Western Sun sign from a date, using the standard ingress dates.
+  function sunSign(dt) {
+    var T = [[1, 1, 9], [1, 20, 10], [2, 18, 11], [3, 20, 0], [4, 20, 1], [5, 21, 2],
+      [6, 21, 3], [7, 23, 4], [8, 23, 5], [9, 23, 6], [10, 23, 7], [11, 22, 8], [12, 22, 9]];
+    var idx = 9;
+    for (var i = 0; i < T.length; i++) {
+      if (dt.m > T[i][0] || (dt.m === T[i][0] && dt.d >= T[i][1])) idx = T[i][2];
+    }
+    return idx;
+  }
+
+  function relation(aEl, bEl) {
+    if (OVERCOMES[aEl] === bEl) return 'a_wins';
+    if (OVERCOMES[bEl] === aEl) return 'b_wins';
+    if (aEl === bEl) return 'same';
+    if (GENERATES[aEl] === bEl) return 'a_gives';
+    return 'b_gives';
+  }
+
+  function seedOf(aStr, bStr) {
+    var s = 0;
+    s = (s * 31 + aStr.charCodeAt(5)) % 100003;
+    s = (s * 31 + aStr.charCodeAt(8)) % 100003;
+    s = (s * 31 + bStr.charCodeAt(5)) % 100003;
+    s = (s * 31 + bStr.charCodeAt(8)) % 100003;
+    s = (s * 31 + aStr.charCodeAt(2) + bStr.charCodeAt(3)) % 100003;
+    return s;
+  }
+
+  function build(state) {
+    var r = relation(state.a.element, state.b.element);
+    var overKey = state.a.element + '>' + state.b.element;
+    var genKeyA = state.a.element + '>' + state.b.element;
+    var genKeyB = state.b.element + '>' + state.a.element;
+    var op = OVER_PHRASE[overKey] || OVER_PHRASE[genKeyB] || '';
+    var gp = GEN_PHRASE[genKeyA] || GEN_PHRASE[genKeyB] || '';
+    var lines = LINES[r];
+    var idx = seedOf(state.a.str, state.b.str) % lines.length;
+    var line = lines[idx].replace('{OP}', op).replace('{GP}', gp);
+
+    var sa = sunSign(state.aDate), sb = sunSign(state.bDate);
+    var pairKey = [SIGN_WEST[sa], SIGN_WEST[sb]].sort().join('|');
+    var west = 'Western side: ' + (state.aName || 'you') + ' \u2014 ' + SIGN_NAMES[sa] + ' (' + SIGN_WEST[sa] + '), ' +
+      (state.bName || 'them') + ' \u2014 ' + SIGN_NAMES[sb] + ' (' + SIGN_WEST[sb] + '): ' +
+      WEST_PAIR[pairKey] + '.';
+
+    return {
+      rel: r, label: WIN_LABEL[r], line: line, west: west,
+      aWins: r === 'a_wins', bWins: r === 'b_wins'
+    };
+  }
+
+  function render(state) {
+    var res = build(state);
+    $('whoa').textContent = state.aName || 'You';
+    $('whob').textContent = state.bName || 'Them';
+    $('gana').textContent = state.a.gan;
+    $('ganb').textContent = state.b.gan;
+    $('ela').textContent = state.a.pinyin + ' ' + state.a.element;
+    $('elb').textContent = state.b.pinyin + ' ' + state.b.element;
+    $('epia').textContent = '\u201c' + state.a.epithet + '\u201d';
+    $('epib').textContent = '\u201c' + state.b.epithet + '\u201d';
+    $('sidea').className = 'side' + (res.aWins ? ' win' : '');
+    $('sideb').className = 'side' + (res.bWins ? ' win' : '');
+    $('winline').textContent = res.label +
+      (res.rel === 'a_wins' ? ' \u2014 ' + state.a.element + ' beats ' + state.b.element
+        : res.rel === 'b_wins' ? ' \u2014 ' + state.b.element + ' beats ' + state.a.element : '');
+    $('verdict').textContent = res.line;
+    $('west').textContent = res.west;
+    $('results').className = 'on';
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.__BATTLE = { state: state, result: res };
+  }
+
+  function readURL() {
+    var q = {};
+    (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf('=');
+      var k = i < 0 ? kv : kv.slice(0, i);
+      var v = i < 0 ? '' : kv.slice(i + 1);
+      try { q[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+    });
+    return q;
+  }
+
+  function run(aStr, bStr, aName, bName, pushURL) {
+    var da = parseDate(aStr), db = parseDate(bStr);
+    $('err').textContent = '';
+    if (!da || !db) {
+      $('err').textContent = 'Please enter both birth dates (YYYY-MM-DD).';
+      return;
+    }
+    if (!window.BaZi || !window.Solar) {
+      $('err').textContent = 'Calculator still loading — try again in a second.';
+      return;
+    }
+    if (aStr === bStr) {
+      // allowed — a battle against yourself is a mirror match
+    }
+    var state = {
+      aDate: da, bDate: db, aStr: aStr, bStr: bStr,
+      a: dayMaster(da), b: dayMaster(db),
+      aName: (aName || '').trim(), bName: (bName || '').trim(),
+      str: aStr, a2: bStr
+    };
+    state.a.str = aStr; state.b.str = bStr;
+    render(state);
+    if (pushURL !== false) {
+      var qs = '?a=' + aStr + '&b=' + bStr +
+        (state.aName ? '&an=' + encodeURIComponent(state.aName) : '') +
+        (state.bName ? '&bn=' + encodeURIComponent(state.bName) : '');
+      try { history.replaceState(null, '', location.pathname + qs); } catch (e) {}
+    }
+  }
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    run($('bd').value, $('bd2').value, $('an').value, $('bn').value, true);
+  });
+
+  function copy(t, btn, okLabel) {
+    var old = btn.textContent;
+    function done() { btn.textContent = okLabel || 'Copied \u2713'; setTimeout(function () { btn.textContent = old; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function () { fallbackCopy(t); done(); });
+    } else { fallbackCopy(t); done(); }
+  }
+
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  $('copylink').addEventListener('click', function () {
+    copy(location.href, this, 'Link copied \u2713');
+  });
+
+  $('copytext').addEventListener('click', function () {
+    if (!window.__BATTLE) return;
+    var s = window.__BATTLE.state, r = window.__BATTLE.result;
+    var t = (s.aName || 'You') + ': ' + s.a.gan + ' ' + s.a.pinyin + ' ' + s.a.element + ' (\u201c' + s.a.epithet + '\u201d) vs ' +
+      (s.bName || 'Them') + ': ' + s.b.gan + ' ' + s.b.pinyin + ' ' + s.b.element + ' (\u201c' + s.b.epithet + '\u201d). ' +
+      r.line + ' ' + r.west + ' \u2192 aliandesign.com/element-battle/?a=' + s.str + '&b=' + s.a2;
+    copy(t, this, 'Copied \u2713');
+  });
+
+  function init() {
+    var q = readURL();
+    if (q.a && q.b) {
+      $('bd').value = q.a;
+      $('bd2').value = q.b;
+      $('an').value = q.an || '';
+      $('bn').value = q.bn || '';
+      run(q.a, q.b, q.an || '', q.bn || '', false);
+    }
+  }
+
+  if (window.BaZi && window.Solar) init();
+  else window.addEventListener('load', init);
+})();
+</script>
+</body>
+</html>

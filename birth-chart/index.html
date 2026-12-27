@@ -6,6 +6,7 @@
 <title>Birth Chart Calculator — Free Natal Chart (Sun, Moon &amp; Rising)</title>
 <meta name="description" content="Free birth chart calculator. Enter your birth date, time and city to see your Sun, Moon and Rising signs, every planet's sign and your house cusps — calculated in your browser. No signup.">
 <link rel="canonical" href="https://aliandesign.com/birth-chart/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .hero { padding: 30px 0 6px; }
@@ -80,6 +81,28 @@
     background: var(--accent); color: #141d2e; display: block; width: 100%; margin-bottom: 9px; }
   .share button.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
   .share button:hover { filter: brightness(1.06); }
+
+  /* ------ Astro ID card ------ */
+  .astroid .aid-k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .aid-attrs { margin: 12px 0 0; display: grid; gap: 11px; }
+  .aid-attr { display: grid; grid-template-columns: 84px 1fr 36px; align-items: center; gap: 10px; }
+  .aid-attr .k { font-size: 12px; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  .aid-attr .bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .aid-attr .bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #b8791a, var(--accent)); }
+  .aid-attr .v { font-size: 12.5px; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+  .aid-attr .band { grid-column: 2 / 4; font-size: 12px; color: var(--dim); margin-top: -7px; }
+  .aid-el { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0 0; }
+  .aid-el .e { font-size: 12px; color: var(--muted); }
+  .aid-el .e .n { color: var(--ink); font-variant-numeric: tabular-nums; margin-left: 3px; }
+  .aid-el .e .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); margin-top: 5px; overflow: hidden; }
+  .aid-el .e .bar i { display: block; height: 100%; background: var(--accent); }
+  .aid-el .e.zero { color: var(--dim); }
+  .aid-el .e.zero .bar i { background: #7d8ba1; }
+  .aid-elnote { margin: 11px 0 0; font-size: 15px; color: var(--ink); }
+  .aid-roast { margin: 15px 0 0; border-top: 1px dashed var(--line); padding-top: 13px; display: grid; gap: 10px; }
+  .aid-roast .r { font-size: 15px; color: #cdd9ea; line-height: 1.5; }
+  .aid-roast .r b { display: block; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; font-weight: 700; }
+  .aid-battle { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; }
 
   /* ------ upsell ------ */
   .upsell { margin: 18px 0 6px; padding: 18px 20px; border: 1px solid rgba(240,180,41,.35); border-radius: 14px;
@@ -227,6 +250,15 @@
       <a class="cn-link" href="/bazi-tools/">See your full BaZi chart (four pillars) →</a>
     </div>
 
+    <div class="card astroid" id="astroid" hidden>
+      <div class="aid-k">Your Astro ID</div>
+      <div class="aid-attrs" id="aidattrs"></div>
+      <div class="aid-el" id="aidel" hidden></div>
+      <div class="aid-elnote" id="aidelnote" hidden></div>
+      <div class="aid-roast" id="aidroast"></div>
+      <a class="aid-battle" href="/element-battle/">Settle it — Five Element battle with a friend →</a>
+    </div>
+
     <div class="card share" id="share" hidden>
       <canvas id="sharecanvas" width="1080" height="1920"></canvas>
       <div class="share-actions">
@@ -290,6 +322,7 @@
       <li><a href="/rising-sign/">Rising sign calculator</a> — your Ascendant from birth date, time and city.</li>
       <li><a href="/zodiac-sign/">Zodiac sign by birth date</a> — what sign is each date of the year?</li>
       <li><a href="/bazi-tools/">BaZi chart calculator</a> — the Chinese Four Pillars chart from the same birth data.</li>
+      <li><a href="/element-battle/">Five Element battle</a> — put two birthdays head to head and see whose day master wins.</li>
       <li><a href="/chart-plus/">Chart+</a> — a printable Western + BaZi chart report.</li>
       <li><a href="/categories/elements-compatibility/">Elements &amp; compatibility</a></li>
     </ul>
@@ -305,6 +338,7 @@
 
 <script src="assets/astronomy.browser.js"></script>
 <script src="assets/cities.js"></script>
+<script src="assets/astro-id.js"></script>
 <script>
 (function () {
   'use strict';
@@ -484,10 +518,66 @@
       }
       $('cnsub').innerHTML = sub;
       $('cnline').hidden = false;
+      renderAstroId(chart, res);
       drawShareCard(chart);
     }, function () {
       $('cnline').hidden = true;
+      renderAstroId(chart, null);
     });
+  }
+
+  /* ---------------------- Astro ID card ---------------------- */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderAstroId(chart, cn) {
+    var AI = window.AstroID;
+    if (!AI) return;
+    var si = signIndex(chart.place.Sun.lon), mi = signIndex(chart.place.Moon.lon), ri = signIndex(chart.asc);
+    var at = AI.attrs(si, mi, ri);
+
+    var html = '';
+    AI.ATTR_KEYS.forEach(function (k) {
+      var v = at[k];
+      html += '<div class="aid-attr"><span class="k">' + k + '</span>' +
+        '<span class="bar"><i style="width:' + (v * 10) + '%"></i></span>' +
+        '<span class="v">' + v.toFixed(1) + '</span>' +
+        '<span class="band">' + esc(AI.attrBand(k, v)) + '</span></div>';
+    });
+    $('aidattrs').innerHTML = html;
+
+    var gan = cn ? cn.dayMaster.gan : null;
+    var rs = AI.roast(si, mi, ri, gan);
+    var rhtml = '<div class="r"><b>Sun in ' + SIGNS[si][0] + '</b>' + esc(rs.sun) + '</div>' +
+      '<div class="r"><b>Moon in ' + SIGNS[mi][0] + '</b>' + esc(rs.moon) + '</div>' +
+      '<div class="r"><b>Rising in ' + SIGNS[ri][0] + '</b>' + esc(rs.rising) + '</div>';
+    if (rs.stem) {
+      var nick = STEM_NICK[gan] || [cn.dayMaster.pinyin, cn.dayMaster.element, ''];
+      rhtml += '<div class="r"><b>Day Master ' + gan + ' ' + nick[0] + ' ' + cn.dayMaster.element + '</b>' +
+        esc(rs.stem) + '</div>';
+    }
+    $('aidroast').innerHTML = rhtml;
+
+    if (cn) {
+      var els = cn.elements || {}, maxN = 1;
+      EL_ORDER.forEach(function (k) { if ((els[k] || 0) > maxN) maxN = els[k] || 0; });
+      var eh = '';
+      EL_ORDER.forEach(function (k) {
+        var n = els[k] || 0;
+        eh += '<div class="e' + (n === 0 ? ' zero' : '') + '"><span>' + k +
+          '<span class="n">' + n + '</span></span>' +
+          '<div class="bar"><i style="width:' + Math.round(n * 100 / maxN) + '%"></i></div></div>';
+      });
+      $('aidel').innerHTML = eh;
+      $('aidel').hidden = false;
+      $('aidelnote').textContent = AI.elementAdvice(els);
+      $('aidelnote').hidden = false;
+    } else {
+      $('aidel').hidden = true;
+      $('aidelnote').hidden = true;
+    }
+    $('astroid').hidden = false;
   }
 
   /* ---------------------- share card 1080x1920 ---------------------- */
@@ -495,6 +585,7 @@
     var c = $('sharecanvas');
     if (!c || !c.getContext) return;
     var x = c.getContext('2d'), W = 1080, H = 1920;
+    var SF = '-apple-system, Segoe UI, Roboto, Arial, sans-serif';
     var g = x.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, '#0b1220'); g.addColorStop(.55, '#141f36'); g.addColorStop(1, '#0b1220');
     x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -507,58 +598,109 @@
     x.textAlign = 'center';
     x.fillStyle = '#f0b429';
     x.font = '600 33px Georgia, serif';
-    x.fillText('✦  ASTROALIGNED', W / 2, 186);
+    x.fillText('✦  ASTROALIGNED', W / 2, 178);
     x.fillStyle = 'rgba(233,239,248,.5)';
-    x.font = '400 27px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
-    x.fillText('MY BIG THREE', W / 2, 250);
+    x.font = '400 26px ' + SF;
+    x.fillText('MY BIG THREE', W / 2, 232);
 
     var rows = [
       ['SUN', chart.place.Sun.lon],
       ['MOON', chart.place.Moon.lon],
       ['RISING', chart.asc]
     ];
-    var y = 470;
+    var y = 408;
     rows.forEach(function (r) {
       x.fillStyle = 'rgba(240,180,41,.85)';
-      x.font = '600 30px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+      x.font = '600 28px ' + SF;
       x.fillText(r[0] + (r[0] === 'RISING' && LASTINPUT && LASTINPUT.unknown ? '  (approx.)' : ''), W / 2, y);
       x.fillStyle = '#e9eff8';
-      x.font = 'bold 132px Georgia, serif';
-      x.fillText(signName(r[1]), W / 2, y + 132);
+      x.font = 'bold 116px Georgia, serif';
+      x.fillText(signName(r[1]), W / 2, y + 110);
       x.fillStyle = 'rgba(144,164,192,.9)';
-      x.font = '400 32px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
-      x.fillText(signGlyph(r[1]) + '  ' + fmtDeg(r[1]), W / 2, y + 190);
-      y += 300;
+      x.font = '400 30px ' + SF;
+      x.fillText(signGlyph(r[1]) + '  ' + fmtDeg(r[1]), W / 2, y + 156);
+      y += 230;
     });
 
-    // Chinese line
+    var EL = window.AstroID ? window.AstroID.EL_ORDER : EL_ORDER;
     var cn = LASTCN;
+    var dy = 22;                       // extra downshift when the Chinese block is missing
     if (cn) {
       var dm = cn.dayMaster, nick = STEM_NICK[dm.gan] || [dm.pinyin, dm.element, ''];
       x.strokeStyle = 'rgba(240,180,41,.3)'; x.lineWidth = 2;
-      x.beginPath(); x.moveTo(220, y - 60); x.lineTo(W - 220, y - 60); x.stroke();
+      x.beginPath(); x.moveTo(150, 1094); x.lineTo(W - 150, 1094); x.stroke();
       x.fillStyle = '#f0b429';
-      x.font = '600 28px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
-      x.fillText('CHINESE READING', W / 2, y - 6);
+      x.font = '600 27px ' + SF;
+      x.fillText('CHINESE READING', W / 2, 1140);
       x.fillStyle = '#e9eff8';
-      x.font = 'bold 64px Georgia, serif';
-      x.fillText(dm.gan + ' ' + nick[0] + ' ' + dm.element, W / 2, y + 74);
+      x.font = 'bold 58px Georgia, serif';
+      x.fillText(dm.gan + ' ' + nick[0] + ' ' + dm.element, W / 2, 1204);
       x.fillStyle = 'rgba(144,164,192,.95)';
-      x.font = '400 30px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
-      x.fillText('“' + nick[2] + '” · day master', W / 2, y + 124);
-      var tally = '';
-      EL_ORDER.forEach(function (k) { tally += k + ' ' + (cn.elements[k] || 0) + (k === 'Water' ? '' : '  ·  '); });
-      x.font = '400 24px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
-      x.fillStyle = 'rgba(100,116,139,.95)';
-      x.fillText(tally, W / 2, y + 172);
+      x.font = '400 28px ' + SF;
+      x.fillText('“' + nick[2] + '” · day master', W / 2, 1246);
+
+      // five-element bars
+      var els = cn.elements || {}, maxN = 1;
+      EL.forEach(function (k) { if ((els[k] || 0) > maxN) maxN = els[k] || 0; });
+      var ew = 156, egap = 18, ex = 120;
+      EL.forEach(function (k) {
+        var n = els[k] || 0;
+        x.textAlign = 'left';
+        x.fillStyle = n === 0 ? 'rgba(100,116,139,.95)' : 'rgba(144,164,192,.95)';
+        x.font = '600 23px ' + SF;
+        x.fillText(k + ' ' + n, ex, 1310);
+        x.fillStyle = 'rgba(255,255,255,.08)';
+        x.fillRect(ex, 1322, ew, 14);
+        x.fillStyle = n === 0 ? '#64748b' : '#f0b429';
+        x.fillRect(ex, 1322, Math.max(2, ew * n / maxN), 14);
+        ex += ew + egap;
+      });
+      x.textAlign = 'center';
+      dy = 0;
     }
 
+    // Astro ID: four attribute bars
+    var AI = window.AstroID;
+    if (AI) {
+      var si = signIndex(chart.place.Sun.lon), mi = signIndex(chart.place.Moon.lon), ri = signIndex(chart.asc);
+      var at = AI.attrs(si, mi, ri);
+      var hy = 1392 - dy, ay = 1436 - dy;
+      x.textAlign = 'left';
+      x.fillStyle = 'rgba(240,180,41,.85)';
+      x.font = '600 27px ' + SF;
+      x.fillText('ASTRO ID', 110, hy);
+      AI.ATTR_KEYS.forEach(function (k) {
+        x.textAlign = 'left';
+        x.fillStyle = 'rgba(144,164,192,.95)';
+        x.font = '600 25px ' + SF;
+        x.fillText(k, 110, ay);
+        var bx = 350, bw = 590, bh = 16;
+        x.fillStyle = 'rgba(255,255,255,.08)';
+        x.fillRect(bx, ay - 18, bw, bh);
+        x.fillStyle = '#f0b429';
+        x.fillRect(bx, ay - 18, Math.max(2, bw * at[k] / 10), bh);
+        x.textAlign = 'right';
+        x.fillStyle = '#e9eff8';
+        x.font = '600 25px ' + SF;
+        x.fillText(at[k].toFixed(1), 1016, ay);
+        ay += 54;
+      });
+      x.textAlign = 'center';
+      if (cn) {
+        var miss = AI.missingElements(cn.elements || {});
+        x.fillStyle = 'rgba(144,164,192,.9)';
+        x.font = '400 27px ' + SF;
+        x.fillText(miss.length ? 'Missing: ' + miss.join(' · ') : 'All five elements present', W / 2, ay + 22);
+      }
+    }
+
+    x.textAlign = 'center';
     x.fillStyle = '#f0b429';
-    x.font = '600 40px Georgia, serif';
-    x.fillText('aliandesign.com/birth-chart', W / 2, H - 130);
+    x.font = '600 38px Georgia, serif';
+    x.fillText('aliandesign.com/birth-chart', W / 2, H - 126);
     x.fillStyle = 'rgba(144,164,192,.6)';
-    x.font = '400 24px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
-    x.fillText('free · no signup', W / 2, H - 86);
+    x.font = '400 24px ' + SF;
+    x.fillText('free · no signup', W / 2, H - 82);
     $('share').hidden = false;
   }
 
@@ -580,6 +722,12 @@
     if (LASTCN) {
       var dm = LASTCN.dayMaster, nick = STEM_NICK[dm.gan] || [dm.pinyin, dm.element, ''];
       t += ' — and in Chinese astrology my day master is ' + dm.gan + ' ' + nick[0] + ' ' + dm.element + ' (“' + nick[2] + '”)';
+    }
+    if (window.AstroID) {
+      var si = signIndex(LASTCHART.place.Sun.lon), mi = signIndex(LASTCHART.place.Moon.lon), ri = signIndex(LASTCHART.asc);
+      var at = window.AstroID.attrs(si, mi, ri);
+      t += '. Astro ID — CHAOS ' + at.CHAOS.toFixed(1) + ' · LOYALTY ' + at.LOYALTY.toFixed(1) +
+        ' · SPITE ' + at.SPITE.toFixed(1) + ' · SOFTNESS ' + at.SOFTNESS.toFixed(1);
     }
     t += '. Get yours free → aliandesign.com/birth-chart';
     var btn = this, old = btn.textContent;
@@ -644,6 +792,8 @@
     LASTCN = null;
     $('cnline').hidden = true;
     $('share').hidden = true;
+    $('astroid').hidden = true;
+    renderAstroId(chart, null);
     drawShareCard(chart);
     renderChina(chart);
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
