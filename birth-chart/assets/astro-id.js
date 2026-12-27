@@ -29,7 +29,7 @@
     CHAOS:    [[3, 'creature of habit'], [6, 'mostly predictable'], [10, 'walking chaos']],
     LOYALTY:  [[3, 'hard to keep'], [6, 'selectively loyal'], [10, 'ridiculously loyal']],
     SPITE:    [[3, 'lets it go'], [6, 'keeps a short list'], [10, 'never forgets a name']],
-    SOFTNESS: [[3, 'sharp edges'], [6, 'soft inside, spiky outside'], [10, 'will cry at a car ad']]
+    SOFTNESS: [[3, 'sharp edges'], [6, 'soft inside, spiky outside'], [10, 'melts at the first kind word']]
   };
 
   function attrs(sunIdx, moonIdx, risingIdx) {
@@ -100,7 +100,7 @@
       /* Taurus  */ 'You call it \u201cstability\u201d. Your friends call it \u201cyou haven\u2019t moved that plant since 2019\u201d.',
       /* Gemini  */ 'You hold three opinions at once and you\u2019re delivering all of them right now.',
       /* Cancer  */ 'You remember the exact date of a compliment someone gave you in 2014.',
-      /* Leo     */ 'You\u2019d rather be disliked for the right reasons than forgotten for none.',
+      /* Leo     */ 'You\u2019d rather be disliked for the right reasons than forgotten for nothing.',
       /* Virgo   */ 'You saw the typo before you saw the headline.',
       /* Libra   */ 'You\u2019ve been \u201cabout to say something\u201d since Tuesday.',
       /* Scorpio */ 'You forgive once, on paper, with a copy filed somewhere safe.',
@@ -112,7 +112,7 @@
     moon: [
       /* Aries   */ 'Your feelings have a two-minute fuse and a very long tail.',
       /* Taurus  */ 'You are perfectly calm right up until someone moves your chair.',
-      /* Gemini  */ 'You think your feelings out loud until one of them holds still long enough to be true.',
+      /* Gemini  */ 'You think your feelings out loud until one of them sounds true.',
       /* Cancer  */ 'You cry in private and then call it \u201cprocessing\u201d.',
       /* Leo     */ 'You need to be one person\u2019s favourite. Not everyone\u2019s — one person\u2019s is enough.',
       /* Virgo   */ 'You don\u2019t have a feeling about it until you\u2019ve fixed it first.',
