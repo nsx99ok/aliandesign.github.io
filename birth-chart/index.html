@@ -104,6 +104,20 @@
   .aid-roast .r b { display: block; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; font-weight: 700; }
   .aid-battle { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; }
 
+  /* ------ three-ticket vote ------ */
+  .vote-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 13px 0 0; }
+  .vote-row button { cursor: pointer; text-align: left; font: inherit; border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--muted); border-radius: 12px; padding: 12px 13px; transition: .15s; }
+  .vote-row button:hover { border-color: rgba(240,180,41,.5); color: var(--ink); }
+  .vote-row button.on { border-color: var(--accent); background: rgba(240,180,41,.1); color: var(--ink); }
+  .vote-row .vt { display: block; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase;
+    font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .vote-row .vs { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+  .vote-out { margin: 13px 0 0; border-top: 1px dashed var(--line); padding-top: 11px; font-size: 15px;
+    color: var(--ink); line-height: 1.5; }
+  .vote-out b { color: var(--accent); }
+  @media (max-width: 560px) { .vote-row { grid-template-columns: 1fr; } }
+
   /* ------ upsell ------ */
   .upsell { margin: 18px 0 6px; padding: 18px 20px; border: 1px solid rgba(240,180,41,.35); border-radius: 14px;
     background: linear-gradient(180deg, rgba(240,180,41,.06), transparent 70%), var(--panel); }
@@ -257,6 +271,12 @@
       <div class="aid-elnote" id="aidelnote" hidden></div>
       <div class="aid-roast" id="aidroast"></div>
       <a class="aid-battle" href="/element-battle/">Settle it — Five Element battle with a friend →</a>
+    </div>
+
+    <div class="card astroid votes" id="votes" hidden>
+      <div class="aid-k">Which one is actually you?</div>
+      <div class="vote-row" id="voterow"></div>
+      <div class="vote-out" id="voteout" hidden></div>
     </div>
 
     <div class="card share" id="share" hidden>
@@ -577,7 +597,40 @@
       $('aidel').hidden = true;
       $('aidelnote').hidden = true;
     }
+    renderVotes(si, mi, ri);
     $('astroid').hidden = false;
+    $('votes').hidden = false;
+  }
+
+  /* ---------------------- three-ticket vote (P2) ---------------------- */
+  function renderVotes(si, mi, ri) {
+    var row = $('voterow'), out = $('voteout');
+    if (!row) return;
+    var opts = [
+      { k: 'sun', t: 'Sun', sign: SIGNS[si][0], cap: 'what you think you are',
+        say: 'You run on the story you tell about yourself. Everyone who lives with you has notes.' },
+      { k: 'moon', t: 'Moon', sign: SIGNS[mi][0], cap: 'who you are at 2am',
+        say: 'You run on the version nobody sees \u2014 and that version is making the decisions.' },
+      { k: 'rising', t: 'Rising', sign: SIGNS[ri][0], cap: 'who strangers meet first',
+        say: 'You get judged on the trailer. The trailer is not the film.' }
+    ];
+    row.innerHTML = opts.map(function (o) {
+      return '<button type="button" data-k="' + o.k + '"><span class="vt">' + o.t + ' in ' + esc(o.sign) +
+        '</span><span class="vs">' + esc(o.cap) + '</span></button>';
+    }).join('');
+    out.hidden = true;
+    out.innerHTML = '';
+    Array.prototype.forEach.call(row.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(row.querySelectorAll('button'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        var pick = opts.filter(function (z) { return z.k === b.getAttribute('data-k'); })[0];
+        out.innerHTML = 'You\u2019re a <b>' + pick.t + ' type</b> (' + pick.t + ' in ' + esc(pick.sign) + '). ' +
+          esc(pick.say);
+        out.hidden = false;
+      });
+    });
   }
 
   /* ---------------------- share card 1080x1920 ---------------------- */
@@ -793,6 +846,7 @@
     $('cnline').hidden = true;
     $('share').hidden = true;
     $('astroid').hidden = true;
+    $('votes').hidden = true;
     renderAstroId(chart, null);
     drawShareCard(chart);
     renderChina(chart);
