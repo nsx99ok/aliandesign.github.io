@@ -37,6 +37,16 @@
   .daylist a small{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-top:2px}
   .prose h2{font-size:21px;margin:30px 0 8px}
   .prose p{color:var(--muted)}
+  .toolband{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(240,180,41,.07),transparent 75%),var(--bg-2);margin-top:44px;padding:24px 0}
+  .toolband .wrap{display:flex;gap:18px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .toolband .tb-copy{flex:1 1 320px}
+  .toolband b{font-size:18px;display:block}
+  .toolband p{margin:5px 0 0;color:var(--muted);font-size:14.5px;max-width:460px}
+  .toolband .tb-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 300px}
+  .toolband .btn{text-align:center;padding:11px 16px}
+  .toolband .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
+  .toolband .btn.ghost:hover{border-color:var(--accent-dim);color:var(--ink)}
+  @media(max-width:640px){.toolband .tb-actions{flex:1 1 100%}}
   footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;color:var(--dim);font-size:13px}
   footer a{color:var(--muted)}
 </style>
@@ -90,7 +100,7 @@
 <div class="cta">
   <b>Find your exact Mercury sign and degree</b>
   <p>The birth chart calculator shows every planet's sign and degree — plus your Rising sign and houses — from your birth date, time and city.</p>
-  <a class="btn" href="/birth-chart/">Open the birth chart calculator →</a>
+  <a class="btn" href="/birth-chart/">Enter your birthday → see your Big Three (free)</a>
 </div>
 
 <div class="prose"><h2>Other planets in Capricorn</h2></div>
@@ -98,6 +108,20 @@
 
 <div class="prose"><h2>Mercury in other signs</h2></div>
 <div class="dates"><a href="/planet-in-sign/mercury-in-aries/">Mercury in Aries</a><a href="/planet-in-sign/mercury-in-taurus/">Mercury in Taurus</a><a href="/planet-in-sign/mercury-in-gemini/">Mercury in Gemini</a><a href="/planet-in-sign/mercury-in-cancer/">Mercury in Cancer</a><a href="/planet-in-sign/mercury-in-leo/">Mercury in Leo</a><a href="/planet-in-sign/mercury-in-virgo/">Mercury in Virgo</a><a href="/planet-in-sign/mercury-in-libra/">Mercury in Libra</a><a href="/planet-in-sign/mercury-in-scorpio/">Mercury in Scorpio</a><a href="/planet-in-sign/mercury-in-sagittarius/">Mercury in Sagittarius</a><a href="/planet-in-sign/mercury-in-aquarius/">Mercury in Aquarius</a><a href="/planet-in-sign/mercury-in-pisces/">Mercury in Pisces</a></div>
+
+<section class="toolband">
+  <div class="wrap">
+    <div class="tb-copy">
+      <b>Your birthday, read two ways — free, 3 seconds</b>
+      <p>Sun, Moon and Rising from your birth date and city, then the Chinese Four Pillars chart nobody else shows you. No signup, nothing leaves your browser.</p>
+    </div>
+    <div class="tb-actions">
+      <a class="btn" href="/birth-chart/">Enter your birthday → see your Big Three</a>
+      <a class="btn ghost" href="/bazi-tools/">BaZi (Four Pillars) chart →</a>
+      <a class="btn ghost" href="/chart-plus/">Chart+ report — $9.99 →</a>
+    </div>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">

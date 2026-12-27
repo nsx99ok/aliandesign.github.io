@@ -37,6 +37,16 @@
   .daylist a small{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-top:2px}
   .prose h2{font-size:21px;margin:30px 0 8px}
   .prose p{color:var(--muted)}
+  .toolband{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(240,180,41,.07),transparent 75%),var(--bg-2);margin-top:44px;padding:24px 0}
+  .toolband .wrap{display:flex;gap:18px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .toolband .tb-copy{flex:1 1 320px}
+  .toolband b{font-size:18px;display:block}
+  .toolband p{margin:5px 0 0;color:var(--muted);font-size:14.5px;max-width:460px}
+  .toolband .tb-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 300px}
+  .toolband .btn{text-align:center;padding:11px 16px}
+  .toolband .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
+  .toolband .btn.ghost:hover{border-color:var(--accent-dim);color:var(--ink)}
+  @media(max-width:640px){.toolband .tb-actions{flex:1 1 100%}}
   footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;color:var(--dim);font-size:13px}
   footer a{color:var(--muted)}
 </style>
@@ -61,7 +71,27 @@
 <h1>Zodiac compatibility</h1>
 <p class="lede">Every sign pair, explained — 78 readings based on element match and the angle between the two signs on the zodiac wheel.</p>
 <div class="prose"><h2>Aries ♈ compatibility</h2></div><div class="dates"><a href="/compatibility/aries-taurus/">Aries + Taurus</a><a href="/compatibility/aries-gemini/">Aries + Gemini</a><a href="/compatibility/aries-cancer/">Aries + Cancer</a><a href="/compatibility/aries-leo/">Aries + Leo</a><a href="/compatibility/aries-virgo/">Aries + Virgo</a><a href="/compatibility/aries-libra/">Aries + Libra</a><a href="/compatibility/aries-scorpio/">Aries + Scorpio</a><a href="/compatibility/aries-sagittarius/">Aries + Sagittarius</a><a href="/compatibility/aries-capricorn/">Aries + Capricorn</a><a href="/compatibility/aries-aquarius/">Aries + Aquarius</a><a href="/compatibility/aries-pisces/">Aries + Pisces</a></div><div class="prose"><h2>Taurus ♉ compatibility</h2></div><div class="dates"><a href="/compatibility/taurus-gemini/">Taurus + Gemini</a><a href="/compatibility/taurus-cancer/">Taurus + Cancer</a><a href="/compatibility/taurus-leo/">Taurus + Leo</a><a href="/compatibility/taurus-virgo/">Taurus + Virgo</a><a href="/compatibility/taurus-libra/">Taurus + Libra</a><a href="/compatibility/taurus-scorpio/">Taurus + Scorpio</a><a href="/compatibility/taurus-sagittarius/">Taurus + Sagittarius</a><a href="/compatibility/taurus-capricorn/">Taurus + Capricorn</a><a href="/compatibility/taurus-aquarius/">Taurus + Aquarius</a><a href="/compatibility/taurus-pisces/">Taurus + Pisces</a></div><div class="prose"><h2>Gemini ♊ compatibility</h2></div><div class="dates"><a href="/compatibility/gemini-cancer/">Gemini + Cancer</a><a href="/compatibility/gemini-leo/">Gemini + Leo</a><a href="/compatibility/gemini-virgo/">Gemini + Virgo</a><a href="/compatibility/gemini-libra/">Gemini + Libra</a><a href="/compatibility/gemini-scorpio/">Gemini + Scorpio</a><a href="/compatibility/gemini-sagittarius/">Gemini + Sagittarius</a><a href="/compatibility/gemini-capricorn/">Gemini + Capricorn</a><a href="/compatibility/gemini-aquarius/">Gemini + Aquarius</a><a href="/compatibility/gemini-pisces/">Gemini + Pisces</a></div><div class="prose"><h2>Cancer ♋ compatibility</h2></div><div class="dates"><a href="/compatibility/cancer-leo/">Cancer + Leo</a><a href="/compatibility/cancer-virgo/">Cancer + Virgo</a><a href="/compatibility/cancer-libra/">Cancer + Libra</a><a href="/compatibility/cancer-scorpio/">Cancer + Scorpio</a><a href="/compatibility/cancer-sagittarius/">Cancer + Sagittarius</a><a href="/compatibility/cancer-capricorn/">Cancer + Capricorn</a><a href="/compatibility/cancer-aquarius/">Cancer + Aquarius</a><a href="/compatibility/cancer-pisces/">Cancer + Pisces</a></div><div class="prose"><h2>Leo ♌ compatibility</h2></div><div class="dates"><a href="/compatibility/leo-virgo/">Leo + Virgo</a><a href="/compatibility/leo-libra/">Leo + Libra</a><a href="/compatibility/leo-scorpio/">Leo + Scorpio</a><a href="/compatibility/leo-sagittarius/">Leo + Sagittarius</a><a href="/compatibility/leo-capricorn/">Leo + Capricorn</a><a href="/compatibility/leo-aquarius/">Leo + Aquarius</a><a href="/compatibility/leo-pisces/">Leo + Pisces</a></div><div class="prose"><h2>Virgo ♍ compatibility</h2></div><div class="dates"><a href="/compatibility/virgo-libra/">Virgo + Libra</a><a href="/compatibility/virgo-scorpio/">Virgo + Scorpio</a><a href="/compatibility/virgo-sagittarius/">Virgo + Sagittarius</a><a href="/compatibility/virgo-capricorn/">Virgo + Capricorn</a><a href="/compatibility/virgo-aquarius/">Virgo + Aquarius</a><a href="/compatibility/virgo-pisces/">Virgo + Pisces</a></div><div class="prose"><h2>Libra ♎ compatibility</h2></div><div class="dates"><a href="/compatibility/libra-scorpio/">Libra + Scorpio</a><a href="/compatibility/libra-sagittarius/">Libra + Sagittarius</a><a href="/compatibility/libra-capricorn/">Libra + Capricorn</a><a href="/compatibility/libra-aquarius/">Libra + Aquarius</a><a href="/compatibility/libra-pisces/">Libra + Pisces</a></div><div class="prose"><h2>Scorpio ♏ compatibility</h2></div><div class="dates"><a href="/compatibility/scorpio-sagittarius/">Scorpio + Sagittarius</a><a href="/compatibility/scorpio-capricorn/">Scorpio + Capricorn</a><a href="/compatibility/scorpio-aquarius/">Scorpio + Aquarius</a><a href="/compatibility/scorpio-pisces/">Scorpio + Pisces</a></div><div class="prose"><h2>Sagittarius ♐ compatibility</h2></div><div class="dates"><a href="/compatibility/sagittarius-capricorn/">Sagittarius + Capricorn</a><a href="/compatibility/sagittarius-aquarius/">Sagittarius + Aquarius</a><a href="/compatibility/sagittarius-pisces/">Sagittarius + Pisces</a></div><div class="prose"><h2>Capricorn ♑ compatibility</h2></div><div class="dates"><a href="/compatibility/capricorn-aquarius/">Capricorn + Aquarius</a><a href="/compatibility/capricorn-pisces/">Capricorn + Pisces</a></div><div class="prose"><h2>Aquarius ♒ compatibility</h2></div><div class="dates"><a href="/compatibility/aquarius-pisces/">Aquarius + Pisces</a></div><div class="prose"><h2>Pisces ♓ compatibility</h2></div><div class="dates"></div>
+<div class="cta">
+  <b>Compatibility is more than your Sun sign</b>
+  <p>Your Moon and Rising signs carry as much relationship weight as the Sun. Enter your birthday once — the free calculator shows your Big Three in about 3 seconds.</p>
+  <a class="btn" href="/birth-chart/">Enter your birthday → see your Big Three (free)</a>
+</div>
+
 <div class="prose"><p><a href="/zodiac-sign/">← All zodiac signs</a> · <a href="/birth-chart/">Birth chart calculator</a></p></div>
+
+<section class="toolband">
+  <div class="wrap">
+    <div class="tb-copy">
+      <b>Your birthday, read two ways — free, 3 seconds</b>
+      <p>Sun, Moon and Rising from your birth date and city, then the Chinese Four Pillars chart nobody else shows you. No signup, nothing leaves your browser.</p>
+    </div>
+    <div class="tb-actions">
+      <a class="btn" href="/birth-chart/">Enter your birthday → see your Big Three</a>
+      <a class="btn ghost" href="/bazi-tools/">BaZi (Four Pillars) chart →</a>
+      <a class="btn ghost" href="/chart-plus/">Chart+ report — $9.99 →</a>
+    </div>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">

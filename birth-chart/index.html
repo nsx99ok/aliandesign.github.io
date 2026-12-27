@@ -49,6 +49,43 @@
   .faq q { color: var(--ink); font-weight: 600; display: block; margin: 16px 0 3px; font-size: 15.5px; quotes: none; }
   .faq q::before, .faq q::after { content: ""; }
   .faq p { margin: 0; }
+
+  /* ------ unknown birth time toggle ------ */
+  .chk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 8px; cursor: pointer; font-weight: 400; }
+  .chk input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+  input:disabled, select:disabled { opacity: .45; }
+  .big3 .card.approx .sign::after { content: " ~"; color: var(--dim); }
+  .big3 .approx-tag { display: inline-block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--fair); border: 1px solid rgba(251,191,36,.45); border-radius: 99px; padding: 1px 8px; margin-left: 6px; }
+
+  /* ------ Chinese element line ------ */
+  .cnline { margin: 4px 0 18px; }
+  .cnline .cn-k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .cnline .cn-main { font-size: 21px; font-weight: 700; margin: 6px 0 4px; letter-spacing: -.01em; }
+  .cnline .cn-main .zh { color: var(--accent); margin-right: 6px; }
+  .cnline .cn-sub { font-size: 14px; color: var(--muted); }
+  .cnline .cn-sub b { color: var(--ink); font-weight: 600; }
+  .cnline .cn-el { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 6px; }
+  .cnline .cn-el span { font-size: 12.5px; color: var(--muted); background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; }
+  .cnline .cn-el span.on { color: #141d2e; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+  .cnline .cn-link { font-size: 13.5px; }
+
+  /* ------ share block ------ */
+  .share { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; margin-top: 6px; }
+  .share canvas { width: 190px; height: 338px; border-radius: 12px; border: 1px solid var(--line); background: #0b1220; }
+  .share .share-actions { flex: 1 1 260px; }
+  .share .share-actions p { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .share button { cursor: pointer; border: 0; border-radius: 10px; padding: 11px 16px; font: inherit; font-weight: 700;
+    background: var(--accent); color: #141d2e; display: block; width: 100%; margin-bottom: 9px; }
+  .share button.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
+  .share button:hover { filter: brightness(1.06); }
+
+  /* ------ upsell ------ */
+  .upsell { margin: 18px 0 6px; padding: 18px 20px; border: 1px solid rgba(240,180,41,.35); border-radius: 14px;
+    background: linear-gradient(180deg, rgba(240,180,41,.06), transparent 70%), var(--panel); }
+  .upsell b { font-size: 17px; display: block; }
+  .upsell p { margin: 6px 0 12px; color: var(--muted); font-size: 14.5px; }
 </style>
 <script type="application/ld+json">
 {
@@ -139,8 +176,9 @@
         </div>
         <div class="field">
           <label for="bt">Birth time (local clock)</label>
-          <input type="time" id="bt" value="12:00" required>
-          <div class="hint">Unknown time? Leave 12:00 — planet signs stay correct, the Rising sign becomes approximate.</div>
+          <input type="time" id="bt" value="12:00">
+          <label class="chk" for="btunknown"><input type="checkbox" id="btunknown"> I don't know my birth time</label>
+          <div class="hint" id="bthint">Unknown time? Tick the box — your Sun, Moon and Chinese year pillar are still exact, and the Rising sign is shown as approximate.</div>
         </div>
       </div>
       <div class="calc-grid cols-2b" style="margin-top:14px">
@@ -181,6 +219,23 @@
   <section id="results">
     <div class="big3" id="big3"></div>
 
+    <div class="card cnline" id="cnline" hidden>
+      <div class="cn-k">Your Chinese reading — same birthday, second system</div>
+      <div class="cn-main" id="cnmain"></div>
+      <div class="cn-el" id="cnel"></div>
+      <div class="cn-sub" id="cnsub"></div>
+      <a class="cn-link" href="/bazi-tools/">See your full BaZi chart (four pillars) →</a>
+    </div>
+
+    <div class="card share" id="share" hidden>
+      <canvas id="sharecanvas" width="1080" height="1920"></canvas>
+      <div class="share-actions">
+        <p>Your Big Three card — 1080×1920, made for an Instagram Story or TikTok.</p>
+        <button type="button" id="dlcard">Download share card (.png)</button>
+        <button type="button" class="ghost" id="copybig3">Copy my Big Three as text</button>
+      </div>
+    </div>
+
     <div class="card">
       <h3>Planets in signs</h3>
       <table class="pt" id="ptable"></table>
@@ -191,6 +246,12 @@
       <h3>Houses — whole sign</h3>
       <div class="houses" id="houses"></div>
       <div class="calc-note" id="chartmeta"></div>
+    </div>
+
+    <div class="upsell">
+      <b>Want it written out — both systems in one report?</b>
+      <p>Chart+ puts your Sun, Moon and Rising next to your four pillars, day master and five-element balance, with the cross-reference between them. Digital PDF, $9.99.</p>
+      <a class="btn" href="/chart-plus/">See Chart+ →</a>
     </div>
   </section>
 
@@ -361,6 +422,181 @@
     return { date: date, utcMs: utcMs, place: place, asc: asc, mc: mc, lat: lat, lon: lon };
   }
 
+  /* ---------------------- unknown birth time toggle ---------------------- */
+  var LASTINPUT = null, LASTCHART = null, LASTCN = null;
+  $('btunknown').addEventListener('change', function () {
+    var b = $('bt');
+    if (this.checked) { b.value = '12:00'; b.disabled = true; } else { b.disabled = false; }
+  });
+
+  /* ---------------------- Chinese element (lazy BaZi) ---------------------- */
+  var STEM_NICK = {
+    '甲': ['Jia', 'Wood', 'The Tree'], '乙': ['Yi', 'Wood', 'The Vine'],
+    '丙': ['Bing', 'Fire', 'The Sun'], '丁': ['Ding', 'Fire', 'The Candle'],
+    '戊': ['Wu', 'Earth', 'The Mountain'], '己': ['Ji', 'Earth', 'The Field'],
+    '庚': ['Geng', 'Metal', 'The Blade'], '辛': ['Xin', 'Metal', 'The Jewel'],
+    '壬': ['Ren', 'Water', 'The Ocean'], '癸': ['Gui', 'Water', 'The Rain']
+  };
+  var EL_ORDER = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+
+  function loadBazi(cb, fail) {
+    if (window.BaZi && window.Solar) { cb(); return; }
+    var s1 = document.createElement('script');
+    s1.src = '/bazi-tools/assets/lunar.js';
+    s1.onload = function () {
+      var s2 = document.createElement('script');
+      s2.src = '/bazi-tools/assets/bazi.js';
+      s2.onload = cb;
+      s2.onerror = fail;
+      document.head.appendChild(s2);
+    };
+    s1.onerror = fail;
+    document.head.appendChild(s1);
+  }
+
+  function renderChina(chart) {
+    var inp = LASTINPUT;
+    if (!inp) return;
+    var dp = inp.date.split('-').map(Number), tp = inp.time.split(':').map(Number);
+    loadBazi(function () {
+      var res;
+      try {
+        res = window.BaZi.compute({ year: dp[0], month: dp[1], day: dp[2], hour: tp[0], minute: tp[1] });
+      } catch (err) { return; }
+      LASTCN = res;
+      var dm = res.dayMaster, nick = STEM_NICK[dm.gan] || [dm.pinyin, dm.element, ''];
+      $('cnmain').innerHTML = '<span class="zh">' + dm.gan + '</span>' + nick[0] + ' ' + dm.element +
+        ' — &ldquo;' + nick[2] + '&rdquo;<span style="font-weight:400;color:var(--muted);font-size:15px"> day master</span>';
+
+      var el = '';
+      EL_ORDER.forEach(function (k) {
+        var n = res.elements[k] || 0;
+        el += '<span class="' + (n > 0 ? 'on' : '') + '">' + k + ' ' + n + '</span>';
+      });
+      $('cnel').innerHTML = el;
+
+      var yp = res.pillars[0];
+      var sub = 'Year pillar <b>' + yp.gan + ' ' + yp.ganPinyin + ' ' + yp.ganElement + '</b> / ' +
+        '<b>' + yp.animal + '</b>' + (inp.unknown ? ' · hour pillar needs your birth time' : '');
+      if (!inp.unknown) {
+        var hp = res.pillars[3];
+        sub += ' · Hour pillar <b>' + hp.gan + ' ' + hp.ganPinyin + ' ' + hp.ganElement + '</b> / <b>' + hp.animal + '</b>';
+      }
+      $('cnsub').innerHTML = sub;
+      $('cnline').hidden = false;
+      drawShareCard(chart);
+    }, function () {
+      $('cnline').hidden = true;
+    });
+  }
+
+  /* ---------------------- share card 1080x1920 ---------------------- */
+  function drawShareCard(chart) {
+    var c = $('sharecanvas');
+    if (!c || !c.getContext) return;
+    var x = c.getContext('2d'), W = 1080, H = 1920;
+    var g = x.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#0b1220'); g.addColorStop(.55, '#141f36'); g.addColorStop(1, '#0b1220');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    var rg = x.createRadialGradient(W / 2, -260, 40, W / 2, -260, 1000);
+    rg.addColorStop(0, 'rgba(240,180,41,.28)'); rg.addColorStop(1, 'rgba(240,180,41,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(240,180,41,.38)'; x.lineWidth = 3;
+    x.strokeRect(54, 54, W - 108, H - 108);
+
+    x.textAlign = 'center';
+    x.fillStyle = '#f0b429';
+    x.font = '600 33px Georgia, serif';
+    x.fillText('✦  ASTROALIGNED', W / 2, 186);
+    x.fillStyle = 'rgba(233,239,248,.5)';
+    x.font = '400 27px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+    x.fillText('MY BIG THREE', W / 2, 250);
+
+    var rows = [
+      ['SUN', chart.place.Sun.lon],
+      ['MOON', chart.place.Moon.lon],
+      ['RISING', chart.asc]
+    ];
+    var y = 470;
+    rows.forEach(function (r) {
+      x.fillStyle = 'rgba(240,180,41,.85)';
+      x.font = '600 30px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+      x.fillText(r[0] + (r[0] === 'RISING' && LASTINPUT && LASTINPUT.unknown ? '  (approx.)' : ''), W / 2, y);
+      x.fillStyle = '#e9eff8';
+      x.font = 'bold 132px Georgia, serif';
+      x.fillText(signName(r[1]), W / 2, y + 132);
+      x.fillStyle = 'rgba(144,164,192,.9)';
+      x.font = '400 32px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+      x.fillText(signGlyph(r[1]) + '  ' + fmtDeg(r[1]), W / 2, y + 190);
+      y += 300;
+    });
+
+    // Chinese line
+    var cn = LASTCN;
+    if (cn) {
+      var dm = cn.dayMaster, nick = STEM_NICK[dm.gan] || [dm.pinyin, dm.element, ''];
+      x.strokeStyle = 'rgba(240,180,41,.3)'; x.lineWidth = 2;
+      x.beginPath(); x.moveTo(220, y - 60); x.lineTo(W - 220, y - 60); x.stroke();
+      x.fillStyle = '#f0b429';
+      x.font = '600 28px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+      x.fillText('CHINESE READING', W / 2, y - 6);
+      x.fillStyle = '#e9eff8';
+      x.font = 'bold 64px Georgia, serif';
+      x.fillText(dm.gan + ' ' + nick[0] + ' ' + dm.element, W / 2, y + 74);
+      x.fillStyle = 'rgba(144,164,192,.95)';
+      x.font = '400 30px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+      x.fillText('“' + nick[2] + '” · day master', W / 2, y + 124);
+      var tally = '';
+      EL_ORDER.forEach(function (k) { tally += k + ' ' + (cn.elements[k] || 0) + (k === 'Water' ? '' : '  ·  '); });
+      x.font = '400 24px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+      x.fillStyle = 'rgba(100,116,139,.95)';
+      x.fillText(tally, W / 2, y + 172);
+    }
+
+    x.fillStyle = '#f0b429';
+    x.font = '600 40px Georgia, serif';
+    x.fillText('aliandesign.com/birth-chart', W / 2, H - 130);
+    x.fillStyle = 'rgba(144,164,192,.6)';
+    x.font = '400 24px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+    x.fillText('free · no signup', W / 2, H - 86);
+    $('share').hidden = false;
+  }
+
+  $('dlcard').addEventListener('click', function () {
+    var c = $('sharecanvas');
+    c.toBlob(function (blob) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'my-big-three.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    }, 'image/png');
+  });
+
+  $('copybig3').addEventListener('click', function () {
+    if (!LASTCHART) return;
+    var t = 'Sun ' + signName(LASTCHART.place.Sun.lon) + ' · Moon ' + signName(LASTCHART.place.Moon.lon) +
+      ' · Rising ' + signName(LASTCHART.asc);
+    if (LASTCN) {
+      var dm = LASTCN.dayMaster, nick = STEM_NICK[dm.gan] || [dm.pinyin, dm.element, ''];
+      t += ' — and in Chinese astrology my day master is ' + dm.gan + ' ' + nick[0] + ' ' + dm.element + ' (“' + nick[2] + '”)';
+    }
+    t += '. Get yours free → aliandesign.com/birth-chart';
+    var btn = this, old = btn.textContent;
+    function done() { btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = old; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function () { fallbackCopy(t); done(); });
+    } else { fallbackCopy(t); done(); }
+  });
+
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
   /* ------------------------------ render ------------------------------ */
   function signName(lon) { return SIGNS[signIndex(lon)][0]; }
   function signGlyph(lon) { return SIGNS[signIndex(lon)][1]; }
@@ -368,14 +604,15 @@
   function render(chart) {
     // big three
     var sun = chart.place.Sun.lon, moon = chart.place.Moon.lon, asc = chart.asc;
+    var unknown = !!(LASTINPUT && LASTINPUT.unknown);
     var cards = [
-      { role: 'Sun sign', lon: sun },
-      { role: 'Moon sign', lon: moon },
-      { role: 'Rising sign', lon: asc }
+      { role: 'Sun sign', lon: sun, approx: false },
+      { role: 'Moon sign', lon: moon, approx: false },
+      { role: 'Rising sign', lon: asc, approx: unknown }
     ];
     $('big3').innerHTML = cards.map(function (c) {
-      return '<div class="card"><span class="glyph">' + signGlyph(c.lon) + '</span>' +
-        '<div class="role">' + c.role + '</div>' +
+      return '<div class="card' + (c.approx ? ' approx' : '') + '"><span class="glyph">' + signGlyph(c.lon) + '</span>' +
+        '<div class="role">' + c.role + (c.approx ? '<span class="approx-tag">approx.</span>' : '') + '</div>' +
         '<div class="sign">' + signName(c.lon) + '</div>' +
         '<div class="deg">' + fmtDeg(c.lon) + '</div></div>';
     }).join('');
@@ -403,13 +640,22 @@
       ' · Whole sign houses';
 
     $('results').className = 'on';
+    LASTCHART = chart;
+    LASTCN = null;
+    $('cnline').hidden = true;
+    $('share').hidden = true;
+    drawShareCard(chart);
+    renderChina(chart);
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ------------------------------ submit ------------------------------ */
   $('f').addEventListener('submit', function (e) {
     e.preventDefault();
-    var dstr = $('bd').value, tstr = $('bt').value || '12:00';
+    var dstr = $('bd').value;
+    var unknown = $('btunknown').checked;
+    var tstr = unknown ? '12:00' : ($('bt').value || '12:00');
+    LASTINPUT = { date: dstr, time: tstr, unknown: unknown };
     var lat = parseFloat($('lat').value), lon = parseFloat($('lon').value);
     if (!dstr || isNaN(lat) || isNaN(lon)) {
       $('cityhint').textContent = 'Please pick a birth city (or enter latitude, longitude and UTC offset).';
