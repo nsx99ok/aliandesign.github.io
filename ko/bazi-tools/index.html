@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사주팔자 계산기 — 무료 사주 풀이·십신·오행</title>
+<meta name="description" content="무료 사주팔자 계산기. 경도 기반 진태양시 보정, 십신, 지장간, 오행 개수를 브라우저에서 바로 계산합니다. 회원가입 없음, 광고 없음.">
+<link rel="canonical" href="https://aliandesign.com/ko/bazi-tools/">
+<link rel="alternate" hreflang="ko" href="https://aliandesign.com/ko/bazi-tools/">
+<link rel="alternate" hreflang="en" href="https://aliandesign.com/bazi-tools/">
+<link rel="alternate" hreflang="zh-Hans" href="https://aliandesign.com/zh/bazi-tools/">
+<link rel="alternate" hreflang="zh-Hant" href="https://aliandesign.com/zh-tw/bazi-tools/">
+<link rel="alternate" hreflang="ja" href="https://aliandesign.com/ja/bazi-tools/">
+<link rel="alternate" hreflang="x-default" href="https://aliandesign.com/bazi-tools/">
+<link rel="stylesheet" href="/bazi-tools/assets/style.css">
+<style>
+  :root {
+    --wx-wood:  #4ade80;
+    --wx-fire:  #f87171;
+    --wx-earth: #d6a75c;
+    --wx-metal: #cbd5e1;
+    --wx-water: #60a5fa;
+  }
+  .bazi-form { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12.5px; color: var(--muted); letter-spacing: .02em; text-transform: uppercase; font-weight: 600; }
+  .field input, .field select {
+    background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 9px; padding: 10px 11px; font-size: 15px; font-family: inherit; width: 100%;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--accent-dim); border-color: var(--accent); }
+  .field .hint { font-size: 11.5px; color: var(--dim); line-height: 1.4; }
+  .btn-go {
+    background: var(--accent); color: #10151f; border: 0; border-radius: 9px;
+    padding: 12px 20px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-go:hover { filter: brightness(1.08); }
+
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0; }
+  @media (max-width: 620px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+  .pillar {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 10px; text-align: center;
+  }
+  .pillar .plabel { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .pillar .gz { font-size: 34px; line-height: 1.25; margin: 8px 0 2px; font-weight: 600; letter-spacing: .04em; }
+  .pillar .py { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .pillar .god { font-size: 12.5px; color: var(--accent); font-weight: 600; }
+  .pillar .god-en { font-size: 11.5px; color: var(--muted); }
+  .pillar .animal { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+  .pillar .hidden { font-size: 11.5px; color: var(--dim); margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 7px; }
+
+  .wx-wood  { color: var(--wx-wood); }
+  .wx-fire  { color: var(--wx-fire); }
+  .wx-earth { color: var(--wx-earth); }
+  .wx-metal { color: var(--wx-metal); }
+  .wx-water { color: var(--wx-water); }
+
+  .dm-box { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 16px 18px; margin: 16px 0; }
+  .dm-box .dm-title { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); font-weight: 700; margin-bottom: 8px; }
+  .dm-box .dm-main { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+  .dm-box p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; }
+
+  .wx-bars { display: grid; gap: 9px; margin: 14px 0; }
+  .wx-row { display: grid; grid-template-columns: 78px 1fr 34px; gap: 10px; align-items: center; font-size: 13.5px; }
+  .wx-track { background: var(--panel-2); border-radius: 6px; height: 15px; overflow: hidden; }
+  .wx-fill { height: 100%; border-radius: 6px; transition: width .45s ease; }
+  .wx-count { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  table.terms { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+  table.terms th, table.terms td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.terms th { color: var(--dim); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  table.terms td.zh { font-size: 16px; color: var(--accent); white-space: nowrap; }
+
+  .note { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; font-size: 13.5px; color: var(--muted); margin: 14px 0; }
+  .note strong { color: var(--ink); }
+  .err { background: #3a1a1a; border: 1px solid #7f2b2b; color: #ffc9c9; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+  .hidden-init { display: none; }
+  .copy-line { font-size: 12.5px; color: var(--dim); margin-top: 12px; }
+  .lang-switch { margin: 14px 0 0; }
+  .lang-switch a { margin-right: 6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "사주팔자 계산기",
+  "url": "https://aliandesign.com/ko/bazi-tools/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Runs entirely in the browser; JavaScript required.",
+  "description": "무료 사주팔자 계산기: 경도 기반 진태양시 보정, 십신, 지장간, 오행 개수.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="사주 도구">
+<meta property="og:title" content="사주팔자 계산기 — 무료 사주 풀이·십신·오행">
+<meta property="og:description" content="무료 사주팔자 계산기. 경도 기반 진태양시 보정, 십신, 지장간, 오행 개수를 브라우저에서 바로 계산합니다. 회원가입 없음, 광고 없음.">
+<meta property="og:url" content="https://aliandesign.com/ko/bazi-tools/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="사주팔자 계산기 — 무료 사주 풀이·십신·오행">
+<meta name="twitter:description" content="무료 사주팔자 계산기. 경도 기반 진태양시 보정, 십신, 지장간, 오행 개수를 브라우저에서 바로 계산합니다. 회원가입 없음, 광고 없음.">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">☯</span> 사주 도구</a>
+    <nav class="site-nav">
+      <a href="./">사주 계산</a>
+      <a href="#terms">용어 사전</a>
+      <a href="#solar-time">진태양시</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="copy-line lang-switch"><a href="/bazi-tools/">English</a> | <a href="/zh/bazi-tools/">简体中文</a> | <a href="/zh-tw/bazi-tools/">繁體中文</a> | <a href="/ja/bazi-tools/">日本語</a> | <strong>한국어</strong></p>
+
+  <section class="hero" style="padding:30px 0 6px">
+    <h1>사주팔자 계산기</h1>
+    <p class="lede">사주팔자(八字)를 브라우저에서 계산합니다. 가입도 광고도 없고, 시각을 반올림하지 않습니다 — 출생지의 <em>경도</em>를 알면 시주가 진태양시로 보정됩니다. 시간 경계 부근에 태어난 사람은 이 보정으로 읽는 법이 달라집니다.</p>
+  </section>
+
+  <section class="panel" style="padding:20px">
+    <form class="bazi-form" id="f">
+      <div class="field">
+        <label for="bd">생년월일</label>
+        <input type="date" id="bd" required min="1900-01-01" max="2100-12-31">
+      </div>
+      <div class="field">
+        <label for="bt">출생 시각(시계)</label>
+        <input type="time" id="bt" required value="12:00">
+        <div class="hint">출생신고서에 적힌 현지 시각.</div>
+      </div>
+      <div class="field">
+        <label for="lon">경도 <span style="color:var(--dim)">선택</span></label>
+        <input type="number" id="lon" step="0.01" min="-180" max="180" placeholder="106.4">
+        <div class="hint">동경은 +, 서경은 −. 입력하면 진태양시 보정이 켜집니다.</div>
+      </div>
+      <div class="field">
+        <label for="sect">야자시(23:00–23:59)</label>
+        <select id="sect">
+          <option value="1" selected>다음 날로</option>
+          <option value="2">같은 날로</option>
+        </select>
+        <div class="hint">유파마다 다릅니다. 바꿔서 두 가지를 비교해 보세요.</div>
+      </div>
+      <div class="field" style="grid-column: 1 / -1">
+        <button type="submit" class="btn-go">사주 뽑기</button>
+      </div>
+    </form>
+    <p class="copy-line">모든 계산은 기기 안에서 끝나며, 좌표와 날짜는 어디에도 전송되지 않습니다.</p>
+  </section>
+
+  <section id="out" class="hidden-init"></section>
+
+  <section id="upsell" style="margin:22px 0 0;padding:18px 20px;border:1px solid rgba(240,180,41,.35);border-radius:14px;background:linear-gradient(180deg,rgba(240,180,41,.06),transparent 70%),var(--panel)">
+    <b style="font-size:17px">같은 생일, 두 번째 체계</b>
+    <p class="muted" style="margin:6px 0 12px">사주는 절반입니다. 나머지 절반은 서양 점성술 — 같은 생년월일, 시각, 도시로 태양·달·상승궁이 나옵니다.</p>
+    <a class="btn-go" href="/birth-chart/" style="display:inline-block;text-decoration:none">태양·달·상승궁 무료로 보기 →</a>
+    <a class="btn-go" href="/chart-plus/" style="display:inline-block;text-decoration:none;margin-left:8px">Chart+ 리포트 — $9.99 →</a>
+  </section>
+
+  <section id="solar-time" style="margin-top:34px">
+    <h2>경도가 시주를 바꾸는 이유</h2>
+    <p class="muted">사주는 하루를 태양 기준의 열두 시진으로 나눕니다. 시간대(time zone) 기준이 아닙니다. 중국은 전국이 같은 표준시(UTC+8, 동경 120도)를 쓰기 때문에, 징시(동경 106.4도)에서 03:30에 태어났다면 진태양시로는 약 54분 이른 02:36 — <em>축(丑)</em>시이고 <em>인(寅)</em>시가 아닙니다. 일주는 그대로지만 시주와 그 십신은 달라집니다.</p>
+    <div class="note">
+      <strong>이 계산기가 하는 것:</strong> (경도 − 120) × 4분으로 시계 시각을 보정하고, 자정을 넘으면 날짜도 넘깁니다.<br>
+      <strong>일부러 하지 않는 것:</strong> 균시차(1년에 최대 ±16분, 출생 시각이 그 정도로 정확할 때만 의미). 서머타임도 적용하지 않습니다 — 기록된 시계 시각을 넣고, 경도는 출생지에 맞추세요.
+    </div>
+  </section>
+
+  <section id="terms" style="margin-top:34px">
+    <h2>십신 — 한자, 병음, 영어</h2>
+    <p class="muted">영어 사주 자료는 십신 번역이 제각각입니다. 아래 각 항목에는 한자와 병음이 함께 있어 중국어 원문과 대조할 수 있습니다.</p>
+    <div id="termTable"></div>
+  </section>
+
+  <section style="margin-top:34px">
+    <h2>이 계산기가 하지 않는 것</h2>
+    <p class="muted">사주를 계산할 뿐입니다. 신강·신약을 판정하지 않고, 용신의 순위를 매기지 않고, 길흉을 예측하지 않습니다. 그건 유파마다 견해가 갈리는 해석의 층이고, 유파 하나를 조용히 고르는 계산기는 판단을 산수 속에 숨기는 것입니다. 숫자는 검증할 수 있고, 읽는 몫은 당신에게 있습니다.</p>
+  </section>
+  <section id="reading" style="margin-top:34px">
+    <h2>읽는 것은 당신의 몫 — 우리 것을 빌려도 됩니다</h2>
+    <p class="muted">위 문장은 겸손이 아니라 경계선입니다. 계산기는 사주를 낼 수 있지만 그 사주가 <em>무슨 뜻인지</em> 결정할 수는 없습니다. 우리는 그 결정을 매주 대신 내립니다 — 당신 사주에서 실제로 일하는 오행이 무엇인지, 이번 달의 간지가 무엇을 바꾸는지, 같은 순간이 서양 점성술에서는 어떻게 보이는지. 같은 순간, 두 체계, 이메일 한 통.</p>
+    <form id="subForm" style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px">
+      <input type="email" id="subEmail" placeholder="you@example.com" style="flex:1 1 240px;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font-size:15px" />
+      <button type="submit" class="btn-go">매주 해석 이메일 받기</button>
+    </form>
+    <p class="muted" style="font-size:13.5px">주 1회, 무료. 주소를 팔지 않으며, 위 계산기는 가입 없이도 오프라인에서도 계속 작동합니다.</p>
+    <p class="muted" style="font-size:13px">또는 <strong>hello@aliandesign.com</strong>으로 직접 메일을 — 사람이 답장합니다.</p>
+    <script>
+    (function(){
+      var f=document.getElementById('subForm');
+      if(!f) return;
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var em=(document.getElementById('subEmail').value||'').trim();
+        var sub=encodeURIComponent("주간 사주 해석 — 구독");
+        var body=encodeURIComponent('주간 해석을 구독하고 싶습니다.\n'+(em?('\\n'+em+'\\n'):'')+'\\n'+(document.getElementById('bd')?document.getElementById('bd').value:'')+' '+(document.getElementById('bt')?document.getElementById('bt').value:''));
+        window.location.href='mailto:hello@aliandesign.com?subject='+sub+'&body='+body;
+      });
+    })();
+    </script>
+  </section>
+
+</main>
+
+<footer style="border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px">
+  <div class="wrap" style="color:var(--dim);font-size:13px">
+    사주 도구 — 무료, 오프라인 사용 가능한 사주 유틸리티. 역법 엔진: lunar-javascript (MIT).
+  </div>
+</footer>
+
+<script src="/bazi-tools/assets/lunar.js"></script>
+<script src="/bazi-tools/assets/bazi.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = {"s": {"chartH": "내 사주", "lunarLine": "음력 {lunar} · 띠 <strong>{zodiac}</strong>", "dmTitle": "일간 · 日主", "dmPara": "일간은 사주 전체의 기준점입니다. 나머지 일곱 글자는 모두 이 글자와의 관계로 설명됩니다. {pol} {el} 일간은 태어난 계절과 견주어 읽어야 합니다 — 그래서 이 페이지는 수치만 보여주고 판단은 당신에게 맡깁니다.", "elementCountH": "오행 개수 (여덟 글자)", "missing": "여덟 글자에 없는 오행: <strong>{list}</strong>.", "missingNone": "여덟 글자에 오행이 모두 있습니다.", "elementCountNote": "明字의 천간·지지를 각 1점으로 셉니다. 지지의 지장간은 위 각 주에 표시했고 여기서 중복 계산하지 않았습니다.", "tenGodsH": "주별 십신", "thPillar": "주", "thZh": "한자", "thPinyin": "병음", "thEn": "영어", "thMean": "뜻", "tenGodNote": "지지 관계(지장간)와 대운은 이 버전에 없습니다 — 이 페이지는 생년월일로 검증 가능한 것만 보여줍니다.", "branchGods": "지지 십신: ", "solarApplied": "진태양시 적용: {min}분 → <strong>{time}</strong> ({date}) 기준으로 다시 계산했습니다.", "solarNone": "경도가 없어 입력한 시계 시각 그대로 계산했습니다. 출생지 경도를 넣으면 시주가 변하는지 확인할 수 있습니다.", "errDate": "생년월일을 입력하세요.", "errInvalidDate": "날짜가 유효하지 않습니다", "errInvalidTime": "시각이 유효하지 않습니다", "errLunar": "lunar.js가 로드되지 않았습니다", "subSubject": "주간 사주 해석 — 구독"}, "label": {"Year": "년", "Month": "월", "Day": "일", "Hour": "시"}, "animal": {"Rat": "쥐", "Ox": "소", "Tiger": "호랑이", "Rabbit": "토끼", "Dragon": "용", "Snake": "뱀", "Horse": "말", "Goat": "양", "Monkey": "원숭이", "Rooster": "닭", "Dog": "개", "Pig": "돼지"}, "pol": {"Yang": "양", "Yin": "음"}, "elem": {"Wood": "목", "Fire": "화", "Earth": "토", "Metal": "금", "Water": "수"}, "zodiac": {"鼠": "쥐", "牛": "소", "虎": "호랑이", "兔": "토끼", "龙": "용", "蛇": "뱀", "马": "말", "羊": "양", "猴": "원숭이", "鸡": "닭", "狗": "개", "猪": "돼지"}, "god": {"比肩": "비견", "劫财": "겁재", "食神": "식신", "伤官": "상관", "偏财": "편재", "正财": "정재", "七杀": "칠살", "正官": "정관", "偏印": "편인", "正印": "정인", "日主": "일주"}, "godMain": {"比肩": "比肩", "劫财": "劫財", "食神": "食神", "伤官": "傷官", "偏财": "偏財", "正财": "正財", "七杀": "七殺", "正官": "正官", "偏印": "偏印", "正印": "正印", "日主": "日主"}, "godSub": {"比肩": "비견", "劫财": "겁재", "食神": "식신", "伤官": "상관", "偏财": "편재", "正财": "정재", "七杀": "칠살", "正官": "정관", "偏印": "편인", "正印": "정인", "日主": "일주"}, "meaning": {"比肩": "같은 오행, 같은 음양. 자립, 형제, 경쟁.", "劫财": "같은 오행, 반대 음양. 대담함, 나눔, 지출.", "食神": "내가 낳는 것. 즐김, 창의성, 꾸준한 산출.", "伤官": "권위에 맞서는 산출. 재능과 표현, 때로 규칙을 견디지 못함.", "偏财": "횡재, 무역, 여러 작은 수입원. 고정 급여가 아닌 것.", "正财": "안정적으로 버는 소득. 급여나 자리 잡은 일.", "七杀": "성장을 강요하는 압박. 요구 속의 규율, 리스크를 정면으로 다룸.", "正官": "구조, 규칙, 인정받는 위치.", "偏印": "비전형적 학습, 직관, 우회하는 방법.", "正印": "정규 학습, 지원, 자격, 보호.", "日主": "일주(日柱)의 천간. 사주에서 모든 것을 이 글자에 비추어 읽습니다."}};
+  var out = document.getElementById('out');
+  var WX_COLOR = { Wood: 'var(--wx-wood)', Fire: 'var(--wx-fire)', Earth: 'var(--wx-earth)', Metal: 'var(--wx-metal)', Water: 'var(--wx-water)' };
+  var WX_ZH = { Wood: '木', Fire: '火', Earth: '土', Metal: '金', Water: '水' };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function L(k) { return (T.s && T.s[k] !== undefined) ? T.s[k] : k; }
+  function fmt(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return (o[k] === undefined || o[k] === null) ? m : o[k]; }); }
+  function labelOf(l) { return (T.label && T.label[l]) || l; }
+  function animalOf(a) { return (T.animal && T.animal[a]) || a; }
+  function elementOf(k) { return (T.elem && T.elem[k]) || k; }
+  function polOf(p) { return (T.pol && T.pol[p]) || p; }
+  function zodiacOf(z) { return (T.zodiac && T.zodiac[z]) || z; }
+  function godName(zh) {
+    if (T.god && T.god[zh]) return T.god[zh];
+    return (BaZi.TEN_GOD[zh] || {}).en || zh;
+  }
+  function godMain(zh) { return (T.godMain && T.godMain[zh]) || zh; }
+  function godSub(zh) {
+    if (T.godSub && T.godSub[zh]) return T.godSub[zh];
+    return (BaZi.TEN_GOD[zh] || {}).en || zh;
+  }
+  function elSub(k, el) { return (el === WX_ZH[k]) ? el : el + ' ' + WX_ZH[k]; }
+
+  function renderTermTable() {
+    var host = document.getElementById('termTable');
+    var rows = Object.keys(BaZi.TEN_GOD).filter(function (k) { return k !== '日主'; }).map(function (zh) {
+      var t = BaZi.TEN_GOD[zh];
+      var mean = (T.meaning && T.meaning[zh]) || BaZi.TEN_GOD_MEANING[zh] || '';
+      return '<tr><td class="zh">' + esc(godMain(zh)) + '</td><td>' + esc(t.pinyin) + '</td><td><strong>' + esc(t.en) + '</strong></td><td style="color:var(--dim)">' + esc(mean) + '</td></tr>';
+    }).join('');
+    host.innerHTML = '<table class="terms"><thead><tr><th>' + esc(L('thZh')) + '</th><th>' + esc(L('thPinyin')) + '</th><th>' + esc(L('thEn')) + '</th><th>' + esc(L('thMean')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function render(r) {
+    var dm = r.dayMaster;
+    var dmCls = 'wx-' + dm.element.toLowerCase();
+
+    var pillarsHtml = r.pillars.map(function (p) {
+      var gCls = 'wx-' + p.ganElement.toLowerCase();
+      var zCls = 'wx-' + p.zhiElement.toLowerCase();
+      var gods = (p.zhiGods || []).slice(0, 3).map(function (g) { return esc(godName(g)); }).join(' · ');
+      return '<div class="pillar">'
+        + '<div class="plabel">' + esc(labelOf(p.label)) + '</div>'
+        + '<div class="gz"><span class="' + gCls + '">' + esc(p.gan) + '</span><span class="' + zCls + '">' + esc(p.zhi) + '</span></div>'
+        + '<div class="py">' + esc(p.ganPinyin) + ' ' + esc(p.zhiPinyin) + '</div>'
+        + '<div class="god">' + esc(godMain(p.ganGod)) + '</div>'
+        + '<div class="god-en">' + esc(godSub(p.ganGod)) + '</div>'
+        + '<div class="animal">' + esc(animalOf(p.animal)) + '</div>'
+        + (gods ? '<div class="hidden">' + esc(L('branchGods')) + gods + '</div>' : '')
+        + '</div>';
+    }).join('');
+
+    var maxCount = Math.max.apply(null, Object.keys(r.elements).map(function (k) { return r.elements[k]; }).concat([1]));
+    var barsHtml = Object.keys(r.elements).map(function (k) {
+      var c = r.elements[k];
+      var w = Math.round((c / Math.max(maxCount, 8)) * 100);
+      var el = elementOf(k);
+      var sub = (el !== WX_ZH[k]) ? ' <span style="color:var(--dim)">' + WX_ZH[k] + '</span>' : '';
+      return '<div class="wx-row">'
+        + '<div class="wx-' + k.toLowerCase() + '">' + esc(el) + sub + '</div>'
+        + '<div class="wx-track"><div class="wx-fill" style="width:' + w + '%;background:' + WX_COLOR[k] + '"></div></div>'
+        + '<div class="wx-count">' + c + '</div>'
+        + '</div>';
+    }).join('');
+
+    var godsRows = r.tenGods.map(function (t) {
+      return '<tr><td>' + esc(labelOf(t.pillar)) + '</td><td class="zh" style="font-size:15px">' + esc(godMain(t.zh)) + '</td><td>' + esc(t.pinyin) + '</td><td><strong>' + esc(t.en) + '</strong></td></tr>';
+    }).join('');
+
+    var solarNote = r.solarCorrected
+      ? '<div class="note">' + fmt(L('solarApplied'), { min: r.solarCorrected.offsetMinutes, time: esc(r.solarCorrected.time), date: esc(r.solarCorrected.date) }) + '</div>'
+      : '<div class="note">' + esc(L('solarNone')) + '</div>';
+
+    var missingNote = r.missingElements.length
+      ? fmt(L('missing'), { list: r.missingElements.map(function (k) { return esc(elSub(k, elementOf(k))); }).join(', ') })
+      : esc(L('missingNone'));
+
+    out.innerHTML =
+      '<h2 style="margin-top:30px">' + esc(L('chartH')) + '</h2>'
+      + '<p class="muted" style="margin:0 0 4px">' + fmt(esc(L('lunarLine')), { lunar: esc(r.lunarText), zodiac: esc(zodiacOf(r.zodiac)) }).replace(/&lt;strong&gt;/g, '<strong>').replace(/&lt;\/strong&gt;/g, '</strong>') + '</p>'
+      + '<div class="pillars">' + pillarsHtml + '</div>'
+      + solarNote
+      + '<div class="dm-box">'
+      +   '<div class="dm-title">' + esc(L('dmTitle')) + '</div>'
+      +   '<div class="dm-main"><span class="' + dmCls + '">' + esc(dm.gan) + '</span> ' + esc(dm.pinyin) + ' — ' + esc(polOf(dm.polarity)) + ' ' + esc(elementOf(dm.element)) + ' <span style="color:var(--dim)">(' + esc(dm.elementZh) + ')</span></div>'
+      +   '<p>' + fmt(esc(L('dmPara')), { pol: esc(polOf(dm.polarity)), el: esc(elementOf(dm.element)) }) + '</p>'
+      + '</div>'
+      + '<h3>' + esc(L('elementCountH')) + '</h3>'
+      + '<div class="wx-bars">' + barsHtml + '</div>'
+      + '<div class="note">' + missingNote + ' ' + esc(L('elementCountNote')) + '</div>'
+      + '<h3>' + esc(L('tenGodsH')) + '</h3>'
+      + '<table class="terms"><thead><tr><th>' + esc(L('thPillar')) + '</th><th>' + esc(L('thZh')) + '</th><th>' + esc(L('thPinyin')) + '</th><th>' + esc(L('thEn')) + '</th></tr></thead><tbody>' + godsRows + '</tbody></table>'
+      + '<div class="note">' + esc(L('tenGodNote')) + '</div>';
+
+    out.classList.remove('hidden-init');
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bd = document.getElementById('bd').value;
+    var bt = document.getElementById('bt').value || '12:00';
+    var lonRaw = document.getElementById('lon').value;
+    var sect = parseInt(document.getElementById('sect').value, 10) || 2;
+    if (!bd) { out.className = ''; out.innerHTML = '<div class="err">' + esc(L('errDate')) + '</div>'; return; }
+    var dp = bd.split('-').map(Number);
+    var tp = bt.split(':').map(Number);
+    var opts = { year: dp[0], month: dp[1], day: dp[2], hour: tp[0], minute: tp[1], sect: sect };
+    if (lonRaw !== '' && !isNaN(parseFloat(lonRaw))) opts.longitude = parseFloat(lonRaw);
+    try {
+      var res = BaZi.compute(opts);
+      render(res);
+      window.__lastChart = res;
+    } catch (err) {
+      var m = err.message;
+      var msg = (m === 'Invalid date') ? L('errInvalidDate')
+              : (m === 'Invalid time') ? L('errInvalidTime')
+              : (m === 'lunar.js not loaded') ? L('lunarErr')
+              : m;
+      out.className = '';
+      out.innerHTML = '<div class="err">' + esc(msg === L('errLunar') ? L('errLunar') : msg) + '</div>';
+    }
+  });
+
+  renderTermTable();
+  document.getElementById('bd').value = '1990-05-15';
+})();
+</script>
+</body>
+</html>

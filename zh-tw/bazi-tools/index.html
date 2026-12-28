@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八字排盤 — 免費四柱八字計算器</title>
+<meta name="description" content="免費八字（四柱）線上排盤：按經度做真太陽時校正，給出十神、藏幹、五行數量。無需註冊、沒有廣告，全部在你的瀏覽器裡計算。">
+<link rel="canonical" href="https://aliandesign.com/zh-tw/bazi-tools/">
+<link rel="alternate" hreflang="zh-Hant" href="https://aliandesign.com/zh-tw/bazi-tools/">
+<link rel="alternate" hreflang="en" href="https://aliandesign.com/bazi-tools/">
+<link rel="alternate" hreflang="zh-Hans" href="https://aliandesign.com/zh/bazi-tools/">
+<link rel="alternate" hreflang="ja" href="https://aliandesign.com/ja/bazi-tools/">
+<link rel="alternate" hreflang="ko" href="https://aliandesign.com/ko/bazi-tools/">
+<link rel="alternate" hreflang="x-default" href="https://aliandesign.com/bazi-tools/">
+<link rel="stylesheet" href="/bazi-tools/assets/style.css">
+<style>
+  :root {
+    --wx-wood:  #4ade80;
+    --wx-fire:  #f87171;
+    --wx-earth: #d6a75c;
+    --wx-metal: #cbd5e1;
+    --wx-water: #60a5fa;
+  }
+  .bazi-form { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12.5px; color: var(--muted); letter-spacing: .02em; text-transform: uppercase; font-weight: 600; }
+  .field input, .field select {
+    background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 9px; padding: 10px 11px; font-size: 15px; font-family: inherit; width: 100%;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--accent-dim); border-color: var(--accent); }
+  .field .hint { font-size: 11.5px; color: var(--dim); line-height: 1.4; }
+  .btn-go {
+    background: var(--accent); color: #10151f; border: 0; border-radius: 9px;
+    padding: 12px 20px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-go:hover { filter: brightness(1.08); }
+
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0; }
+  @media (max-width: 620px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+  .pillar {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 10px; text-align: center;
+  }
+  .pillar .plabel { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .pillar .gz { font-size: 34px; line-height: 1.25; margin: 8px 0 2px; font-weight: 600; letter-spacing: .04em; }
+  .pillar .py { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .pillar .god { font-size: 12.5px; color: var(--accent); font-weight: 600; }
+  .pillar .god-en { font-size: 11.5px; color: var(--muted); }
+  .pillar .animal { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+  .pillar .hidden { font-size: 11.5px; color: var(--dim); margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 7px; }
+
+  .wx-wood  { color: var(--wx-wood); }
+  .wx-fire  { color: var(--wx-fire); }
+  .wx-earth { color: var(--wx-earth); }
+  .wx-metal { color: var(--wx-metal); }
+  .wx-water { color: var(--wx-water); }
+
+  .dm-box { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 16px 18px; margin: 16px 0; }
+  .dm-box .dm-title { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); font-weight: 700; margin-bottom: 8px; }
+  .dm-box .dm-main { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+  .dm-box p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; }
+
+  .wx-bars { display: grid; gap: 9px; margin: 14px 0; }
+  .wx-row { display: grid; grid-template-columns: 78px 1fr 34px; gap: 10px; align-items: center; font-size: 13.5px; }
+  .wx-track { background: var(--panel-2); border-radius: 6px; height: 15px; overflow: hidden; }
+  .wx-fill { height: 100%; border-radius: 6px; transition: width .45s ease; }
+  .wx-count { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  table.terms { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+  table.terms th, table.terms td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.terms th { color: var(--dim); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  table.terms td.zh { font-size: 16px; color: var(--accent); white-space: nowrap; }
+
+  .note { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; font-size: 13.5px; color: var(--muted); margin: 14px 0; }
+  .note strong { color: var(--ink); }
+  .err { background: #3a1a1a; border: 1px solid #7f2b2b; color: #ffc9c9; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+  .hidden-init { display: none; }
+  .copy-line { font-size: 12.5px; color: var(--dim); margin-top: 12px; }
+  .lang-switch { margin: 14px 0 0; }
+  .lang-switch a { margin-right: 6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "八字排盤計算器",
+  "url": "https://aliandesign.com/zh-tw/bazi-tools/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Runs entirely in the browser; JavaScript required.",
+  "description": "免費四柱八字計算器：真太陽時經度校正、十神、藏幹、五行數量。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="八字工具">
+<meta property="og:title" content="八字排盤 — 免費四柱八字計算器">
+<meta property="og:description" content="免費八字（四柱）線上排盤：按經度做真太陽時校正，給出十神、藏幹、五行數量。無需註冊、沒有廣告，全部在你的瀏覽器裡計算。">
+<meta property="og:url" content="https://aliandesign.com/zh-tw/bazi-tools/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="八字排盤 — 免費四柱八字計算器">
+<meta name="twitter:description" content="免費八字（四柱）線上排盤：按經度做真太陽時校正，給出十神、藏幹、五行數量。無需註冊、沒有廣告，全部在你的瀏覽器裡計算。">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">☯</span> 八字工具</a>
+    <nav class="site-nav">
+      <a href="./">排盤</a>
+      <a href="#terms">術語表</a>
+      <a href="#solar-time">真太陽時</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="copy-line lang-switch"><a href="/bazi-tools/">English</a> | <a href="/zh/bazi-tools/">简体中文</a> | <strong>繁體中文</strong> | <a href="/ja/bazi-tools/">日本語</a> | <a href="/ko/bazi-tools/">한국어</a></p>
+
+  <section class="hero" style="padding:30px 0 6px">
+    <h1>八字排盤計算器</h1>
+    <p class="lede">四柱八字，在你的瀏覽器裡算。不用註冊、沒有廣告，也不把時間取整——只要你填了出生地的<em>經度</em>，時柱就會按真太陽時校正；對很多出生在時辰交界附近的人來說，這會改變整個讀法。</p>
+  </section>
+
+  <section class="panel" style="padding:20px">
+    <form class="bazi-form" id="f">
+      <div class="field">
+        <label for="bd">出生日期</label>
+        <input type="date" id="bd" required min="1900-01-01" max="2100-12-31">
+      </div>
+      <div class="field">
+        <label for="bt">出生時間（鐘錶時間）</label>
+        <input type="time" id="bt" required value="12:00">
+        <div class="hint">出生證明上寫的當地時間。</div>
+      </div>
+      <div class="field">
+        <label for="lon">經度 <span style="color:var(--dim)">可選</span></label>
+        <input type="number" id="lon" step="0.01" min="-180" max="180" placeholder="106.4">
+        <div class="hint">東經為正，西經為負。填了才會做真太陽時校正。</div>
+      </div>
+      <div class="field">
+        <label for="sect">晚子時（23:00–23:59）</label>
+        <select id="sect">
+          <option value="1" selected>算次日</option>
+          <option value="2">算當日</option>
+        </select>
+        <div class="hint">各派說法不同，切換一下可以對比兩種排法。</div>
+      </div>
+      <div class="field" style="grid-column: 1 / -1">
+        <button type="submit" class="btn-go">排盤</button>
+      </div>
+    </form>
+    <p class="copy-line">所有計算都在本地完成，座標和日期不會離開這臺裝置。</p>
+  </section>
+
+  <section id="out" class="hidden-init"></section>
+
+  <section id="upsell" style="margin:22px 0 0;padding:18px 20px;border:1px solid rgba(240,180,41,.35);border-radius:14px;background:linear-gradient(180deg,rgba(240,180,41,.06),transparent 70%),var(--panel)">
+    <b style="font-size:17px">同一個生日，第二套體系</b>
+    <p class="muted" style="margin:6px 0 12px">四柱只是八字的一半。另一半是西佔：同樣是這個出生日期、時間、城市，你的太陽、月亮和上升。</p>
+    <a class="btn-go" href="/birth-chart/" style="display:inline-block;text-decoration:none">看你的三大主星（免費）→</a>
+    <a class="btn-go" href="/chart-plus/" style="display:inline-block;text-decoration:none;margin-left:8px">Chart+ 報告 — $9.99 →</a>
+  </section>
+
+  <section id="solar-time" style="margin-top:34px">
+    <h2>為什麼經度會改變時柱</h2>
+    <p class="muted">八字把一天分成十二個時辰，跟著太陽走，而不是跟著時區走。中國全國用同一個鐘點（東八區，以 120°E 為準），所以在靖西（106.4°E）記錄的 03:30 出生，用真太陽時其實發生在約 54 分鐘之前——02:36，落在<em>醜</em>時而不是<em>寅</em>時。日柱不變；時柱和它的十神會變。</p>
+    <div class="note">
+      <strong>這個計算器會做：</strong>用（經度 − 120）× 4 分鐘校正鐘錶時間，如果跨過午夜會順延日期。<br>
+      <strong>它故意沒做：</strong>均時差（一年內最多 ±16 分鐘，只有當出生時間精確到這種程度才有影響）。也不處理夏令時——請填實際記錄的鐘表時間，再用經度對準出生地。
+    </div>
+  </section>
+
+  <section id="terms" style="margin-top:34px">
+    <h2>十神 —— 漢字、拼音、英文</h2>
+    <p class="muted">英文八字資料對十神的譯法很不統一。下面每個詞都帶上漢字和拼音，方便你對照中文原文。</p>
+    <div id="termTable"></div>
+  </section>
+
+  <section style="margin-top:34px">
+    <h2>這個計算器不做什麼</h2>
+    <p class="muted">它只負責把盤算出來：不判斷身強身弱，不排喜用神，也不預測吉凶。這些是各派真正會分歧的解讀層，而一個悄悄替你選好流派的計算器，是把判斷藏進了算術裡。這裡的數字可以核對，怎麼讀是你的事。</p>
+  </section>
+  <section id="reading" style="margin-top:34px">
+    <h2>讀法是你的——也可以借我們的</h2>
+    <p class="muted">上面那段不是謙虛，是邊界：計算器能算出盤，但決定不了你的盤<em>意味著什麼</em>。這件事我們每週都在做——你這張盤到底是哪個五行在做事、這個月的天干地支變了什麼、以及同一個瞬間在西佔里長什麼樣。同一個時刻，兩套體系，一封信。</p>
+    <form id="subForm" style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px">
+      <input type="email" id="subEmail" placeholder="you@example.com" style="flex:1 1 240px;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font-size:15px" />
+      <button type="submit" class="btn-go">訂閱每週解讀</button>
+    </form>
+    <p class="muted" style="font-size:13.5px">每週一封，免費。我們不會賣你的郵箱，上面的計算器不開通任何註冊也能一直用、離線也能用。</p>
+    <p class="muted" style="font-size:13px">或直接寫信給 <strong>hello@aliandesign.com</strong>——回信的是人。</p>
+    <script>
+    (function(){
+      var f=document.getElementById('subForm');
+      if(!f) return;
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var em=(document.getElementById('subEmail').value||'').trim();
+        var sub=encodeURIComponent("八字每周解读 — 订阅");
+        var body=encodeURIComponent('我想订阅每周解读。\n'+(em?('\\n'+em+'\\n'):'')+'\\n'+(document.getElementById('bd')?document.getElementById('bd').value:'')+' '+(document.getElementById('bt')?document.getElementById('bt').value:''));
+        window.location.href='mailto:hello@aliandesign.com?subject='+sub+'&body='+body;
+      });
+    })();
+    </script>
+  </section>
+
+</main>
+
+<footer style="border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px">
+  <div class="wrap" style="color:var(--dim);font-size:13px">
+    八字工具 — 免費、可離線的四柱工具。曆法引擎：lunar-javascript（MIT）。
+  </div>
+</footer>
+
+<script src="/bazi-tools/assets/lunar.js"></script>
+<script src="/bazi-tools/assets/bazi.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = {"s": {"chartH": "你的八字", "lunarLine": "農曆 {lunar} · 生肖 <strong>{zodiac}</strong>", "dmTitle": "日主 · Day Master", "dmPara": "日干是全盤的參照點：其餘七個字都以它與日干的關係來界定。{pol}{el}日主要結合出生月令來讀，不能孤立地看——這也是本頁只列出數量和十神、不替你下判斷的原因。", "elementCountH": "五行數量（八個明字）", "missing": "八個明字中缺少：<strong>{list}</strong>。", "missingNone": "八個明字五行俱全。", "elementCountNote": "只統計八個明字（天干、地支各計 1 分）。地支裡的藏幹在上面的各柱中列出，這裡不重複計入。", "tenGodsH": "各柱十神", "thPillar": "柱", "thZh": "漢字", "thPinyin": "拼音", "thEn": "英文", "thMean": "釋義", "tenGodNote": "本版不含地支關係（藏幹）與大運——本頁只報告能從出生資料核對的內容。", "branchGods": "支中十神：", "solarApplied": "已按真太陽時校正：{min} 分鐘 → 按 <strong>{time}</strong>（{date}）重新計算。", "solarNone": "沒有填經度，按輸入的鐘表時間計算。填上出生地經度，可以看時柱會不會變。", "errDate": "請輸入出生日期。", "errInvalidDate": "日期無效", "errInvalidTime": "時間無效", "errLunar": "lunar.js 未載入", "subSubject": "八字每週解讀 — 訂閱"}, "label": {"Year": "年", "Month": "月", "Day": "日", "Hour": "時"}, "animal": {"Rat": "鼠", "Ox": "牛", "Tiger": "虎", "Rabbit": "兔", "Dragon": "龍", "Snake": "蛇", "Horse": "馬", "Goat": "羊", "Monkey": "猴", "Rooster": "雞", "Dog": "狗", "Pig": "豬"}, "pol": {"Yang": "陽", "Yin": "陰"}, "elem": {"Wood": "木", "Fire": "火", "Earth": "土", "Metal": "金", "Water": "水"}, "zodiac": {"鼠": "鼠", "牛": "牛", "虎": "虎", "兔": "兔", "龙": "龍", "蛇": "蛇", "马": "馬", "羊": "羊", "猴": "猴", "鸡": "雞", "狗": "狗", "猪": "豬"}, "god": {}, "godMain": {"比肩": "比肩", "劫财": "劫財", "食神": "食神", "伤官": "傷官", "偏财": "偏財", "正财": "正財", "七杀": "七殺", "正官": "正官", "偏印": "偏印", "正印": "正印", "日主": "日主"}, "godSub": {}, "meaning": {"比肩": "同我者、同性——獨立、同輩、競爭。", "劫财": "同我者、異性——果敢、分享資源、花錢。", "食神": "我所生、同性——輕鬆的產出，多指享受、才藝、穩定的輸出。", "伤官": "我所生、異性——頂撞權威的才華與表達，有時不守規矩。", "偏财": "我所克、同性——橫財、貿易、多路收入，而不是固定薪水。", "正财": "我所克、異性——穩定掙來的收入，多為薪水或成熟的事業。", "七杀": "克我者、同性——逼人成長的壓強；壓力下的紀律，正面應對風險。", "正官": "克我者、異性——結構、規則、被認可的位置。", "偏印": "生我者、同性——非常規的學習、直覺、旁門方法。", "正印": "生我者、異性——正規學習、支援、文憑、庇護。", "日主": "日柱的天干。八字裡一切都以它為參照點來讀。"}};
+  var out = document.getElementById('out');
+  var WX_COLOR = { Wood: 'var(--wx-wood)', Fire: 'var(--wx-fire)', Earth: 'var(--wx-earth)', Metal: 'var(--wx-metal)', Water: 'var(--wx-water)' };
+  var WX_ZH = { Wood: '木', Fire: '火', Earth: '土', Metal: '金', Water: '水' };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function L(k) { return (T.s && T.s[k] !== undefined) ? T.s[k] : k; }
+  function fmt(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return (o[k] === undefined || o[k] === null) ? m : o[k]; }); }
+  function labelOf(l) { return (T.label && T.label[l]) || l; }
+  function animalOf(a) { return (T.animal && T.animal[a]) || a; }
+  function elementOf(k) { return (T.elem && T.elem[k]) || k; }
+  function polOf(p) { return (T.pol && T.pol[p]) || p; }
+  function zodiacOf(z) { return (T.zodiac && T.zodiac[z]) || z; }
+  function godName(zh) {
+    if (T.god && T.god[zh]) return T.god[zh];
+    return (BaZi.TEN_GOD[zh] || {}).en || zh;
+  }
+  function godMain(zh) { return (T.godMain && T.godMain[zh]) || zh; }
+  function godSub(zh) {
+    if (T.godSub && T.godSub[zh]) return T.godSub[zh];
+    return (BaZi.TEN_GOD[zh] || {}).en || zh;
+  }
+  function elSub(k, el) { return (el === WX_ZH[k]) ? el : el + ' ' + WX_ZH[k]; }
+
+  function renderTermTable() {
+    var host = document.getElementById('termTable');
+    var rows = Object.keys(BaZi.TEN_GOD).filter(function (k) { return k !== '日主'; }).map(function (zh) {
+      var t = BaZi.TEN_GOD[zh];
+      var mean = (T.meaning && T.meaning[zh]) || BaZi.TEN_GOD_MEANING[zh] || '';
+      return '<tr><td class="zh">' + esc(godMain(zh)) + '</td><td>' + esc(t.pinyin) + '</td><td><strong>' + esc(t.en) + '</strong></td><td style="color:var(--dim)">' + esc(mean) + '</td></tr>';
+    }).join('');
+    host.innerHTML = '<table class="terms"><thead><tr><th>' + esc(L('thZh')) + '</th><th>' + esc(L('thPinyin')) + '</th><th>' + esc(L('thEn')) + '</th><th>' + esc(L('thMean')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function render(r) {
+    var dm = r.dayMaster;
+    var dmCls = 'wx-' + dm.element.toLowerCase();
+
+    var pillarsHtml = r.pillars.map(function (p) {
+      var gCls = 'wx-' + p.ganElement.toLowerCase();
+      var zCls = 'wx-' + p.zhiElement.toLowerCase();
+      var gods = (p.zhiGods || []).slice(0, 3).map(function (g) { return esc(godName(g)); }).join(' · ');
+      return '<div class="pillar">'
+        + '<div class="plabel">' + esc(labelOf(p.label)) + '</div>'
+        + '<div class="gz"><span class="' + gCls + '">' + esc(p.gan) + '</span><span class="' + zCls + '">' + esc(p.zhi) + '</span></div>'
+        + '<div class="py">' + esc(p.ganPinyin) + ' ' + esc(p.zhiPinyin) + '</div>'
+        + '<div class="god">' + esc(godMain(p.ganGod)) + '</div>'
+        + '<div class="god-en">' + esc(godSub(p.ganGod)) + '</div>'
+        + '<div class="animal">' + esc(animalOf(p.animal)) + '</div>'
+        + (gods ? '<div class="hidden">' + esc(L('branchGods')) + gods + '</div>' : '')
+        + '</div>';
+    }).join('');
+
+    var maxCount = Math.max.apply(null, Object.keys(r.elements).map(function (k) { return r.elements[k]; }).concat([1]));
+    var barsHtml = Object.keys(r.elements).map(function (k) {
+      var c = r.elements[k];
+      var w = Math.round((c / Math.max(maxCount, 8)) * 100);
+      var el = elementOf(k);
+      var sub = (el !== WX_ZH[k]) ? ' <span style="color:var(--dim)">' + WX_ZH[k] + '</span>' : '';
+      return '<div class="wx-row">'
+        + '<div class="wx-' + k.toLowerCase() + '">' + esc(el) + sub + '</div>'
+        + '<div class="wx-track"><div class="wx-fill" style="width:' + w + '%;background:' + WX_COLOR[k] + '"></div></div>'
+        + '<div class="wx-count">' + c + '</div>'
+        + '</div>';
+    }).join('');
+
+    var godsRows = r.tenGods.map(function (t) {
+      return '<tr><td>' + esc(labelOf(t.pillar)) + '</td><td class="zh" style="font-size:15px">' + esc(godMain(t.zh)) + '</td><td>' + esc(t.pinyin) + '</td><td><strong>' + esc(t.en) + '</strong></td></tr>';
+    }).join('');
+
+    var solarNote = r.solarCorrected
+      ? '<div class="note">' + fmt(L('solarApplied'), { min: r.solarCorrected.offsetMinutes, time: esc(r.solarCorrected.time), date: esc(r.solarCorrected.date) }) + '</div>'
+      : '<div class="note">' + esc(L('solarNone')) + '</div>';
+
+    var missingNote = r.missingElements.length
+      ? fmt(L('missing'), { list: r.missingElements.map(function (k) { return esc(elSub(k, elementOf(k))); }).join(', ') })
+      : esc(L('missingNone'));
+
+    out.innerHTML =
+      '<h2 style="margin-top:30px">' + esc(L('chartH')) + '</h2>'
+      + '<p class="muted" style="margin:0 0 4px">' + fmt(esc(L('lunarLine')), { lunar: esc(r.lunarText), zodiac: esc(zodiacOf(r.zodiac)) }).replace(/&lt;strong&gt;/g, '<strong>').replace(/&lt;\/strong&gt;/g, '</strong>') + '</p>'
+      + '<div class="pillars">' + pillarsHtml + '</div>'
+      + solarNote
+      + '<div class="dm-box">'
+      +   '<div class="dm-title">' + esc(L('dmTitle')) + '</div>'
+      +   '<div class="dm-main"><span class="' + dmCls + '">' + esc(dm.gan) + '</span> ' + esc(dm.pinyin) + ' — ' + esc(polOf(dm.polarity)) + ' ' + esc(elementOf(dm.element)) + ' <span style="color:var(--dim)">(' + esc(dm.elementZh) + ')</span></div>'
+      +   '<p>' + fmt(esc(L('dmPara')), { pol: esc(polOf(dm.polarity)), el: esc(elementOf(dm.element)) }) + '</p>'
+      + '</div>'
+      + '<h3>' + esc(L('elementCountH')) + '</h3>'
+      + '<div class="wx-bars">' + barsHtml + '</div>'
+      + '<div class="note">' + missingNote + ' ' + esc(L('elementCountNote')) + '</div>'
+      + '<h3>' + esc(L('tenGodsH')) + '</h3>'
+      + '<table class="terms"><thead><tr><th>' + esc(L('thPillar')) + '</th><th>' + esc(L('thZh')) + '</th><th>' + esc(L('thPinyin')) + '</th><th>' + esc(L('thEn')) + '</th></tr></thead><tbody>' + godsRows + '</tbody></table>'
+      + '<div class="note">' + esc(L('tenGodNote')) + '</div>';
+
+    out.classList.remove('hidden-init');
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bd = document.getElementById('bd').value;
+    var bt = document.getElementById('bt').value || '12:00';
+    var lonRaw = document.getElementById('lon').value;
+    var sect = parseInt(document.getElementById('sect').value, 10) || 2;
+    if (!bd) { out.className = ''; out.innerHTML = '<div class="err">' + esc(L('errDate')) + '</div>'; return; }
+    var dp = bd.split('-').map(Number);
+    var tp = bt.split(':').map(Number);
+    var opts = { year: dp[0], month: dp[1], day: dp[2], hour: tp[0], minute: tp[1], sect: sect };
+    if (lonRaw !== '' && !isNaN(parseFloat(lonRaw))) opts.longitude = parseFloat(lonRaw);
+    try {
+      var res = BaZi.compute(opts);
+      render(res);
+      window.__lastChart = res;
+    } catch (err) {
+      var m = err.message;
+      var msg = (m === 'Invalid date') ? L('errInvalidDate')
+              : (m === 'Invalid time') ? L('errInvalidTime')
+              : (m === 'lunar.js not loaded') ? L('lunarErr')
+              : m;
+      out.className = '';
+      out.innerHTML = '<div class="err">' + esc(msg === L('errLunar') ? L('errLunar') : msg) + '</div>';
+    }
+  });
+
+  renderTermTable();
+  document.getElementById('bd').value = '1990-05-15';
+})();
+</script>
+</body>
+</html>
