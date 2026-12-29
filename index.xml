@@ -11,8 +11,22 @@
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://aliandesign.com/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Acceptable Use Policy</title>
+      <link>https://aliandesign.com/aup/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://aliandesign.com/aup/</guid>
+      <description>Rules for AI-generated content, prohibited content, and how to report abuse.</description>
+    </item>
+    <item>
+      <title>Terms of Service</title>
+      <link>https://aliandesign.com/terms/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://aliandesign.com/terms/</guid>
+      <description>Terms and conditions for purchasing digital products and services from Alian Design.</description>
+    </item>
     <item>
       <title>Contact</title>
       <link>https://aliandesign.com/contact/</link>
@@ -33,13 +47,6 @@
       <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
       <guid>https://aliandesign.com/privacy/</guid>
       <description>What data Alian Design collects, why, and how you can control it.</description>
-    </item>
-    <item>
-      <title>Terms of Service</title>
-      <link>https://aliandesign.com/terms/</link>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://aliandesign.com/terms/</guid>
-      <description>Terms and conditions for purchasing digital products and services from Alian Design.</description>
     </item>
     <item>
       <title>🌿 Wood Element Wallpapers — Free Download</title>
@@ -98,11 +105,11 @@
       <description>Western zodiac &#43; Chinese BaZi in one beautiful report. See both skies at once.</description>
     </item>
     <item>
-      <title>Shop — Chart&#43; Reports &amp; Creator Toolkit</title>
+      <title>Shop — Chart&#43; Report</title>
       <link>https://aliandesign.com/shop/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://aliandesign.com/shop/</guid>
-      <description>AstroAligned&amp;#39;s paid extras: the Chart&#43; combined Western &#43; BaZi chart report, and the Client Portal &#43; SOP Toolkit for social-media freelancers.</description>
+      <description>AstroAligned&amp;#39;s paid extra: the Chart&#43; combined Western &#43; BaZi birth chart report, delivered as a PDF.</description>
     </item>
   </channel>
 </rss>

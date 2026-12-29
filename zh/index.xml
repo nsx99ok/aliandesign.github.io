@@ -11,21 +11,28 @@
     </image>
     <generator>Hugo</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://aliandesign.com/zh/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>服务条款</title>
+      <link>https://aliandesign.com/zh/terms/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://aliandesign.com/zh/terms/</guid>
+      <description>Alian Design 数字产品与服务的购买与使用条款。</description>
+    </item>
+    <item>
+      <title>使用规范（AUP）</title>
+      <link>https://aliandesign.com/zh/aup/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://aliandesign.com/zh/aup/</guid>
+      <description>AI 生成内容规则、禁止内容清单与举报方式。</description>
+    </item>
     <item>
       <title>联系我们</title>
       <link>https://aliandesign.com/zh/contact/</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://aliandesign.com/zh/contact/</guid>
       <description>如何联系 AstroAligned / Alian Design —— 纠错、Bug 反馈、合作或任何问题。</description>
-    </item>
-    <item>
-      <title>服务条款</title>
-      <link>https://aliandesign.com/zh/terms/</link>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://aliandesign.com/zh/terms/</guid>
-      <description>Alian Design 数字产品与服务的购买与使用条款。</description>
     </item>
     <item>
       <title>隐私政策</title>
@@ -56,11 +63,11 @@
       <description>当西方星座遇见东方八字——我们的故事</description>
     </item>
     <item>
-      <title>商店 — Chart&#43; 报告 &amp; 创作者工具包</title>
+      <title>商店 — Chart&#43; 报告</title>
       <link>https://aliandesign.com/zh/shop/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://aliandesign.com/zh/shop/</guid>
-      <description>AstroAligned 的付费加值：Chart&#43; 中西双系统星盘报告，以及给社媒自由职业者的 Client Portal &#43; SOP 工具包。</description>
+      <description>AstroAligned 的付费加值：Chart&#43; 中西双系统星盘报告，PDF 邮件交付。</description>
     </item>
   </channel>
 </rss>
