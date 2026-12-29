@@ -52,6 +52,16 @@ details.how li { margin: 5px 0; }
 .prose h2 { margin-top: 34px; }
 .faq q { display: block; font-weight: 700; margin-top: 15px; quotes: none; }
 .faq p { margin: 5px 0 0; color: var(--muted); font-size: 15px; }
+
+  .toolband{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(240,180,41,.07),transparent 75%),var(--bg-2);margin-top:44px;padding:24px 0}
+  .toolband .wrap{display:flex;gap:18px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .toolband .tb-copy{flex:1 1 320px}
+  .toolband b{font-size:18px;display:block}
+  .toolband p{margin:5px 0 0;color:var(--muted);font-size:14.5px;max-width:460px}
+  .toolband .tb-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 300px}
+  .toolband .btn{display:block;text-align:center;padding:11px 16px;border-radius:10px;background:var(--accent);color:#0b1020;font-weight:700;text-decoration:none;font-size:14.5px}
+  .toolband .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
+  @media(max-width:640px){.toolband .tb-actions{flex:1 1 100%}}
 </style>
 <script type="application/ld+json">
 {
@@ -132,6 +142,7 @@ details.how li { margin: 5px 0; }
       <h3 id="winh"></h3>
       <p id="winp"></p>
       <p class="wincta"><a href="/birth-chart/">Now get your own Big Three — free →</a></p>
+      <p class="wincta"><a href="/chart-plus/">Chart+ report: both systems in one — $9.99 →</a></p>
     </div>
 
     <div class="actions" id="actions" hidden>
@@ -187,6 +198,21 @@ details.how li { margin: 5px 0; }
       <li><a href="/chart-plus/">Chart+</a> — both systems in one report.</li>
     </ul>
   </section>
+
+
+<section class="toolband">
+  <div class="wrap">
+    <div class="tb-copy">
+      <b>Got today&rsquo;s sign?</b>
+      <p>Your own Big Three &mdash; Sun, Moon and Rising &mdash; from your birthday in three seconds, plus the Chinese Four Pillars chart nobody else shows you.</p>
+    </div>
+    <div class="tb-actions">
+      <a class="btn" href="/birth-chart/">See your Big Three &mdash; free &rarr;</a>
+      <a class="btn ghost" href="/element-battle/">Battle a friend &rarr;</a>
+      <a class="btn ghost" href="/chart-plus/">Chart+ report &mdash; $9.99 &rarr;</a>
+    </div>
+  </div>
+</section>
 
 </main>
 

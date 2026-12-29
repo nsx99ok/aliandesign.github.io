@@ -34,6 +34,22 @@
   .faq p { margin: 0; }
   details.fineprint { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
   details.fineprint summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+
+  .toolband{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(240,180,41,.07),transparent 75%),var(--bg-2);margin-top:44px;padding:24px 0}
+  .toolband .wrap{display:flex;gap:18px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .toolband .tb-copy{flex:1 1 320px}
+  .toolband b{font-size:18px;display:block}
+  .toolband p{margin:5px 0 0;color:var(--muted);font-size:14.5px;max-width:460px}
+  .toolband .tb-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 300px}
+  .toolband .btn{display:block;text-align:center;padding:11px 16px;border-radius:10px;background:var(--accent);color:#0b1020;font-weight:700;text-decoration:none;font-size:14.5px}
+  .toolband .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
+  @media(max-width:640px){.toolband .tb-actions{flex:1 1 100%}}
+  .asc-cta{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(240,180,41,.07),transparent 75%)}
+  .asc-cta b{display:block;font-size:16px;margin-bottom:6px}
+  .asc-cta p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  .asc-cta .row{display:flex;gap:10px;flex-wrap:wrap}
+  .asc-cta .go{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:#0b1020;font-weight:700;text-decoration:none;font-size:14.5px}
+  .asc-cta .go.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
 </style>
 <script type="application/ld+json">
 {
@@ -224,6 +240,21 @@
     </ul>
   </section>
 
+
+<section class="toolband">
+  <div class="wrap">
+    <div class="tb-copy">
+      <b>Your rising sign is one of three</b>
+      <p>Rising, Sun and Moon all come from the same birth date and city &mdash; plus the Chinese Four Pillars chart nobody else shows you. No signup, nothing leaves your browser.</p>
+    </div>
+    <div class="tb-actions">
+      <a class="btn" href="/birth-chart/">Get all three &mdash; free &rarr;</a>
+      <a class="btn ghost" href="/bazi-tools/">BaZi (Four Pillars) chart &rarr;</a>
+      <a class="btn ghost" href="/chart-plus/">Chart+ report &mdash; $9.99 &rarr;</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer style="border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px">
@@ -343,6 +374,12 @@
         '<div class="sign">' + s[0] + '</div>' +
         '<div class="deg">' + fmtDeg(r.asc) + ' · Midheaven ' + fmtDeg(r.mc) + '</div>' +
         '<div class="sm">Born ' + tstr + ' on ' + dstr + ' · <a href="/zodiac-sign/' + s[0].toLowerCase() + '/">' + s[0] + ' sign</a></div>' +
+      '</div>' +
+      '<div class="asc-cta">' +
+        '<b>Rising sign is one of three.</b>' +
+        '<p>Add your Sun and Moon, the Chinese Four Pillars and a written reading &mdash; both systems in one report.</p>' +
+        '<div class="row"><a class="go" href="/chart-plus/">Chart+ report &mdash; $9.99 &rarr;</a>' +
+        '<a class="go ghost" href="/birth-chart/">Full birth chart &mdash; free &rarr;</a></div>' +
       '</div>';
 
     // rising sign for each hour of the birth date (local clock hours)
