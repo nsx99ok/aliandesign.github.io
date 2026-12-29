@@ -72,6 +72,13 @@
   .toolband .btn { display:block; text-align:center; padding:11px 16px; border-radius:10px; background:var(--accent); color:#0b1020; font-weight:700; text-decoration:none; font-size:14.5px; }
   .toolband .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--muted); font-weight:600; }
   @media(max-width:640px){ .toolband .tb-actions { flex:1 1 100%; } .tcard { width:210px; flex:0 0 210px; } }
+
+@font-face{font-family:'PFc';src:url('/assets/fonts/playfair-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'PFc';src:url('/assets/fonts/playfair-italic-500.woff2') format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'LatoC';src:url('/assets/fonts/lato-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'LatoC';src:url('/assets/fonts/lato-700.woff2') format('woff2');font-weight:700;font-display:swap}
+#imgOut{margin-top:18px}
+#imgPreview{width:300px;max-width:100%;border-radius:16px;border:1px solid var(--line);display:block}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -169,6 +176,14 @@
         <div class="actions">
           <a class="go" id="backBtn" href="/tarot/for-a-friend/">Draw one back</a>
           <button class="go ghost" id="copyBtn2" type="button">Copy this link</button>
+          <button class="go ghost" id="saveBtn2" type="button">Save this card as an image</button>
+        </div>
+        <div id="imgOut" hidden>
+          <img id="imgPreview" alt="Your one-card tarot poster">
+          <div class="row-in" style="margin-top:12px">
+            <a class="go ghost" id="imgDl" download="tarot-card.png" href="#">Download the PNG</a>
+          </div>
+          <p class="hintline" id="imgMsg"></p>
         </div>
         <div class="asc-cta">
           <b>That's one card. See the whole chart.</b>
@@ -257,6 +272,7 @@
     $("backBtn").textContent = from ? ("Draw one back for " + from) : "Draw one back";
     document.title = (from ? from + " drew " + card.name + " for you" : "A card for you: " + card.name) + " | AstroAligned";
     attachCopy($("copyBtn2"), $("copyMsg"));
+    wireSaveButton();
   } else {
     // ── drawer view ──
     $("drawBtn").addEventListener("click", function () {
@@ -276,6 +292,155 @@
       }, { once: true });
       attachCopy($("copyBtn"), $("copyMsg"));
       $("sealedBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  // ── save the one-card result as a downloadable poster (same design as the pins) ──
+  function slugName(n) { return n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  function loadImg(src) {
+    return new Promise(function (res, rej) {
+      var im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = function () { rej(new Error("image failed")); };
+      im.src = src;
+    });
+  }
+  function spacedText(ctx, text, x, y, sp) {
+    for (var i = 0; i < text.length; i++) {
+      ctx.fillText(text.charAt(i), x, y);
+      x += ctx.measureText(text.charAt(i)).width + sp;
+    }
+    return x;
+  }
+  function wrapLines(ctx, text, maxW) {
+    var w = String(text).split(" "), out = [], cur = "";
+    for (var i = 0; i < w.length; i++) {
+      var t = cur ? cur + " " + w[i] : w[i];
+      if (!cur || ctx.measureText(t).width <= maxW) { cur = t; } else { out.push(cur); cur = w[i]; }
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  function starShape(ctx, cx, cy, r) {
+    ctx.beginPath();
+    for (var i = 0; i < 8; i++) {
+      var a = -Math.PI / 2 + i * Math.PI / 4, rr = (i % 2) ? r * 0.34 : r;
+      var px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
+      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+    }
+    ctx.closePath();
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  async function ensurePosterFonts() {
+    if (!document.fonts || !document.fonts.load) return;
+    try {
+      await Promise.all([
+        document.fonts.load("500 140px PFc"), document.fonts.load("italic 500 140px PFc"),
+        document.fonts.load("400 27px LatoC"), document.fonts.load("700 27px LatoC")
+      ]);
+    } catch (e) {}
+  }
+  async function buildPoster(ci, rev, from) {
+    var card = CARDS[ci], W = 1000, H = 1500;
+    await ensurePosterFonts();
+    var img = await loadImg("/tarot/art/" + slugName(card.name) + ".jpg");
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    ctx.textBaseline = "top";
+    var s = Math.max(W / img.width, H / img.height);
+    var dw = img.width * s, dh = img.height * s;
+    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "rgba(6,10,20,.88)");
+    g.addColorStop(.34, "rgba(6,10,20,.62)");
+    g.addColorStop(.58, "rgba(6,10,20,.5)");
+    g.addColorStop(1, "rgba(6,10,20,.9)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(240,180,41,.32)"; ctx.lineWidth = 3;
+    ctx.strokeRect(28, 28, W - 56, H - 56);
+    var L = 56, CW = W - 112, top = 58;
+    ctx.fillStyle = "#f0b429"; starShape(ctx, L + 11, top + 15, 11); ctx.fill();
+    ctx.font = "700 27px LatoC";
+    spacedText(ctx, "MAJOR ARCANA \u00b7 " + ROMAN[ci], L + 30, top, 6);
+    var hrY = top + 27 + 26;
+    var hg = ctx.createLinearGradient(L, 0, L + CW, 0);
+    hg.addColorStop(0, "rgba(240,180,41,.85)"); hg.addColorStop(1, "rgba(240,180,41,0)");
+    ctx.fillStyle = hg; ctx.fillRect(L, hrY, CW, 2);
+    var hs = 140, ss = 50, headLines = [], subLines = [], tkwLines = [], tileH = 200, bottomH = 89;
+    for (var k = 0; k < 30; k++) {
+      ctx.font = "500 " + hs + "px PFc";
+      headLines = wrapLines(ctx, card.name, CW).concat([rev ? "reversed" : "upright"]);
+      var headH = headLines.length * hs;
+      ctx.font = "500 " + ss + "px PFc";
+      subLines = wrapLines(ctx, card.sees, CW);
+      var subH = 30 + subLines.length * ss * 1.32;
+      ctx.font = "700 40px LatoC";
+      tkwLines = wrapLines(ctx, card.kw, CW - 68 - 132 - 30);
+      var rcol = tkwLines.length * 50 + 8 + 38;
+      tileH = Math.max(74 * 1.2, rcol) + 60 + 6;
+      if (113 + headH + subH + 12 <= H - 54 - bottomH - 34 - tileH) break;
+      hs -= 4; ss -= 2;
+      if (hs <= 72) { hs = 72; ss = 34; break; }
+    }
+    var y = 113, i;
+    for (i = 0; i < headLines.length; i++) {
+      var isOri = (i === headLines.length - 1);
+      ctx.font = (isOri ? "italic 500 " : "500 ") + hs + "px PFc";
+      ctx.fillStyle = isOri ? "#f0b429" : "#f2f6fc";
+      ctx.fillText(headLines[i], L, y);
+      y += hs;
+    }
+    y += 30;
+    ctx.font = "500 " + ss + "px PFc"; ctx.fillStyle = "#dce6f3";
+    for (i = 0; i < subLines.length; i++) { ctx.fillText(subLines[i], L, y); y += ss * 1.32; }
+    var ty = H - 54 - bottomH - 34 - tileH;
+    roundRect(ctx, L, ty, CW, tileH, 26);
+    ctx.fillStyle = "rgba(7,11,22,.62)"; ctx.fill();
+    ctx.strokeStyle = "rgba(240,180,41,.42)"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.font = "500 74px PFc"; ctx.fillStyle = "#f0b429"; ctx.textAlign = "center";
+    ctx.fillText(ROMAN[ci], L + 34 + 66, ty + 38);
+    ctx.textAlign = "left";
+    ctx.font = "700 40px LatoC"; ctx.fillStyle = "#c9d8ec";
+    var tyy = ty + 30;
+    for (i = 0; i < tkwLines.length; i++) { ctx.fillText(tkwLines[i], L + 34 + 132 + 30, tyy); tyy += 50; }
+    ctx.font = "700 32px LatoC"; ctx.fillStyle = "#8ea4c0";
+    spacedText(ctx, "MAJOR ARCANA \u00b7 ONE CARD", L + 34 + 132 + 30, tyy + 8, 6.4);
+    ctx.font = "500 40px PFc"; ctx.fillStyle = "#f0b429";
+    ctx.fillText("aliandesign.com", L, H - 54 - bottomH);
+    ctx.font = "700 26px LatoC"; ctx.fillStyle = "#6f8299";
+    spacedText(ctx, from ? ("DRAWN FOR " + from.toUpperCase()) : "ONE CARD \u00b7 TAROT", L, H - 54 - 31, 3.1);
+    return cv;
+  }
+  function wireSaveButton() {
+    var btn = $("saveBtn2"); if (!btn || btn.dataset.wired) return;
+    btn.dataset.wired = "1";
+    btn.addEventListener("click", async function () {
+      var old = btn.textContent;
+      btn.disabled = true; btn.textContent = "Rendering\u2026";
+      try {
+        var cv = await buildPoster(ci, rev, from);
+        var blob = await new Promise(function (res) { cv.toBlob(res, "image/png"); });
+        var url = URL.createObjectURL(blob);
+        $("imgPreview").src = url;
+        $("imgDl").href = url;
+        $("imgDl").download = "tarot-" + (from ? slugName(from) + "-" : "") +
+          slugName(CARDS[ci].name) + (rev ? "-reversed" : "-upright") + ".png";
+        $("imgOut").hidden = false;
+        $("imgMsg").textContent = "Done \u2014 use the button to save the PNG (on a phone, long-press the image too).";
+        $("imgOut").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (e) {
+        $("imgOut").hidden = false;
+        $("imgMsg").textContent = "Could not render the image \u2014 try again.";
+      }
+      btn.disabled = false; btn.textContent = old;
     });
   }
 
