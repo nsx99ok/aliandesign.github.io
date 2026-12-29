@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot for a Friend — draw one card, sealed for them | AstroAligned</title>
+<meta name="description" content="Pick one tarot card for someone else. It stays face down until they open your link — then they flip it and read what the card sees in them. 22 major arcana, free, no signup, runs in your browser.">
+<link rel="canonical" href="https://aliandesign.com/tarot/for-a-friend/">
+<meta property="og:title" content="Tarot for a Friend — one card, sealed for them">
+<meta property="og:description" content="Draw one card for someone else. They flip it. 22 major arcana, free, no signup.">
+<meta property="og:url" content="https://aliandesign.com/tarot/for-a-friend/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/birth-chart/assets/style.css">
+<style>
+  .hero h1 { letter-spacing:-.02em; }
+  .stage { margin: 18px 0 6px; }
+  .drawbox { border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:22px 22px 20px; max-width:640px; }
+  .drawbox label { display:block; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+  .row-in { display:flex; gap:10px; flex-wrap:wrap; }
+  .row-in input { flex:1 1 240px; padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg-2); color:var(--ink); font-size:16px; }
+  .row-in input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .go { padding:12px 18px; border-radius:10px; border:0; background:var(--accent); color:#0b1020; font-weight:700; font-size:15px; cursor:pointer; }
+  .go:hover { filter:brightness(1.05); }
+  .go.ghost { background:transparent; border:1px solid var(--line); color:var(--ink); font-weight:600; }
+  .hintline { color:var(--dim); font-size:13.5px; margin-top:10px; }
+  .sealed { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:22px; margin-top:18px; max-width:760px; }
+  .sealed .txt { flex:1 1 300px; }
+  .sealed h3 { margin:0 0 6px; font-size:19px; }
+  .sealed p { color:var(--muted); font-size:14.5px; margin:0 0 10px; }
+  .linkrow { display:flex; gap:8px; flex-wrap:wrap; }
+  .linkrow input { flex:1 1 260px; padding:10px 12px; border-radius:9px; border:1px solid var(--line); background:var(--bg-2); color:var(--muted); font-size:13px; }
+  .tcard { width:250px; flex:0 0 250px; aspect-ratio:5/8; border-radius:16px; border:1px solid rgba(240,180,41,.45);
+    background: radial-gradient(340px 200px at 50% 0%, rgba(240,180,41,.16), transparent 70%), linear-gradient(160deg,#131d30,#0b1220);
+    box-shadow: 0 18px 46px rgba(0,0,0,.45); padding:20px; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
+  .tcard .num { font-family: Georgia, "Times New Roman", serif; font-size:13px; letter-spacing:.28em; color:var(--accent); }
+  .tcard .nm { font-family: Georgia, "Times New Roman", serif; font-size:25px; line-height:1.15; margin-top:auto; }
+  .tcard .kw { font-size:12.5px; color:var(--muted); margin-top:8px; letter-spacing:.02em; }
+  .tcard .mark { position:absolute; right:18px; top:16px; color:var(--accent); opacity:.75; font-size:20px; }
+  .tcard.back { justify-content:center; align-items:center; text-align:center; border-style:dashed; }
+  .tcard.back .bk { font-size:54px; color:var(--accent); opacity:.8; }
+  .tcard.back .bl { font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:14px; }
+  .ori { display:inline-block; margin-top:10px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; padding:4px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .ori.rev { color:var(--fair); border-color:rgba(251,191,36,.5); }
+  .readwrap { display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; }
+  .readtxt { flex:1 1 340px; min-width:0; }
+  .kicker { color:var(--accent); font-size:13px; letter-spacing:.2em; text-transform:uppercase; margin-bottom:10px; }
+  .sees { font-size:21px; line-height:1.4; margin:0 0 16px; color:var(--ink); }
+  .reading { color:var(--muted); font-size:16.5px; line-height:1.7; margin:0 0 16px; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
+  .asc-cta { margin-top:22px; padding:16px 18px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,rgba(240,180,41,.07),transparent 75%); }
+  .asc-cta b { display:block; font-size:16px; margin-bottom:6px; }
+  .asc-cta p { margin:0 0 12px; color:var(--muted); font-size:14.5px; }
+  .asc-cta .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .asc-cta .go { padding:10px 16px; border-radius:10px; background:var(--accent); color:#0b1020; font-weight:700; text-decoration:none; font-size:14.5px; }
+  .asc-cta .go.ghost { background:transparent; border:1px solid var(--line); color:var(--muted); font-weight:600; }
+  .steps { max-width:640px; margin:26px 0 0; padding-left:22px; color:var(--muted); font-size:15px; }
+  .steps li { margin-bottom:6px; }
+  .prose { max-width:760px; }
+  .prose h2 { font-size:22px; margin:36px 0 10px; letter-spacing:-.02em; }
+  .prose h3 { font-size:17px; margin:22px 0 6px; }
+  .prose p, .prose li { color:var(--muted); font-size:15.5px; }
+  .faq q { color:var(--ink); font-weight:600; display:block; margin:16px 0 3px; font-size:15.5px; quotes:none; }
+  .faq q::before, .faq q::after { content:""; }
+  .faq p { margin:0; }
+  .toolband { border-top:1px solid var(--line); background:linear-gradient(180deg,rgba(240,180,41,.07),transparent 75%),var(--bg-2); margin-top:44px; padding:24px 0; }
+  .toolband .wrap { display:flex; gap:18px 28px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+  .toolband .tb-copy { flex:1 1 320px; }
+  .toolband b { font-size:18px; display:block; }
+  .toolband p { margin:5px 0 0; color:var(--muted); font-size:14.5px; max-width:460px; }
+  .toolband .tb-actions { display:flex; flex-direction:column; gap:8px; flex:0 0 300px; }
+  .toolband .btn { display:block; text-align:center; padding:11px 16px; border-radius:10px; background:var(--accent); color:#0b1020; font-weight:700; text-decoration:none; font-size:14.5px; }
+  .toolband .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--muted); font-weight:600; }
+  @media(max-width:640px){ .toolband .tb-actions { flex:1 1 100%; } .tcard { width:210px; flex:0 0 210px; } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","name":"Tarot for a Friend","url":"https://aliandesign.com/tarot/for-a-friend/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","description":"Draw one tarot card for a friend and send it sealed. They open the link and flip it.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Can the person who drew the card see it before I open the link?","acceptedAnswer":{"@type":"Answer","text":"Not on this page — they see a face-down card. The card is carried in the link itself, so someone who reads the URL carefully could find it out, but the page never shows it."}},
+  {"@type":"Question","name":"What does reversed mean?","acceptedAnswer":{"@type":"Answer","text":"A card drawn upside down is read reversed: the same theme, arriving late, sideways, or held back. Both readings come from the same card."}},
+  {"@type":"Question","name":"Is the card random?","acceptedAnswer":{"@type":"Answer","text":"Yes. One card out of the 22 major arcana and one of two orientations is chosen in your browser with the Web Crypto API. Nothing is sent to a server."}},
+  {"@type":"Question","name":"Is this a prediction?","acceptedAnswer":{"@type":"Answer","text":"No. One card is a mirror for reflection, not a forecast — it is meant as a thought to sit with, not a verdict."}}
+ ]}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">✦</span> AstroAligned</a>
+    <nav class="site-nav">
+      <a href="/birth-chart/">Birth chart</a>
+      <a href="/rising-sign/">Rising sign</a>
+      <a href="/zodiac-sign/">Zodiac by date</a>
+      <a href="/moon-sign/">Moon by date</a>
+      <a href="/">Home</a>
+      <a href="/zh/" hreflang="zh" lang="zh">中文</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" style="padding:30px 0 6px">
+    <h1>Tarot for a friend</h1>
+    <p class="lede">Pick one card for someone else, not for yourself. It stays face down until they open the link — then it's theirs to flip and read.</p>
+    <div class="trust">
+      <span>Runs in your browser</span>
+      <span>No signup</span>
+      <span>22 major arcana</span>
+    </div>
+  </section>
+
+  <!-- ── drawer's side ─────────────────────────────── -->
+  <section class="stage" id="drawView">
+    <div class="drawbox">
+      <label for="fname">Who is this for?</label>
+      <div class="row-in">
+        <input id="fname" type="text" maxlength="24" placeholder="Their name (optional)" autocomplete="off" spellcheck="false">
+        <button class="go" id="drawBtn" type="button">Shuffle &amp; seal a card</button>
+      </div>
+      <div class="hintline">One card, drawn once, upright or reversed. Free — nothing leaves your browser.</div>
+    </div>
+
+    <div class="sealed" id="sealedBox" hidden>
+      <div class="tcard back" aria-hidden="true">
+        <div class="bk">✦</div>
+        <div class="bl">sealed</div>
+      </div>
+      <div class="txt">
+        <h3 id="sealedHead">One card is sealed.</h3>
+        <p>Send them the link below. The card flips for them, not for you — so don't read the URL if you'd rather not spoil it.</p>
+        <div class="linkrow">
+          <input id="shareUrl" type="text" readonly aria-label="Share link">
+          <button class="go" id="copyBtn" type="button">Copy link</button>
+        </div>
+        <div class="hintline" id="copyMsg">&nbsp;</div>
+        <div class="actions">
+          <button class="go ghost" id="againBtn" type="button">Draw another</button>
+        </div>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Type their name — or leave it blank and it reads as "someone".</li>
+      <li>Shuffle. One card out of 22 is chosen, upright or reversed.</li>
+      <li>Send the link. They are the one who flips it.</li>
+    </ol>
+  </section>
+
+  <!-- ── receiver's side ───────────────────────────── -->
+  <section class="stage" id="readView" hidden>
+    <div class="kicker" id="fromLine">Someone drew a card for you</div>
+    <div class="readwrap">
+      <div class="tcard" id="tcard">
+        <span class="mark">✦</span>
+        <div class="num" id="cnum"></div>
+        <div>
+          <div class="nm" id="cname"></div>
+          <div class="kw" id="ckw"></div>
+          <span class="ori" id="cori"></span>
+        </div>
+      </div>
+      <div class="readtxt">
+        <p class="sees" id="csees"></p>
+        <p class="reading" id="cread"></p>
+        <div class="actions">
+          <a class="go" id="backBtn" href="/tarot/for-a-friend/">Draw one back</a>
+          <button class="go ghost" id="copyBtn2" type="button">Copy this link</button>
+        </div>
+        <div class="asc-cta">
+          <b>That's one card. See the whole chart.</b>
+          <p>Your Sun, Moon and Rising signs — plus the Chinese Four Pillars chart — come from the same birth date. The full Chart+ report is a 3–5 page PDF where both systems sit side by side.</p>
+          <div class="row">
+            <a class="go" href="/birth-chart/">Free birth chart →</a>
+            <a class="go ghost" href="/chart-plus/">Chart+ report — $9.99 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose">
+    <h2>Why draw for someone else?</h2>
+    <p>Because the question changes. Ask for yourself and you draw the card you want; draw for a friend and you notice something you wouldn't have looked at in your own mirror. This page does one thing only: it picks a single major arcana card for someone else, keeps it face down, and hands them the link.</p>
+
+    <h3>One card, not a spread</h3>
+    <p>A single card says what it says and stops. No past-present-future, no ten cards propped against each other until one of them fits. Whatever comes up is yours to argue with.</p>
+
+    <h3>What reversed means</h3>
+    <p>A card can land upright or upside down. Reversed is the same theme arriving late, sideways or held back — not the "bad" version. Both readings come from the same card.</p>
+
+    <div class="faq">
+      <q>Do they see the card before I send the link?</q>
+      <p>No — on this page it stays face down. The card is carried in the link itself, so anyone who reads the URL carefully could work it out; the page never shows it.</p>
+      <q>Is the draw random?</q>
+      <p>Yes. One of the 22 major arcana and one of two orientations, chosen in your browser with the Web Crypto API. Nothing is sent to a server.</p>
+      <q>Is this a prediction?</q>
+      <p>No. One card is a mirror for reflection, not a forecast. It's a thought to sit with, not a verdict.</p>
+    </div>
+  </section>
+
+</main>
+
+<section class="toolband">
+  <div class="wrap">
+    <div class="tb-copy">
+      <b>One card is not a chart</b>
+      <p>Your Sun, Moon and Rising signs — plus the Chinese Four Pillars chart nobody else shows you. From the same birth date and city. No signup, nothing leaves your browser.</p>
+    </div>
+    <div class="tb-actions">
+      <a class="btn" href="/birth-chart/">Free birth chart &mdash; &rarr;</a>
+      <a class="btn ghost" href="/bazi-tools/">BaZi (Four Pillars) chart &rarr;</a>
+      <a class="btn ghost" href="/chart-plus/">Chart+ report &mdash; $9.99 &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer style="border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px">
+  <div class="wrap" style="color:var(--dim);font-size:13px">
+    AstroAligned — free astrology tools. Tarot is for entertainment and reflection.
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var CARDS = [{"n": "0", "name": "The Fool", "kw": "beginnings · trust · the leap", "sees": "You are three steps into something you haven't named yet — and it's the best part of you.", "up": "Nothing in you has checked the map and it doesn't want to. That isn't naivety; it's the part of you that still agrees to start things. Let it lead for one day and see where it goes.", "rv": "You are calling it caution. It's the same door you have walked past three times, explaining each time why the timing was off. The Fool reversed doesn't fall — he just never leaves."}, {"n": "1", "name": "The Magician", "kw": "will · skill · making it real", "sees": "You already have everything you need. That's the uncomfortable part.", "up": "The trick isn't more tools — it's deciding that what is already on the table is enough. You are better at this than the people you keep asking for advice.", "rv": "You are practising readiness: another plan, another course, another tool. Power spent on the wrong object becomes fiddling. Pick the smallest real move and do that."}, {"n": "2", "name": "The High Priestess", "kw": "intuition · the unspoken · patience", "sees": "You know. You have known for a while — you're waiting for someone to permit it.", "up": "There is something you know and haven't said out loud. Sit with it for a day before you act: the quiet answer is usually the accurate one.", "rv": "You are looking for the verdict in other people's faces. The answer didn't go missing — it's just that you keep asking a louder room."}, {"n": "3", "name": "The Empress", "kw": "care · growth · the body", "sees": "You give well, and you forget to be one of the people you give to.", "up": "This is about things that need tending, not forcing. Water it, feed it, leave it alone. It's already growing.", "rv": "Something you're caring for has stopped growing back. You aren't lazy — you're pouring from a cup you never refill. Let something be given to you today."}, {"n": "4", "name": "The Emperor", "kw": "structure · command · boundaries", "sees": "You keep a clean line where most people keep a mess — and you call it 'just how I am'.", "up": "Structure is the act of care here. Say the rule, set the edge, keep the appointment. The people around you relax when you do.", "rv": "You built the walls so long ago you forgot there was a door. Control is not the same as safety. Pick one thing to hand over this week."}, {"n": "5", "name": "The Hierophant", "kw": "tradition · teaching · the rule", "sees": "You're carrying someone else's rule book and calling it your standards.", "up": "Tradition has something to teach you here: a method that already works, a mentor who has done this before. Learning the rules first is not losing.", "rv": "The rule you're obeying was written for someone else's life. Test the one you never questioned — you may find it is a habit, not a law."}, {"n": "6", "name": "The Lovers", "kw": "choice · alignment · the other", "sees": "You're standing at a choice you're refusing to make, because both sides are right.", "up": "This isn't about romance. It's about which version of you the choice keeps. Decide by what you'd defend in a year, not by what costs less today.", "rv": "The reason you cannot choose is that one of the options isn't a choice at all — it's the one that keeps everyone else comfortable. Name the one you're avoiding."}, {"n": "7", "name": "The Chariot", "kw": "drive · direction · momentum", "sees": "Once you decide, you move. It's the deciding you're slow at.", "up": "Momentum is the whole story: pick one direction and stop negotiating with the passengers. You do not need everyone agreeing in order to go.", "rv": "You're driving fast with the brake on — busy, not going anywhere. Stop and check whether you're moving toward what you said you wanted."}, {"n": "8", "name": "Strength", "kw": "patience · gentleness · nerve", "sees": "You're stronger than you show, and more tired than you admit.", "up": "This card isn't force; it's the hand on the lion's neck — gentle and sure. What you're dealing with doesn't need a harder push. Stay kind, and stay.", "rv": "You're being kind to everyone except the part of you that has had enough. Reversed, this is a spiral, not a fight. Step out before you spend it."}, {"n": "9", "name": "The Hermit", "kw": "solitude · looking inward · the lamp", "sees": "You've gone quiet to think — or to hide. You're not sure which.", "up": "This is the card for closing the door for an hour. The light is small on purpose: you only need the next step, not the whole road.", "rv": "You've been alone with it so long that the room has begun answering for you. Get one outside view — it's in your notebook already, you just need to read it."}, {"n": "10", "name": "Wheel of Fortune", "kw": "cycles · timing · the turn", "sees": "You keep trying to hold the wheel still. It was never built for that.", "up": "Something has turned and you can feel the change before you can name it. Use the good half of the cycle instead of insisting you caused it.", "rv": "You're reading a season as a verdict. Bad timing is still timing — move with it instead of carrying it."}, {"n": "11", "name": "Justice", "kw": "fairness · cause · the reckoning", "sees": "You want the truth to be fair. Mostly, it's just true.", "up": "Something needs to be weighed without your side of the story in the pan. Say the fact, take the consequence, and the air clears.", "rv": "You've been keeping a ledger of who did what. It has stopped counting and started hardening a story. Put the pen down."}, {"n": "12", "name": "The Hanged Man", "kw": "pause · perspective · the wait", "sees": "You're stuck above the question, getting a view you didn't ask for.", "up": "Nothing is moving because something has to be seen upside down first. Stay a day longer than you want to — the pause is the work.", "rv": "You've turned the waiting into a life. Suspended is not the same as free. Pick one thing to stop waiting for."}, {"n": "13", "name": "Death", "kw": "endings · clearing · the threshold", "sees": "Something already ended. You've just been keeping it on the books.", "up": "This is the card for a clean ending: a habit, a plan, a person, a version of yourself. Let it close — what comes next doesn't need your permission.", "rv": "You're keeping something alive that is already gone — out of loyalty, habit, or the story. Reversed, Death is the long goodbye. Make it short."}, {"n": "14", "name": "Temperance", "kw": "balance · mixing · the middle", "sees": "You're the one in the room who mixes the drink nobody else can taste yet.", "up": "The answer sits in the middle, and the middle takes patience: a little of this, a little of that, not too fast. You are closer to it than the noise suggests.", "rv": "You've swung to both ends looking for a fix. Take one small portion back today — balance is built in daily amounts, not in a plan."}, {"n": "15", "name": "The Devil", "kw": "attachment · appetite · the chain", "sees": "You know what's holding you, and you've decided it's just 'the price of the thing'.", "up": "This is a hook you can see: a habit, a deal, a room you can't leave. Notice that the chain was never locked — you have been holding it.", "rv": "The habit, the deal, the loyalty — reversed, all that's left is letting go. The first day after is the hardest; it is only one day."}, {"n": "16", "name": "The Tower", "kw": "collapse · truth · the strike", "sees": "Something you built is being taken down from the top. You'll be relieved when it stops shaking.", "up": "There is a fact you have been avoiding. The Tower is only the timeline collapsing. Let it fall now rather than in slow motion.", "rv": "You're holding up a wall that already has a crack in it. Reversed, this is the long labour of not admitting. Put it down and begin again."}, {"n": "17", "name": "The Star", "kw": "hope · repair · the open sky", "sees": "You're being asked to hope again, and it feels like the riskiest thing you could do.", "up": "The figure on the card has nothing left, and pours anyway. This is recovery: it doesn't need to be fast, it needs to be kept up. Do the small good thing again.", "rv": "You've been in the dark so long you've started calling it realism. Hope is not naive — it's a plan you're still allowed to make."}, {"n": "18", "name": "The Moon", "kw": "fog · instinct · the hidden", "sees": "You're navigating by a feeling that hasn't been given a name yet.", "up": "Some of what you're seeing isn't there — a shadow in a dim room. Don't act on it at dawn. Wait for the tide and write down what you actually know.", "rv": "The fog has an exit now. A piece of information came in and your instinct said yes. Trust it this once."}, {"n": "19", "name": "The Sun", "kw": "clarity · warmth · the plain fact", "sees": "The answer is plain, and you'd rather it were complicated.", "up": "It's good. That's all. Say it out loud to someone today: the Sun asks you to accept the thing you were suspicious of.", "rv": "You're reading a small sadness as permanent weather. It's a cloud — let it pass and don't re-plan your life tonight."}, {"n": "20", "name": "Judgement", "kw": "awakening · the call · the reckoning", "sees": "You're hearing the version of your life that has already been decided — and you can't unhear it.", "up": "This is the call to stand up. Not a punishment: the verdict that releases you. Answer it — the answer is already on the table.", "rv": "You've been listening for someone else's verdict all along. Say your own first."}, {"n": "21", "name": "The World", "kw": "completion · wholeness · the return", "sees": "You're on the last step of a circle you started long ago. Don't leave before it closes.", "up": "This is completion: finish it, name it, sit in it for a moment. The circle closes, and then you may step out of it.", "rv": "You're one step from done and you're calling it 'not ready'. Finish the thing you have almost finished; the door is closing on its own."}];
+  var ROMAN = ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+  var BASE = "https://aliandesign.com/tarot/for-a-friend/";
+  function $(id) { return document.getElementById(id); }
+  var q = new URLSearchParams(location.search);
+  var ci = parseInt(q.get("c"), 10);
+  var hasCard = !isNaN(ci) && ci >= 0 && ci < CARDS.length;
+
+  function cleanName(v) {
+    return (v || "").replace(/[<>\"'&]/g, "").replace(/\s+/g, " ").trim().slice(0, 24);
+  }
+
+  if (hasCard) {
+    // ── receiver view ──
+    var rev = q.get("o") === "r";
+    var from = cleanName(q.get("f"));
+    var card = CARDS[ci];
+    $("drawView").hidden = true;
+    $("readView").hidden = false;
+    $("fromLine").textContent = from ? (from + " drew this card for you") : "Someone drew a card for you";
+    $("cnum").textContent = ROMAN[ci] + " / " + card.name.toUpperCase();
+    $("cname").textContent = card.name;
+    $("ckw").textContent = card.kw;
+    $("cori").textContent = rev ? "reversed" : "upright";
+    if (rev) $("cori").className = "ori rev";
+    $("csees").textContent = card.sees;
+    $("cread").textContent = rev ? card.rv : card.up;
+    $("backBtn").textContent = from ? ("Draw one back for " + from) : "Draw one back";
+    document.title = (from ? from + " drew " + card.name + " for you" : "A card for you: " + card.name) + " | AstroAligned";
+    attachCopy($("copyBtn2"), $("copyMsg"));
+  } else {
+    // ── drawer view ──
+    $("drawBtn").addEventListener("click", function () {
+      var buf = new Uint32Array(2);
+      (window.crypto || window.msCrypto).getRandomValues(buf);
+      var idx = buf[0] % CARDS.length;
+      var rev = (buf[1] % 2) === 1;
+      var name = cleanName($("fname").value);
+      var url = BASE + "?c=" + idx + "&o=" + (rev ? "r" : "u") + (name ? "&f=" + encodeURIComponent(name) : "");
+      $("shareUrl").value = url;
+      $("sealedHead").textContent = name ? ("One card is sealed for " + name + ".") : "One card is sealed.";
+      $("sealedBox").hidden = false;
+      $("copyMsg").innerHTML = "&nbsp;";
+      $("againBtn").addEventListener("click", function () {
+        $("sealedBox").hidden = true;
+        $("fname").focus();
+      }, { once: true });
+      attachCopy($("copyBtn"), $("copyMsg"));
+      $("sealedBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  function attachCopy(btn, msgEl) {
+    if (!btn || btn.dataset.wired) return;
+    btn.dataset.wired = "1";
+    btn.addEventListener("click", function () {
+      var input = $("shareUrl").value || location.href;
+      var done = function () { if (msgEl) { msgEl.textContent = "Link copied — send it to them."; msgEl.style.color = "var(--excellent)"; } if (btn.tagName === "BUTTON") btn.textContent = "Copied"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var t = document.createElement("textarea");
+        t.value = input; t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); done(); } catch (e) { if (msgEl) msgEl.textContent = "Copy failed — select the link and copy it."; }
+        document.body.removeChild(t);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
