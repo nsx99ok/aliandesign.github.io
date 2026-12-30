@@ -12,6 +12,7 @@
 - Guides — explainers (charts, signs, houses, cusps, BaZi): https://aliandesign.com/guides/
 - Chinese zodiac vs Western zodiac — what each system reads: https://aliandesign.com/guides/chinese-zodiac-vs-western-zodiac/
 - How to read a BaZi chart in plain English — day master, ten gods, luck pillars: https://aliandesign.com/guides/how-to-read-bazi-chart/
+- Can ChatGPT calculate a BaZi chart? We tested 7 AI models on 5 birthdays — method, results table, the day-pillar error pattern, and how to check a chart: https://aliandesign.com/guides/ai-bazi-chart-test/
 - Methodology — how the charts are calculated: https://aliandesign.com/methodology/
 - BaZi Chart Calculator — Chinese Four Pillars: https://aliandesign.com/bazi-tools/
 - Chart+ — printable Western + BaZi chart report: https://aliandesign.com/chart-plus/
