@@ -123,6 +123,46 @@
     background: linear-gradient(180deg, rgba(240,180,41,.06), transparent 70%), var(--panel); }
   .upsell b { font-size: 17px; display: block; }
   .upsell p { margin: 6px 0 12px; color: var(--muted); font-size: 14.5px; }
+
+  /* ------ Chart+ paid layer ------ */
+  .paywall { margin: 22px 0 6px; padding: 22px; border: 1px solid rgba(240,180,41,.35); border-radius: 16px;
+    background: linear-gradient(180deg, rgba(240,180,41,.07), transparent 70%), var(--panel); }
+  .paywall h3 { margin: 0 0 8px; font-size: 20px; }
+  .paywall > p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+  .paywall .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .paywall .tiers { grid-template-columns: 1fr; } }
+  .paywall .tier { border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 18px; background: rgba(255,255,255,.02); }
+  .paywall .tier.best { border-color: var(--accent); }
+  .paywall .tier .k { font-size: 12.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); font-weight: 700; }
+  .paywall .tier .p { font-size: 27px; font-weight: 800; margin: 6px 0 4px; }
+  .paywall .tier ul { margin: 8px 0 14px; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+  .paywall .tier a { display: block; text-align: center; padding: 12px 14px; border-radius: 10px; background: var(--accent); color: #14110a; font-weight: 700; }
+  .paywall .tier a:hover { text-decoration: none; filter: brightness(1.06); }
+  .paywall .fine { margin: 14px 0 0; font-size: 12.5px; color: var(--dim); }
+  .paid { margin: 20px 0; }
+  .paid h2 { font-size: 22px; margin: 26px 0 4px; }
+  .paid .blk { border-top: 1px solid var(--line); padding: 16px 0 4px; }
+  .paid .blk h3 { font-size: 17px; margin: 0 0 8px; }
+  .paid .blk p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .paid .blk p.q { color: var(--ink); }
+  .paid .sw { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .paid .sw b { color: var(--ink); }
+  .paid .ebar { display: grid; gap: 8px; margin: 10px 0 6px; }
+  .paid .ebar .row { display: grid; grid-template-columns: 96px 1fr 34px; gap: 10px; align-items: center; font-size: 13.5px; color: var(--muted); }
+  .paid .ebar .row i { display: block; height: 10px; border-radius: 5px; background: var(--accent); }
+  .paid .ebar .row .t { background: rgba(255,255,255,.06); border-radius: 5px; overflow: hidden; }
+  .paid .ebar .row.zero i { background: var(--dim); }
+  .paid .acts { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 0; }
+  .paid .acts button { cursor: pointer; border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 10px; padding: 11px 16px; font-weight: 600; font-size: 14.5px; }
+  .paid .unlockbar { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.4); font-size: 13.5px; color: #a7f3d0; }
+  .paid table.pt { font-size: 13.5px; }
+  @media print {
+    header, footer, .calc, .paywall, .prose, .hero, .no-print { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+    .paid .blk h3, .paid .blk p.q, .paid .blk p, .paid .sw, .paid .sw b { color: #111 !important; }
+    .paid .blk { break-inside: avoid; }
+    .paid .ebar .row i { background: #b58a1b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -301,11 +341,38 @@
       <div class="calc-note" id="chartmeta"></div>
     </div>
 
-    <div class="upsell">
-      <b>Want it written out — both systems in one report?</b>
-      <p>Chart+ puts your Sun, Moon and Rising next to your four pillars, day master and five-element balance, with the cross-reference between them. Digital PDF, $9.99.</p>
-      <a class="btn" href="/chart-plus/">See Chart+ →</a>
+    <div class="paywall no-print" id="paywall" hidden>
+      <h3>Free reading ends here — unlock the written one</h3>
+      <p>You already have your Sun, Moon and Rising, every planet's sign, your houses and your five-element counts. Chart+ adds the pages: what each placement means for you, all four pillars read out, your day master, the Sun-sign vs day-master cross-reference, and a note on current energy. It unlocks on this page — nothing is emailed, nothing is stored on our side, the PDF is generated in your browser.</p>
+      <div class="tiers">
+        <div class="tier">
+          <div class="k">Digital report</div>
+          <div class="p">$9.99</div>
+          <ul>
+            <li>Sun, Moon &amp; Rising written out in depth</li>
+            <li>Four pillars + ten gods table</li>
+            <li>Day master, five-element balance, what is missing</li>
+            <li>West ↔ East cross-reference</li>
+            <li>Note on current energy</li>
+            <li>Unlocks on this page · PDF download</li>
+          </ul>
+          <a id="cp9" href="https://pancake.waffo.ai/store/astroaligned-clwxuuci/product/PROD_3jngd8ZCYfbpSBs3vpnjJq" target="_blank" rel="noopener">Unlock the report — $9.99</a>
+        </div>
+        <div class="tier best">
+          <div class="k">Report + phone wallpaper · most chosen</div>
+          <div class="p">$14.99</div>
+          <ul>
+            <li>Everything in the $9.99 report</li>
+            <li>Phone wallpaper, both systems on one image (PNG)</li>
+            <li>Instagram Stories share card</li>
+          </ul>
+          <a id="cp15" href="https://pancake.waffo.ai/store/astroaligned-clwxuuci/product/PROD_0O3T3hmaRBufJ6Gq6LsFEd" target="_blank" rel="noopener">Unlock + wallpaper — $14.99</a>
+        </div>
+      </div>
+      <p class="fine">Card, Apple Pay or Google Pay. The page unlocks itself when you come back from checkout — no email, no account.</p>
     </div>
+
+    <div class="card paid" id="paid" hidden></div>
   </section>
 
   <section class="prose">
@@ -361,6 +428,7 @@
 <script src="assets/astronomy.browser.js"></script>
 <script src="assets/cities.js"></script>
 <script src="assets/astro-id.js"></script>
+<script src="assets/paid-text.js"></script>
 <script>
 (function () {
   'use strict';
@@ -542,6 +610,7 @@
       $('cnline').hidden = false;
       renderAstroId(chart, res);
       drawShareCard(chart);
+      renderPaid(chart, res);
     }, function () {
       $('cnline').hidden = true;
       renderAstroId(chart, null);
@@ -800,6 +869,205 @@
     document.body.removeChild(ta);
   }
 
+  /* ------------------------- Chart+ paid layer ------------------------- */
+  var CP = {
+    9: 'https://pancake.waffo.ai/store/astroaligned-clwxuuci/product/PROD_3jngd8ZCYfbpSBs3vpnjJq',
+    15: 'https://pancake.waffo.ai/store/astroaligned-clwxuuci/product/PROD_0O3T3hmaRBufJ6Gq6LsFEd'
+  };
+  var ELGEN = { Wood: 'Fire', Fire: 'Earth', Earth: 'Metal', Metal: 'Water', Water: 'Wood' };
+  var ELCTL = { Wood: 'Earth', Earth: 'Water', Water: 'Fire', Fire: 'Metal', Metal: 'Wood' };
+
+  function cpTier() {
+    try {
+      var q = new URLSearchParams(location.search).get('unlock');
+      if (q === '9' || q === '15') { localStorage.setItem('alian_chartplus', q); return q; }
+      return localStorage.getItem('alian_chartplus');
+    } catch (e) { return null; }
+  }
+
+  function cpInit() {
+    if (cpTier()) return;
+    var pw = $('paywall');
+    if (!pw) return;
+    pw.hidden = false;
+    [9, 15].forEach(function (t) {
+      var a = document.getElementById('cp' + t);
+      if (a) a.href = CP[t] + '?success_url=' + encodeURIComponent(location.origin + '/birth-chart/?unlock=' + t);
+    });
+  }
+
+  function cpRel(sunEl, dmEl) {
+    if (!sunEl || !dmEl) return '';
+    if (sunEl === dmEl) {
+      return 'Both systems point the same way: your public style and your core material are the same element, so you rarely feel split between who you show and who you are.';
+    }
+    if (ELGEN[sunEl] === dmEl) {
+      return 'Your Western sign (' + sunEl + ') feeds your Chinese core (' + dmEl + '). You are your own supply line: the way you come across is exactly what your day master needs.';
+    }
+    if (ELGEN[dmEl] === sunEl) {
+      return 'Your Chinese core (' + dmEl + ') feeds your Western sign (' + sunEl + '). The day master works underneath the surface and keeps resupplying the public side.';
+    }
+    if (ELCTL[sunEl] === dmEl) {
+      return 'Your Western sign (' + sunEl + ') presses on your Chinese core (' + dmEl + '). That resistance is where your discipline comes from — you are used to pushing yourself.';
+    }
+    return 'Your Chinese core (' + dmEl + ') presses on your Western sign (' + sunEl + '). You hold the public side back, so you come across calmer than you actually are.';
+  }
+
+  function cpTodayEl() {
+    try {
+      var d = new Date();
+      var r = window.BaZi.compute({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: 12, minute: 0 });
+      var pd = r && r.pillars ? r.pillars[2] : null;
+      return r && r.dayMaster ? { gan: r.dayMaster.gan, el: r.dayMaster.element, zhi: pd ? pd.zhi + ' · ' + pd.animal : '' } : null;
+    } catch (e) { return null; }
+  }
+
+  function cpEnergy(dmEl) {
+    var t = cpTodayEl();
+    if (!t || !dmEl) return '';
+    var head = 'Today\'s day pillar is ' + t.gan + (t.zhi ? ' ' + t.zhi : '') + ' (' + t.el + '). ';
+    if (t.el === dmEl) return head + 'Same element as your day master — a day that works with you rather than against you.';
+    if (ELGEN[t.el] === dmEl) return head + 'It feeds your day master — a day to start things and ask for what you want.';
+    if (ELGEN[dmEl] === t.el) return head + 'Your day master feeds it — you will spend more than you get back today; keep the agenda small.';
+    if (ELCTL[t.el] === dmEl) return head + 'It presses on your day master — expect friction; do the task you already know how to finish.';
+    return head + 'Your day master presses on it — you can move things today, but do not force agreement.';
+  }
+
+  function renderPaid(chart, cn) {
+    var tier = cpTier();
+    if (!tier) return;
+    var box = $('paid');
+    if (!box) return;
+    if ($('paywall')) $('paywall').hidden = true;
+
+    var T = window.PAIDTEXT || { signs: {}, stems: {} };
+    var si = signIndex(chart.place.Sun.lon), mi = signIndex(chart.place.Moon.lon), ri = signIndex(chart.asc);
+    var sn = SIGNS[si][0], mn = SIGNS[mi][0], rn = SIGNS[ri][0];
+    var sunP = T.signs[sn], moonP = T.signs[mn], risP = T.signs[rn];
+    var h = '<div class="no-print unlockbar">Unlocked — Chart+ report (tier $' + tier + '). This page is yours; the PDF is generated in your browser.</div>';
+    h += '<h2>Your Chart+ report</h2>';
+
+    if (sunP) {
+      h += '<div class="blk"><h3>Sun in ' + sn + '</h3>' +
+        '<p class="q">' + esc(sunP.sun.shape) + '</p>' +
+        '<p>' + esc(sunP.sun.put) + '</p>' +
+        '<p class="sw"><span><b>Strengths</b> ' + esc(sunP.sun.strengths) + '</span>' +
+        '<span><b>Watch</b> ' + esc(sunP.sun.challenges) + '</span></p></div>';
+    }
+    if (moonP) {
+      h += '<div class="blk"><h3>Moon in ' + mn + '</h3>' +
+        '<p class="q">' + esc(moonP.moon.shape) + '</p>' +
+        '<p>' + esc(moonP.moon.put) + '</p>' +
+        '<p class="sw"><span><b>Strengths</b> ' + esc(moonP.moon.strengths) + '</span>' +
+        '<span><b>Watch</b> ' + esc(moonP.moon.challenges) + '</span></p></div>';
+    }
+    if (risP) {
+      h += '<div class="blk"><h3>Ascendant — ' + rn + '</h3>' +
+        '<p class="q">' + esc(risP.profile[0]) + '</p>' +
+        '<p>' + esc(risP.profile[1]) + '</p></div>';
+    }
+
+    if (cn) {
+      var dm = cn.dayMaster, st = (T.stems || {})[dm.gan];
+      h += '<div class="blk"><h3>Four pillars</h3><table class="pt"><tr><th>Pillar</th><th>Stem</th><th>Branch</th><th>Ten god (stem)</th></tr>';
+      cn.pillars.forEach(function (pp) {
+        if (pp.key === 'hour' && LASTINPUT && LASTINPUT.unknown) return;
+        h += '<tr><td>' + pp.label + '</td><td>' + pp.gan + ' ' + pp.ganPinyin + ' ' + pp.ganElement + '</td>' +
+          '<td>' + pp.zhi + ' ' + pp.zhiPinyin + ' · ' + pp.animal + '</td><td>' + (pp.ganGod || '—') + '</td></tr>';
+      });
+      h += '</table>';
+      var nick = STEM_NICK[dm.gan] || [dm.pinyin, dm.element, ''];
+      h += '<p class="q" style="margin-top:14px"><b>Day master: ' + dm.gan + ' ' + nick[0] + ' ' + dm.element + ' (“' + nick[2] + '”)</b></p>';
+      if (st) h += '<p>' + esc(st.text) + '</p>';
+      h += '</div>';
+
+      var els = cn.elements || {}, maxN = 1;
+      EL_ORDER.forEach(function (k) { if ((els[k] || 0) > maxN) maxN = els[k] || 0; });
+      var me = '';
+      EL_ORDER.forEach(function (k) {
+        var n = els[k] || 0;
+        me += '<div class="row' + (n === 0 ? ' zero' : '') + '"><span>' + k + '</span><span class="t"><i style="width:' +
+          Math.round(n * 100 / maxN) + '%"></i></span><span>' + n + '</span></div>';
+      });
+      var miss = EL_ORDER.filter(function (k) { return !(els[k] || 0); });
+      var adv = (window.AstroID && window.AstroID.elementAdvice) ? window.AstroID.elementAdvice(els) : '';
+      h += '<div class="blk"><h3>Five-element balance</h3><div class="ebar">' + me + '</div>' +
+        '<p>' + (miss.length ? esc(adv) : 'All five elements are present. ' + esc(adv)) + '</p></div>';
+
+      var sunEl = sunP && sunP.element;
+      h += '<div class="blk"><h3>West ↔ East</h3>' +
+        '<p class="q">Sun in ' + sn + ' (' + (sunEl || '') + ') · day master ' + dm.gan + ' ' + dm.element + '.</p>' +
+        '<p>' + esc(cpRel(sunEl, dm.element)) + '</p></div>';
+      h += '<div class="blk"><h3>Current energy</h3><p>' + esc(cpEnergy(dm.element)) + '</p></div>';
+    }
+
+    h += '<div class="acts no-print">' +
+      '<button type="button" id="cppdf">Download the report (PDF)</button>' +
+      (tier === '15' ? '<button type="button" id="cpwall">Download phone wallpaper (PNG)</button>' : '') +
+      '</div>';
+    box.innerHTML = h;
+    box.hidden = false;
+
+    var b = document.getElementById('cppdf');
+    if (b) b.addEventListener('click', function () { window.print(); });
+    var w = document.getElementById('cpwall');
+    if (w) w.addEventListener('click', function () { drawWallpaper(); });
+  }
+
+  function drawWallpaper() {
+    if (!LASTCHART || !LASTCN) return;
+    var W = 1080, H = 1920, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0b1220'); g.addColorStop(1, '#141d33');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.textAlign = 'center';
+    x.fillStyle = 'rgba(240,180,41,.85)'; x.font = '600 30px Georgia, serif';
+    x.fillText('CHART+', W / 2, 150);
+    x.fillStyle = '#e9eff8'; x.font = 'bold 72px Georgia, serif';
+    x.fillText(signName(LASTCHART.place.Sun.lon) + ' Sun', W / 2, 260);
+    x.font = '400 36px -apple-system, Arial, sans-serif';
+    x.fillStyle = 'rgba(144,164,192,.95)';
+    x.fillText('Moon ' + signName(LASTCHART.place.Moon.lon) + ' · Rising ' + signName(LASTCHART.asc), W / 2, 326);
+    var dm = LASTCN.dayMaster, nick = STEM_NICK[dm.gan] || [dm.pinyin, dm.element, ''];
+    x.fillStyle = '#e9eff8'; x.font = 'bold 62px Georgia, serif';
+    x.fillText(dm.gan + ' ' + nick[0] + ' ' + dm.element, W / 2, 480);
+    x.fillStyle = 'rgba(144,164,192,.9)'; x.font = '400 30px -apple-system, Arial, sans-serif';
+    x.fillText('“' + nick[2] + '” · day master', W / 2, 532);
+    var yy = 640;
+    LASTCN.pillars.forEach(function (pp) {
+      x.fillStyle = 'rgba(144,164,192,.75)'; x.font = '600 24px -apple-system, Arial, sans-serif';
+      x.fillText(pp.label.toUpperCase(), W / 2, yy);
+      x.fillStyle = '#e9eff8'; x.font = 'bold 56px Georgia, serif';
+      x.fillText(pp.gan + ' ' + pp.zhi + ' · ' + pp.animal, W / 2, yy + 68);
+      yy += 150;
+    });
+    var els = LASTCN.elements || {}, maxN = 1, ex = 150, ew = 128, egap = 24;
+    EL_ORDER.forEach(function (k) { if ((els[k] || 0) > maxN) maxN = els[k] || 0; });
+    EL_ORDER.forEach(function (k) {
+      var n = els[k] || 0;
+      x.textAlign = 'left';
+      x.fillStyle = 'rgba(144,164,192,.9)'; x.font = '600 22px -apple-system, Arial, sans-serif';
+      x.fillText(k + ' ' + n, ex, yy + 30);
+      x.fillStyle = 'rgba(255,255,255,.1)'; x.fillRect(ex, yy + 44, ew, 14);
+      x.fillStyle = n === 0 ? '#64748b' : '#f0b429';
+      x.fillRect(ex, yy + 44, Math.max(2, ew * n / maxN), 14);
+      ex += ew + egap;
+    });
+    x.textAlign = 'center';
+    x.fillStyle = '#f0b429'; x.font = '600 40px Georgia, serif';
+    x.fillText('aliandesign.com/birth-chart', W / 2, H - 140);
+    x.fillStyle = 'rgba(144,164,192,.7)'; x.font = '400 26px -apple-system, Arial, sans-serif';
+    x.fillText('Chart+ · both systems on one chart', W / 2, H - 96);
+    c.toBlob(function (blob) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'chart-plus-wallpaper.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    }, 'image/png');
+  }
+
   /* ------------------------------ render ------------------------------ */
   function signName(lon) { return SIGNS[signIndex(lon)][0]; }
   function signGlyph(lon) { return SIGNS[signIndex(lon)][1]; }
@@ -852,6 +1120,7 @@
     renderAstroId(chart, null);
     drawShareCard(chart);
     renderChina(chart);
+    cpInit();
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
