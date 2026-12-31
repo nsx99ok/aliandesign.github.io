@@ -124,6 +124,14 @@
   .upsell b { font-size: 17px; display: block; }
   .upsell p { margin: 6px 0 12px; color: var(--muted); font-size: 14.5px; }
 
+
+  @media print {
+    body.printing-paid * { visibility: hidden !important; }
+    body.printing-paid #paid, body.printing-paid #paid * { visibility: visible !important; }
+    body.printing-paid #paid { position: absolute; left: 0; top: 0; width: 100%; padding: 0 !important; }
+    body.printing-paid .no-print { display: none !important; }
+  }
+  @page { margin: 12mm; }
   /* ------ Chart+ paid layer ------ */
   .paywall { margin: 22px 0 6px; padding: 22px; border: 1px solid rgba(240,180,41,.35); border-radius: 16px;
     background: linear-gradient(180deg, rgba(240,180,41,.07), transparent 70%), var(--panel); }
@@ -396,7 +404,7 @@
     <h2>Frequently asked questions</h2>
     <div class="faq">
       <q>Is the birth chart calculator really free?</q>
-      <p>Yes — no account, no email, no paywall. The page is static and works offline once loaded.</p>
+      <p>Yes — no account, no email. The calculator itself is free and the page works offline once loaded; only the written Chart+ reading is paid, and it unlocks on this same page.</p>
       <q>What if I don't know my birth time?</q>
       <p>Leave the time at 12:00. Your Sun, Moon and planet signs are still correct. The Rising sign and house cusps will be off unless your birth time is right.</p>
       <q>Which house system is used?</q>
@@ -907,6 +915,9 @@
     if (ELGEN[dmEl] === sunEl) {
       return 'Your Chinese core (' + dmEl + ') feeds your Western sign (' + sunEl + '). The day master works underneath the surface and keeps resupplying the public side.';
     }
+    if (sunEl === 'Air') {
+      return 'Your Western sign is Air, which has no matching element in the Chinese five — read it as the side of you that reaches out, talks and connects. What you actually run on is ' + dmEl + ', and that is the element that decides how the day goes.';
+    }
     if (ELCTL[sunEl] === dmEl) {
       return 'Your Western sign (' + sunEl + ') presses on your Chinese core (' + dmEl + '). That resistance is where your discipline comes from — you are used to pushing yourself.';
     }
@@ -956,22 +967,27 @@
     }
     if (moonP) {
       h += '<div class="blk"><h3>Moon in ' + mn + '</h3>' +
-        '<p class="q">' + esc(moonP.moon.shape) + '</p>' +
-        '<p>' + esc(moonP.moon.put) + '</p>' +
+        '<p class="q">' + esc(moonP.moon.put) + '</p>' +
+        (mn === sn
+          ? '<p>Your Moon sits in the same sign as your Sun, so the sign description above applies to both identity and feeling: what drives you and what makes you feel safe are the same thing. That makes you consistent and easy to read, and it also means there is no headroom between who you are and what you need.</p>'
+          : '<p>' + esc(moonP.moon.shape) + '</p>') +
         '<p class="sw"><span><b>Strengths</b> ' + esc(moonP.moon.strengths) + '</span>' +
         '<span><b>Watch</b> ' + esc(moonP.moon.challenges) + '</span></p></div>';
     }
     if (risP) {
       h += '<div class="blk"><h3>Ascendant — ' + rn + '</h3>' +
-        '<p class="q">' + esc(risP.profile[0]) + '</p>' +
-        '<p>' + esc(risP.profile[1]) + '</p></div>';
+        '<p class="q">Rising in ' + rn + ' is the part people meet before you get a word in — your first impression, not your whole chart.</p>' +
+        (rn === sn
+          ? '<p>Your Ascendant repeats your Sun sign, so there is no gap between the face you show and the person behind it: strangers see the real thing straight away. The cost is that it takes people longer to discover the parts of you that a single sign cannot hold.</p>'
+          : '<p>' + esc(risP.profile[1]) + '</p>') +
+        '</div>';
     }
 
     if (cn) {
       var dm = cn.dayMaster, st = (T.stems || {})[dm.gan];
       h += '<div class="blk"><h3>Four pillars</h3><table class="pt"><tr><th>Pillar</th><th>Stem</th><th>Branch</th><th>Ten god (stem)</th></tr>';
       cn.pillars.forEach(function (pp) {
-        if (pp.key === 'hour' && LASTINPUT && LASTINPUT.unknown) return;
+        if ((pp.key === 'hour' || pp.key === 'time') && LASTINPUT && LASTINPUT.unknown) return;
         h += '<tr><td>' + pp.label + '</td><td>' + pp.gan + ' ' + pp.ganPinyin + ' ' + pp.ganElement + '</td>' +
           '<td>' + pp.zhi + ' ' + pp.zhiPinyin + ' · ' + pp.animal + '</td><td>' + (pp.ganGod || '—') + '</td></tr>';
       });
@@ -992,7 +1008,7 @@
       var miss = EL_ORDER.filter(function (k) { return !(els[k] || 0); });
       var adv = (window.AstroID && window.AstroID.elementAdvice) ? window.AstroID.elementAdvice(els) : '';
       h += '<div class="blk"><h3>Five-element balance</h3><div class="ebar">' + me + '</div>' +
-        '<p>' + (miss.length ? esc(adv) : 'All five elements are present. ' + esc(adv)) + '</p></div>';
+        '<p>' + esc(adv) + (LASTINPUT && LASTINPUT.unknown ? ' (The hour pillar is unknown, so the count assumes noon — treat it as approximate.)' : '') + '</p></div>';
 
       var sunEl = sunP && sunP.element;
       h += '<div class="blk"><h3>West ↔ East</h3>' +
@@ -1009,7 +1025,18 @@
     box.hidden = false;
 
     var b = document.getElementById('cppdf');
-    if (b) b.addEventListener('click', function () { window.print(); });
+    if (b) b.addEventListener('click', function () {
+      document.body.classList.add('printing-paid');
+      var oldTitle = document.title;
+      document.title = 'Chart+ report — ' + sn + ' Sun · ' + mn + ' Moon';
+      var done = function () {
+        document.body.classList.remove('printing-paid');
+        document.title = oldTitle;
+        window.removeEventListener('afterprint', done);
+      };
+      window.addEventListener('afterprint', done);
+      window.print();
+    });
     var w = document.getElementById('cpwall');
     if (w) w.addEventListener('click', function () { drawWallpaper(); });
   }
@@ -1055,11 +1082,28 @@
       x.fillRect(ex, yy + 44, Math.max(2, ew * n / maxN), 14);
       ex += ew + egap;
     });
+    // west <-> east line, wrapped, fills the space between the bars and the footer
+    try {
+      var T2 = window.PAIDTEXT || { signs: {} };
+      var sp = (T2.signs || {})[signName(LASTCHART.place.Sun.lon)];
+      var rel = cpRel(sp && sp.element, dm.element);
+      if (rel) {
+        x.textAlign = 'center';
+        x.fillStyle = 'rgba(233,239,248,.92)'; x.font = '400 28px Georgia, serif';
+        var words = rel.split(' '), line = '', lines = [], maxW = W - 180;
+        words.forEach(function (w) {
+          var t2 = line ? line + ' ' + w : w;
+          if (x.measureText(t2).width > maxW && line) { lines.push(line); line = w; } else { line = t2; }
+        });
+        if (line) lines.push(line);
+        lines.slice(0, 5).forEach(function (ln, i) { x.fillText(ln, W / 2, yy + 150 + i * 44); });
+      }
+    } catch (e) {}
     x.textAlign = 'center';
     x.fillStyle = '#f0b429'; x.font = '600 40px Georgia, serif';
-    x.fillText('aliandesign.com/birth-chart', W / 2, H - 140);
+    x.fillText('aliandesign.com/birth-chart', W / 2, H - 250);
     x.fillStyle = 'rgba(144,164,192,.7)'; x.font = '400 26px -apple-system, Arial, sans-serif';
-    x.fillText('Chart+ · both systems on one chart', W / 2, H - 96);
+    x.fillText('Chart+ · both systems on one chart', W / 2, H - 206);
     c.toBlob(function (blob) {
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'chart-plus-wallpaper.png';
