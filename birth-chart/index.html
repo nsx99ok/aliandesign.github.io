@@ -893,11 +893,21 @@
     } catch (e) { return null; }
   }
 
+  /* ---------- analytics (GoatCounter, cookieless) ---------- */
+  function gcEvent(name) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="pancake.waffo.ai"]') : null;
+    if (a) gcEvent(a.href.indexOf('PROD_0O3T3h') > -1 ? 'buy_click_15' : 'buy_click_9');
+  }, true);
+
   function cpInit() {
-    if (cpTier()) return;
+    if (cpTier()) { gcEvent('unlock_arrival'); return; }
     var pw = $('paywall');
     if (!pw) return;
     pw.hidden = false;
+    gcEvent('paywall_view');
     [9, 15].forEach(function (t) {
       var a = document.getElementById('cp' + t);
       if (a) a.href = CP[t] + '?success_url=' + encodeURIComponent(location.origin + '/birth-chart/?unlock=' + t);
@@ -1026,6 +1036,7 @@
 
     var b = document.getElementById('cppdf');
     if (b) b.addEventListener('click', function () {
+      gcEvent('pdf_download');
       document.body.classList.add('printing-paid');
       var oldTitle = document.title;
       document.title = 'Chart+ report — ' + sn + ' Sun · ' + mn + ' Moon';
@@ -1038,7 +1049,7 @@
       window.print();
     });
     var w = document.getElementById('cpwall');
-    if (w) w.addEventListener('click', function () { drawWallpaper(); });
+    if (w) w.addEventListener('click', function () { gcEvent('wallpaper_download'); drawWallpaper(); });
   }
 
   function drawWallpaper() {
@@ -1186,6 +1197,7 @@
   /* ------------------------------ submit ------------------------------ */
   $('f').addEventListener('submit', function (e) {
     e.preventDefault();
+    gcEvent('chart_submitted');
     var dstr = $('bd').value;
     var unknown = $('btunknown').checked;
     var tstr = unknown ? '12:00' : ($('bt').value || '12:00');
@@ -1213,5 +1225,5 @@
   });
 })();
 </script>
-</body>
+<script data-goatcounter="https://aliandesign.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>
 </html>
