@@ -1168,6 +1168,21 @@
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  /* -------- arrived from checkout (success_url) but no chart yet -------- */
+  (function cpBoot() {
+    var t = null;
+    try { t = cpTier(); } catch (e) {}
+    if (!t) return;
+    var pw = $('paywall'); if (pw) pw.hidden = true;
+    var f = $('f'); if (!f) return;
+    var n = document.createElement('div');
+    n.id = 'cpnotice';
+    n.className = 'unlockbar no-print';
+    n.style.margin = '0 0 14px';
+    n.textContent = 'Chart+ is unlocked on this device ($' + t + '). Enter your birth details below and your report opens under the chart — nothing else to do.';
+    f.parentNode.insertBefore(n, f);
+  })();
+
   /* ------------------------------ submit ------------------------------ */
   $('f').addEventListener('submit', function (e) {
     e.preventDefault();
