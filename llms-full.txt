@@ -41,10 +41,17 @@
 
 8. Guides
    URL: https://aliandesign.com/guides/
-   What: 10 explainer articles — what is a birth chart, sun/moon/rising, houses, cusps, elements, retrograde, BaZi.
+   What: 18 explainer articles — what is a birth chart, sun/moon/rising, houses, cusps, elements, retrograde, BaZi, astrology-vs-BaZi comparisons (sun sign vs day master, five vs four elements, zodiac compatibility vs synastry, zodiac sign by birth date, 2027 Fire Goat).
 
 9. Chart+ (printable Western + BaZi chart report)
    URL: https://aliandesign.com/chart-plus/
+
+## Guide articles
+- Sun sign vs day master: what each one reads: https://aliandesign.com/guides/sun-sign-vs-day-master/
+- Five elements vs four elements: what each system counts: https://aliandesign.com/guides/five-elements-vs-four-elements/
+- Chinese zodiac compatibility vs Western synastry: https://aliandesign.com/guides/chinese-zodiac-compatibility-vs-synastry/
+- Chinese zodiac sign by birth date: https://aliandesign.com/guides/chinese-zodiac-sign-by-birth-date/
+- 2027 Chinese zodiac: the Year of the Fire Goat: https://aliandesign.com/guides/chinese-zodiac-2027-fire-goat/
 
 ## Categories
 - Daily Horoscope: https://aliandesign.com/categories/daily-astrology/
